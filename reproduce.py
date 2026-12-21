@@ -2,7 +2,14 @@
 from pathlib import Path
 import argparse, csv, hashlib, io, json, statistics as st, zipfile
 R=Path(__file__).resolve().parent
-S=R/'studies'
+# The GitHub checkout has the code and compact CSV exports. The original
+# observations live inside the checksum-pinned snapshot. No extraction needed.
+SNAPSHOT=R/'docs/GHOST-Research.zip'
+SNAPSHOT_SHA='ef4f8a6ee2be28bbbccb4d13de7de952d2df75240da96187ea5fd24e15ea89c7'
+if hashlib.sha256(SNAPSHOT.read_bytes()).hexdigest()!=SNAPSHOT_SHA:
+    raise ValueError('GHOST 01-03: unexpected snapshot')
+ARCHIVE=zipfile.Path(SNAPSHOT)/'GHOST-Research'
+S=ARCHIVE/'studies'
 A=S/'GHOST-01-recheck'
 B=S/'GHOST-02'
 C=S/'GHOST-03'
@@ -23,12 +30,12 @@ def ratio(pairs,a,b):return median(x[a]/x[b] for x in pairs)
 
 
 def check_archive(n):
-    file=R/'archives'/('GHOST-0'+str(n)+'.zip')
+    file=io.BytesIO((ARCHIVE/'archives'/('GHOST-0'+str(n)+'.zip')).read_bytes())
     with zipfile.ZipFile(file) as z:
         require(z.testzip() is None,'CRC failure')
         for entry in z.namelist():
             file=S/entry
-            require(file.resolve().is_relative_to(S.resolve()) and file.read_bytes()==z.read(entry),entry)
+            require('..' not in entry.split('/') and file.read_bytes()==z.read(entry),entry)
 
 
 def inventory(rows):

@@ -1,0 +1,76 @@
+[
+  {
+    "family": "regex",
+    "function": "camelize",
+    "id": "site-00001",
+    "line": 144,
+    "path": "inflection/__init__.py",
+    "project": "local",
+    "reason": "Reuse a bound method or compiled pattern. The re module already caches patterns; check hot dispatch, cold import cost and invalid inputs.",
+    "sha256": "3f2dfceedae1d0ff7399c238e70da02eb0c0a658e2f649ad1abe6cec36374c3f",
+    "status": "needs_workload",
+    "unverified_preview": "site-00001-pattern_all.unverified.diff",
+    "variants": [
+      "pattern_all",
+      "bound_all"
+    ]
+  },
+  {
+    "family": "regex",
+    "function": "humanize",
+    "id": "site-00002",
+    "line": 183,
+    "path": "inflection/__init__.py",
+    "project": "local",
+    "reason": "Reuse a bound method or compiled pattern. The re module already caches patterns; check hot dispatch, cold import cost and invalid inputs.",
+    "sha256": "3f2dfceedae1d0ff7399c238e70da02eb0c0a658e2f649ad1abe6cec36374c3f",
+    "status": "needs_workload",
+    "unverified_preview": "site-00002-pattern_all.unverified.diff",
+    "variants": [
+      "pattern_all",
+      "pattern_197_11",
+      "pattern_199_11",
+      "pattern_200_11",
+      "bound_all",
+      "bound_197_11",
+      "bound_199_11",
+      "bound_200_11"
+    ]
+  },
+  {
+    "family": "regex",
+    "function": "parameterize",
+    "id": "site-00003",
+    "line": 260,
+    "path": "inflection/__init__.py",
+    "project": "local",
+    "reason": "Reuse a bound method or compiled pattern. The re module already caches patterns; check hot dispatch, cold import cost and invalid inputs.",
+    "sha256": "3f2dfceedae1d0ff7399c238e70da02eb0c0a658e2f649ad1abe6cec36374c3f",
+    "status": "needs_workload",
+    "unverified_preview": "site-00003-pattern_all.unverified.diff",
+    "variants": [
+      "pattern_all",
+      "bound_all"
+    ]
+  },
+  {
+    "family": "regex",
+    "function": "underscore",
+    "id": "site-00004",
+    "line": 397,
+    "path": "inflection/__init__.py",
+    "project": "local",
+    "reason": "Reuse a bound method or compiled pattern. The re module already caches patterns; check hot dispatch, cold import cost and invalid inputs.",
+    "sha256": "3f2dfceedae1d0ff7399c238e70da02eb0c0a658e2f649ad1abe6cec36374c3f",
+    "status": "needs_workload",
+    "unverified_preview": "site-00004-pattern_all.unverified.diff",
+    "variants": [
+      "pattern_all",
+      "pattern_413_11",
+      "pattern_414_11",
+      "bound_all",
+      "bound_413_11",
+      "bound_414_11"
+    ]
+  }
+]

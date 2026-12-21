@@ -1,0 +1,27 @@
+--- a/inflection/__init__.py
++++ b/inflection/__init__.py
+@@ -180,6 +180,10 @@
+     return word.replace('_', '-')
+ 
+ 
++_ghost_rx_197_11 = re.compile('_id$')
++_ghost_rx_199_11 = re.compile('(?i)([a-z\\d]*)')
++_ghost_rx_200_11 = re.compile('^\\w')
++
+ def humanize(word: str) -> str:
+     """
+     Capitalize the first word and turn underscores into spaces and strip a
+@@ -194,10 +198,10 @@
+         'Author'
+ 
+     """
+-    word = re.sub(r"_id$", "", word)
++    word = _ghost_rx_197_11.sub("", word)
+     word = word.replace('_', ' ')
+-    word = re.sub(r"(?i)([a-z\d]*)", lambda m: m.group(1).lower(), word)
+-    word = re.sub(r"^\w", lambda m: m.group(0).upper(), word)
++    word = _ghost_rx_199_11.sub(lambda m: m.group(1).lower(), word)
++    word = _ghost_rx_200_11.sub(lambda m: m.group(0).upper(), word)
+     return word
+ 
+ 

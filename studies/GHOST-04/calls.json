@@ -1,0 +1,22 @@
+{
+  "python": "3.15.3",
+  "names": 7665,
+  "phase": "post-hoc, untimed, after import and warm-up",
+  "output_sha": "b119a343897c79433ac207965aa1f5e05885e0147ec240dd582dbd4337e76478",
+  "decorated_calls": {
+    "base": 2,
+    "patch": 2
+  },
+  "base": {
+    "re.sub": 15330,
+    "re._compile": 15330,
+    "re._compiler.compile": 0,
+    "Pattern.sub": 15330
+  },
+  "patch": {
+    "re.sub": 0,
+    "re._compile": 0,
+    "re._compiler.compile": 0,
+    "Pattern.sub": 15330
+  }
+}

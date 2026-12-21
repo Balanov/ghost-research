@@ -1,0 +1,20 @@
+--- a/inflection/__init__.py
++++ b/inflection/__init__.py
+@@ -141,6 +141,8 @@
+         ))
+ 
+ 
++_ghost_rx_166_15 = re.compile('(?:^|_)(.)')
++
+ def camelize(string: str, uppercase_first_letter: bool = True) -> str:
+     """
+     Convert strings to CamelCase.
+@@ -163,7 +165,7 @@
+         lowerCamelCase. Defaults to `True`.
+     """
+     if uppercase_first_letter:
+-        return re.sub(r"(?:^|_)(.)", lambda m: m.group(1).upper(), string)
++        return _ghost_rx_166_15.sub(lambda m: m.group(1).upper(), string)
+     else:
+         return string[0].lower() + camelize(string)[1:]
+ 

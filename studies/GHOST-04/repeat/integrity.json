@@ -1,0 +1,13 @@
+{
+  "context.json": "aaae4fb7003a4f4d1a24ae78a6a3f0ed36f3100aa8dc109129dcd737171e0c7b",
+  "Inflection-LICENSE.txt": "9e9f9b4b2e7543ad1486f1328bf9ec50e5a5e2bb9caceb59652496dd61e64133",
+  "pairs.csv": "66acaac7bfc0087edc1bbc5d3a6d292d960458625c6186cb0b5e1640aa839dfe",
+  "scan/errors.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "scan/site-00001-pattern_all.unverified.diff": "f6adada4a40576ccfe35b994c823fcd44f885cfb24fc103a244cc372f8725452",
+  "scan/site-00002-pattern_all.unverified.diff": "5796dd141a6c5d0a8b2205e75a4ad8fbef57c95f9e2fa10c41d0608eec8ae47f",
+  "scan/site-00003-pattern_all.unverified.diff": "e3ac73927529d3336a298d903ee314b81807ed980fca4f7580d86acb8e95ba7e",
+  "scan/site-00004-pattern_all.unverified.diff": "5efa66088b3931562f1bc9b62922a8b1e26d57c36fc2c0670e1abb80f57b7169",
+  "scan/sites.json": "9e75eca2bc1381f851e8bab3310ade62e0277ac768dcb847febd086642514fb4",
+  "scan/summary.json": "3d686ee7c37f66637acdcd05b2386a86278a81d01227828b814b37a5be1f251c",
+  "tests.json": "4d6e12713e0e8d7fca7c713d1fe5e0827f0acd91b0b69ae9137eee94ba312630"
+}

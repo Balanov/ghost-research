@@ -1,0 +1,32 @@
+{
+  "base": {
+    "passed": 455,
+    "exit": 0,
+    "module_sha": "3f2dfceedae1d0ff7399c238e70da02eb0c0a658e2f649ad1abe6cec36374c3f",
+    "summary": "455 passed in 0.30s"
+  },
+  "underscore": {
+    "passed": 455,
+    "exit": 0,
+    "module_sha": "b7678dcdbdb1f7edc3f1f5e66dc4721553d7799bff578505507bc381738845f0",
+    "summary": "455 passed in 0.28s"
+  },
+  "camelize": {
+    "passed": 455,
+    "exit": 0,
+    "module_sha": "8e131226f16bbaf6a57a816171d8b15228a4981a53db9ba99525589e4cdf3a53",
+    "summary": "455 passed in 0.29s"
+  },
+  "humanize": {
+    "passed": 455,
+    "exit": 0,
+    "module_sha": "92faa574f32719107fa78e28c5b1c53a8e7364a17d989bea61b035fb75de561e",
+    "summary": "455 passed in 0.36s"
+  },
+  "parameterize": {
+    "passed": 455,
+    "exit": 0,
+    "module_sha": "e6a61778f72cf3725f4f605e4e8cf9579e73ac01c44448081a17dfc0a6db9508",
+    "summary": "455 passed in 0.27s"
+  }
+}

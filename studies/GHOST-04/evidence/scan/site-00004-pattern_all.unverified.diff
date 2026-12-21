@@ -1,0 +1,23 @@
+--- a/inflection/__init__.py
++++ b/inflection/__init__.py
+@@ -394,6 +394,9 @@
+     return normalized.encode('ascii', 'ignore').decode('ascii')
+ 
+ 
++_ghost_rx_413_11 = re.compile('([A-Z]+)([A-Z][a-z])')
++_ghost_rx_414_11 = re.compile('([a-z\\d])([A-Z])')
++
+ def underscore(word: str) -> str:
+     """
+     Make an underscored, lowercase form from the expression in the string.
+@@ -410,8 +413,8 @@
+         'IoError'
+ 
+     """
+-    word = re.sub(r"([A-Z]+)([A-Z][a-z])", r'\1_\2', word)
+-    word = re.sub(r"([a-z\d])([A-Z])", r'\1_\2', word)
++    word = _ghost_rx_413_11.sub(r'\1_\2', word)
++    word = _ghost_rx_414_11.sub(r'\1_\2', word)
+     word = word.replace("-", "_")
+     return word.lower()
+ 

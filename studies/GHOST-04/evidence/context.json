@@ -1,0 +1,65 @@
+{
+  "cases": {
+    "ec2_json": {
+      "count": 7665,
+      "input_sha": "71d34bace937078e2e371a2ca9fb6ebe8785d95be9ea68aa396b6ac811b9f161",
+      "input_bytes": 3131917,
+      "sha": "b119a343897c79433ac207965aa1f5e05885e0147ec240dd582dbd4337e76478",
+      "output_bytes": 132030
+    },
+    "s3_json": {
+      "count": 1346,
+      "input_sha": "88666eaa776c5e56fc105ad9f91e1e74bdbf78e0d2ed76058ba69dead6c57653",
+      "input_bytes": 1079953,
+      "sha": "ce3e6391140d7687d80206e381e652891c6051778aaac3391e0a8e5318a1b07f",
+      "output_bytes": 21845
+    },
+    "underscore": {
+      "count": 7665,
+      "input_sha": "f3eb8563ad8ce7a8a97ca10dbfff88f1d0757289a57b5fd4ae1d92a4cdce036d",
+      "input_bytes": 121927,
+      "sha": "b119a343897c79433ac207965aa1f5e05885e0147ec240dd582dbd4337e76478",
+      "output_bytes": 132030
+    },
+    "camelize": {
+      "count": 7665,
+      "input_sha": "b119a343897c79433ac207965aa1f5e05885e0147ec240dd582dbd4337e76478",
+      "input_bytes": 132030,
+      "sha": "aed044cc942c9350183b0810afbf97609cf92b87b926ffc0b9480dbc03166a29",
+      "output_bytes": 121927
+    },
+    "humanize": {
+      "count": 7665,
+      "input_sha": "b119a343897c79433ac207965aa1f5e05885e0147ec240dd582dbd4337e76478",
+      "input_bytes": 132030,
+      "sha": "486459bb52d90dd119f8a7cdd3571c462f5abe26c7c453489e4c58ba039e52e3",
+      "output_bytes": 128124
+    },
+    "parameterize": {
+      "count": 7665,
+      "input_sha": "486459bb52d90dd119f8a7cdd3571c462f5abe26c7c453489e4c58ba039e52e3",
+      "input_bytes": 128124,
+      "sha": "493e780d46e0a418ddd39fc2a63be954d053bd7640726041e47300160780f26b",
+      "output_bytes": 128124
+    },
+    "cold": {
+      "count": 1,
+      "sha": "7ce296177e5ebab0eed6a19ed2e08915eaedc82b08e23203ca9071a043a2482d",
+      "output_bytes": 17
+    }
+  },
+  "python": "3.15.3",
+  "os": "Windows",
+  "release": "11",
+  "arch": "AMD64",
+  "cpu": "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD",
+  "logical_cpus": 12,
+  "scanner": {
+    "ghost.py": "5b55d041176c4ab67928202b3d64ba1623067aaa759429b59f21dc06d4d9a35e",
+    "ghostlab/miner.py": "3447bff1fdc5cb09cb91e2e879fc89fadd5776fad6b40f6111e7b099a956f264",
+    "ghostlab/sources.py": "13ab9155f46f656e5aef5f4644740cd3216b8176665e45dca263f15d0b7fad87",
+    "ghostlab/__init__.py": "5050f2ef14ee1ed41b3133ddf640719c27a1dc55df404ae81377efde28400653"
+  },
+  "runner": "d958c4a5e6298b807000ea654af15e7e54545d8cf2f0f4145b5c776969ee4a34",
+  "spec": "52f42b914be84c4c30c6c0fc524776b7322ed5ab78e6c3aea3401bb055f57124"
+}

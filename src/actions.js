@@ -1,569 +1,463 @@
-function readNote(n) {
-  const copies = [
-    null,
-    [
-      t("Мы передвинули две строки. Этого хватило.", "Two rows were enough."),
-      t(
-        "Представьте, что вы ищете в списке две фамилии, раз за разом. Если обе стоят в самом начале, открывать справочник быстрее, чем составлять к нему указатель. А если вторая фамилия в самом конце?",
-        "Imagine looking up the same two names in a directory. If they are both at the top, checking the list is cheaper than building an index. What if the second name is at the very end?",
-      ),
-      t(
-        "В нашем примере 1 024 строки и 128 запросов. Мы поменяли местами вторую и последнюю строки. При поиске в начале индекс оказался в 5,86 раза медленнее перебора. Во второй раскладке он оказался в 34,78 раза быстрее. Содержимое ответов не изменилось.",
-        "We took 1,024 rows and 128 queries, then swapped the second and last rows. In the first layout the index was 5.86 times slower than a scan. In the other it was 34.78 times faster. Every answer stayed the same.",
-      ),
-      t(
-        "Но самый важный вопрос оказался другим. Зачем повторять поиск по списку, если ключей всего два? Мы добавили ещё один способ — запоминать уже найденное. В дополнительной проверке он выиграл в обеих раскладках.",
-        "The interesting part was the comparison we left out. There were only two keys. Why not remember the first answer to each? In a follow-up that method won in both layouts.",
-      ),
-      t(
-        "Первый опыт — специально сконструированный пример, а не измерение скорости готовых приложений. Подробности последующей проверки — в FINDINGS.md в архиве 01.",
-        "The first experiment is a constructed example, not an application benchmark. FINDINGS.md in archive 01 covers the follow-up.",
-      ),
-    ],
-    [
-      t(
-        "Список, который Python читал снова и снова",
-        "The list Python kept reading",
-      ),
-      t(
-        "В метаданных пакета может быть несколько строк с одним и тем же заголовком. Например, каждая зависимость получает свою строку Requires-Dist. Чтобы собрать значения одного поля, get_all просматривает заголовки. И затем может сделать это ещё раз для того же имени.",
-        "A package can repeat a header. Each dependency, for example, can have its own Requires-Dist line. To gather all values of that field, get_all scans the headers. It can then scan them again for the very same name.",
-      ),
-      t(
-        "Мы сохранили результат до конца одного преобразования, не удаляя из документа повторяющиеся значения. На двадцати файлах вместо 618 вызовов хватило 68, а JSON остался тем же до последнего байта.",
-        "We kept the result for the duration of a single conversion without removing any values. Across twenty files the count fell from 618 to 68. The JSON stayed identical down to the last byte.",
-      ),
-      t(
-        "На CPython 3.15.3 время сократилось по медиане на 37,32%, 40,85% и 36,48% в трёх процессах. В первом это около 222 микросекунд на файл по медиане разностей.",
-        "On CPython 3.15.3, three processes showed median savings of 37.32%, 40.85% and 36.48%. The first saved about 222 microseconds per file by the median difference.",
-      ),
-      t(
-        "Чтение с диска сюда не входит. На коротком документе без повторов сам кеш может стоить дороже, чем сэкономит.",
-        "Disk reads are not included. For a short document with no duplicates the cache itself can cost more than it saves.",
-      ),
-    ],
-    [
-      t(
-        "Мы проверили даже те семь раундов, где проиграли",
-        "We kept the seven rounds we lost",
-      ),
-      t(
-        "Сначала мы запоминали ответы. Но по каждому новому имени всё равно приходилось снова просматривать заголовки. Следующая идея: разложить их по группам сразу, сохранив порядок и все значения.",
-        "We started by caching answers. Each new name still triggered another pass through the headers. The next idea: group them up front while keeping order and every value.",
-      ),
-      t(
-        "Для проверки мы собрали локальный каталог из метаданных 100 выпусков PyPI. В каждом раунде три варианта находили пакеты, сортировали их, читали файлы, разбирали текст и создавали общий JSON. Во всех случаях он совпал — 1 118 485 байт.",
-        "We built a local inventory from the metadata of 100 PyPI releases. In every round, three implementations discovered and sorted the packages, read and parsed their files and emitted a combined JSON document. All 1,118,485 bytes matched.",
-      ),
-      t(
-        "Один проход обошёл кеш в 83 раундах из 90. По медианам отдельных процессов выигрыш составил от 14,21% до 20,81%. Порядок вариантов мы меняли случайно, а выигрыши считали внутри каждого раунда.",
-        "One pass beat the cache in 83 of 90 rounds. Across the six processes, median time saved ranged from 14.21% to 20.81%. We randomized the order and compared the times within each round.",
-      ),
-      t(
-        "Это одна машина с прогретым файловым кешем. Алгоритм разработан отдельно. Автоматический сканер не нашёл ни одного варианта, который мы готовы рекомендовать для внедрения.",
-        "These are warm-file tests on one host. The algorithm was developed separately. The automated scanner produced no change we could recommend for deployment.",
-      ),
-    ],
-  ];
-  const v = copies[n];
-  dialog(
-    "GHOST / 0" + n + "   ·   " + t("Коротко", "Reading note"),
-    '<article class="reader"><h3>' +
-      v[0] +
-      "</h3>" +
-      v
-        .slice(1, -1)
-        .map((p) => "<p>" + p + "</p>")
-        .join("") +
-      '<p class="small">' +
-      v.at(-1) +
-      '</p></article><div class="actions">' +
-      download("ghost-0" + n + ".pdf", "PDF · EN") +
-      '<button data-check="' +
-      n +
-      '">' +
-      t("К цифрам", "Check data") +
-      '</button><button data-cite="' +
-      n +
-      '">BibTeX</button>' +
-      download(
-        "GHOST-0" + n + ".zip",
-        t("Код и данные", "Code and data"),
-        "code",
-      ) +
-      "</div>",
-  );
+let past = null,
+  priorFiles = null;
+function raw(b64) {
+  return Uint8Array.from(atob(b64), (x) => x.charCodeAt(0));
 }
-function bytes(f) {
-  const b = atob(files[f].b64),
-    v = new Uint8Array(b.length);
-  for (let i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
-  return v;
-}
-function read(f) {
-  return new TextDecoder().decode(bytes(f));
-}
-function objectURL(f) {
-  const ext = f.split(".").pop();
-  return URL.createObjectURL(
-    new Blob([bytes(f)], {
-      type:
-        {
-          pdf: "application/pdf",
-          zip: "application/zip",
-          bib: "text/plain;charset=utf-8",
-          csv: "text/csv;charset=utf-8",
-          diff: "text/plain;charset=utf-8",
-        }[ext] || "application/octet-stream",
-    }),
-  );
-}
-function saveFile(f) {
-  if (!(f in files)) return;
-  const href = objectURL(f),
-    a = document.createElement("a");
-  a.download = f;
-  a.href = href;
+function save(name, data, type = "text/plain;charset=utf-8") {
+  const a = document.createElement("a"),
+    url = URL.createObjectURL(new Blob([data], { type }));
+  a.href = url;
+  a.download = name;
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(href), 60000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
-function dialog(title, content) {
-  const m = $("modal");
-  $("dialogtitle").textContent = title;
-  $("inner").innerHTML =
-    content + '<div class="fallback" role="status" id="feedback"></div>';
-  if (!m.open) m.showModal();
-  m.scrollTop = 0;
-  $("close").focus();
+function legacy() {
+  if (!past) past = read("past");
+  if (!priorFiles) {
+    const doc = new DOMParser().parseFromString(past, "text/html");
+    priorFiles = JSON.parse(doc.getElementById("blobs").textContent);
+  }
+  return priorFiles;
 }
-$("close").onclick = () => $("modal").close();
-$("modal").addEventListener("click", (e) => {
-  if (
-    e.target === $("modal") &&
-    e.clientX < $("modal").getBoundingClientRect().left
-  )
-    $("modal").close();
-});
-function citation(n) {
-  const f = "ghost-0" + n + ".bib";
-  dialog(
-    "GHOST-0" + n + "  /  BibTeX",
-    '<p class="small">' +
-      t(
-        "Запись для ссылки на неопубликованную работу. @Balanov — автор проекта; научное авторство не присвоено автоматически.",
-        "Citation for an unpublished work. @Balanov maintains the project; a research byline has not been inferred.",
-      ) +
-      '</p><pre id="bib">' +
-      esc(read(f)) +
-      '</pre><div class="actions"><button class="solid" data-copy="bib">' +
-      t("Копировать", "Copy") +
-      "</button>" +
-      download(f, ".bib") +
-      download("CITATIONS.bib", t("Все три", "All three")) +
-      "</div>",
+function downloadPrior(name) {
+  const item = legacy()[name];
+  if (!item) return;
+  save(
+    name,
+    raw(item.b64),
+    name.endsWith(".pdf") ? "application/pdf" : "text/plain;charset=utf-8",
   );
 }
-function inspection(id) {
-  let text = "",
-    formula = "",
-    source = "",
-    grid = "",
-    links = "";
-  const btn = (f, s) => download(f, s);
-  const id3 = id === 3;
-  if (id3) {
-    const stats = inventory();
-    text = t(
-      "У каждого раунда три времени, измеренные при одинаковой работе. Строки A — первый цикл, B — повтор. Порядок вариантов был случайным.",
-      "Each round has three times for the same work. A marks the original cycle, B its repeat. We randomized the order of the methods.",
-    );
-    formula =
-      t(
-        "Победа: grouped < cached. Считаем все 90 пар.",
-        "Win: grouped < cached. Count all 90 matched pairs.",
-      ) +
-      "\n" +
-      stats.map((x) => x.wins).join(" + ") +
-      " = " +
-      stats.reduce((a, b) => a + b.wins, 0) +
-      " / " +
-      db.rounds.length +
-      "\n\n" +
-      t("Сэкономлено по процессу:", "Time saved per process:") +
-      "\n100 × (1 − median(grouped_ms / cached_ms))";
-    source =
-      "GHOST-03/[recheck/]inventory/run{1,2,3}/timings.csv · case = ALL · ns ÷ 1,000,000";
-    links =
-      btn("inventory-ms.csv", "90 " + t("раундов", "rounds") + " · CSV") +
-      btn("GHOST-02.diff", t("Кеш · diff", "Cache · diff")) +
-      btn("GHOST-03.diff", t("Один проход · diff", "One pass · diff")) +
-      btn("tests.csv", t("Тесты", "Tests") + " · CSV");
-    grid = table(
-      [
-        t("Серия", "Series"),
-        "#",
-        "CPython · ms",
-        t("Кеш · мс", "Cache · ms"),
-        t("Проход · мс", "Pass · ms"),
-        t("Экономия", "Saved"),
-      ],
-      db.rounds.map((x) => [
-        letter(x),
-        x.round,
-        num(x.stock, 4),
-        num(x.cached, 4),
-        num(x.grouped, 4),
-        num(100 * (1 - x.grouped / x.cached)) + "%",
-      ]),
-    );
-  }
-  if (id === 1) {
-    text = t(
-      "31 парный раунд на каждую раскладку. Ниже первичный опыт и его повтор. График на странице использует первичный опыт. Микросекунды на пакет из 128 запросов.",
-      "31 paired rounds per layout. Both the original and the rerun are shown here. The chart uses the original. Times are in microseconds per 128 queries.",
-    );
-    formula =
-      "near: median(eager / scan) = " +
-      num(swap("near", 1).ratio) +
-      "×\nfar:  median(scan / eager) = " +
-      num(swap("far", 1).ratio) +
-      "×";
-    source =
-      "GHOST-01-recheck/clean/ghost-transfer/{results,rerun}/swap.csv · total_ns / loops / 1,000";
-    links = btn("swap-us.csv", "124 " + t("пары", "pairs") + " · CSV");
-    grid = table(
-      [
-        t("Цикл", "Cycle"),
-        t("Ключ", "Layout"),
-        "#",
-        "Scan · µs",
-        "Index · µs",
-        "Deferred · µs",
-      ],
-      db.swaps.map((v) => [
-        v.batch,
-        v.layout,
-        v.round,
-        num(v.scan, 3),
-        num(v.eager, 3),
-        num(v.defer, 3),
-      ]),
-    );
-  }
-  if (id === 2) {
-    const g = metadata(view.trial + 1);
-    text = t(
-      "Каждая строка здесь — один выпуск. В файле замеров — все 900 пар: 20 выпусков × 15 раундов × 3 процесса. Число вызовов измеряли отдельно, по одному преобразованию на файл.",
-      "Each row here is one release. The timing file has all 900 pairs: 20 releases × 15 rounds × 3 processes. Calls were counted separately, one conversion per file.",
-    );
-    formula =
-      "get_all(): " +
-      totals().join(" → ") +
-      "\n" +
-      t("На выпуск", "Per release") +
-      ": r = median(cached / stock)\n100 × (1 − median(r)) = " +
-      num(g.delta) +
-      "%  ·  " +
-      t("процесс ", "process ") +
-      (view.trial + 1);
-    source =
-      "GHOST-02/reproduction/extension/run{1,2,3}/{observations,inputs}.csv · new / pipeline · elapsed_ns / loops / 1,000. " +
-      t(
-        "Здесь измеряли прототип cached() из reproduction/extension/candidates.py в архиве 02. Патч для CPython сравнивали отдельно в опыте 03.",
-        "This measures the cached() prototype in reproduction/extension/candidates.py in archive 02. The CPython patch was compared separately in study 03.",
-      );
-    links =
-      btn("metadata-us.csv", "900 " + t("пар", "pairs") + " · CSV") +
-      btn("header-calls.csv", "get_all() · CSV");
-    grid = table(
-      [
-        t("Выпуск", "Release"),
-        "get_all()",
-        "CPython · µs",
-        t("Кеш · мкс", "Cache · µs"),
-        t("Экономия", "Saved"),
-      ],
-      g.items.map((x) => [
-        x.name,
-        x.calls + " → " + x.kept,
-        num(x.stock, 2),
-        num(x.cached, 2),
-        num((1 - x.ratio) * 100) + "%",
-      ]),
-    );
-  }
-  if (id === 4) {
-    const v = verdicts();
-    text = t(
-      "Нужны и попадания, и промахи, и прямая связь с тестовыми входами. Синтетической проверки скорости недостаточно. Все 48 решений — отказ. Код сторонних пакетов не исполнялся.",
-      "Require hits, misses and a direct link to test inputs. A fast synthetic test is not enough. All 48 decisions were abstentions. Third-party package code was not executed.",
-    );
-    formula =
-      "hits = " +
-      v.hits +
-      "\nqueries = 48 × 172 = " +
-      v.queries +
-      "\nabstain_support = " +
-      v.rejected;
-    source =
-      "GHOST-03/release-decisions.csv · GHOST-03/fixture-evidence/coverage.csv";
-    links = btn("decisions.csv", t("Решения · CSV", "Decisions · CSV"));
-    grid = table(
-      [
-        "ID",
-        t("Проект", "Project"),
-        t("Строка", "Line"),
-        t("Попадания", "Hits"),
-        t("Промахи", "Misses"),
-        t("Решение", "Decision"),
-      ],
-      db.decisions.map((v) => [
-        v.id,
-        v.project,
-        v.line,
-        v.hits,
-        v.misses,
-        v.decision,
-      ]),
-    );
-  }
-  const n = id === 4 ? 3 : id;
-  dialog(
-    sectionTitles()[id],
-    "<p>" +
-      text +
-      "</p><pre>" +
-      esc(formula) +
-      '</pre><div class="meta">' +
-      esc(source) +
-      '</div><div class="actions">' +
-      links +
-      download(
-        "GHOST-0" + n + ".zip",
-        t("Весь опыт", "Study archive"),
-        "code",
-      ) +
-      "</div>" +
-      grid +
-      '<p class="small">' +
-      t(
-        "Таблица округлена для чтения. CSV содержит значения с исходной точностью.",
-        "The table is rounded for readability. The CSV keeps the underlying precision.",
-      ) +
-      "</p>",
+function modal(title, body, wide = false) {
+  const d = el("dialog");
+  el("dialogTitle").textContent = title;
+  d.classList.toggle("past", wide);
+  el("inner").innerHTML = body;
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  el("close").focus({ preventScroll: true });
+}
+function patch(name) {
+  const s = db.evidence.scan.find((s) => s.function === name);
+  if (!s) return;
+  const lines = db.patches[name]
+    .split(nl)
+    .map(
+      (l) =>
+        `<span class="${l.startsWith("+") ? "plus" : l.startsWith("-") ? "minus" : ""}">${safe(l || " ")}</span>`,
+    )
+    .join("");
+  modal(
+    name + "() · " + s.path + ":" + s.line,
+    `<pre class="codepatch" tabindex="0">${lines}</pre><p class="note">${tr("Точный вывод scan. Патч меняет код на уровне модуля. Проверьте запуск и свои тесты до применения.", "Unedited scan output. This patch changes module-level work. Review startup and run your own tests before use.")}</p><div class="actions"><button class="btn primary" data-getpatch="${name}">${icon("save")} ${tr("Скачать diff", "Download diff")}</button><button class="btn" data-goresult="${name}">${tr("Сравнить время", "Compare timings")} →</button></div><details><summary>Inflection · MIT</summary><pre>${safe(db.mit)}</pre></details>`,
   );
 }
-async function copy(id) {
-  const el = $(id);
-  const status = $("modal").open ? $("feedback") : $("receipt");
+function table() {
+  const rows = selected();
+  const context = db[view.run].context.cases[view.case];
+  const cells = rows
+    .map(
+      (v) =>
+        `<tr><td>${v.worker ? "P" + v.worker + " · " : ""}#${v.pair}</td><td>${v.first}</td><td>${v.base_ns}</td><td>${v.patch_ns}</td><td class="${v.patch_ns < v.base_ns ? "plus" : "minus"}">${pct(100 * (1 - v.patch_ns / v.base_ns))}</td></tr>`,
+    )
+    .join("");
+  modal(
+    labels()[view.case] + " · " + (view.run === "evidence" ? "A" : "B"),
+    `<p class="note">${tr("Время в наносекундах. Отрицательная экономия — патч медленнее. Порядок указан для каждой пары.", "Nanoseconds. Negative savings mean the patch was slower. First shows which version ran first.")}</p><div class="tray" tabindex="0"><table><thead><tr>${[tr("Пара", "Pair"), tr("Первым", "First"), tr("До · нс", "Base · ns"), tr("После · нс", "Patch · ns"), tr("Экономия", "Saved")].map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${cells}</tbody></table></div><p class="note">${tr("Одинаковый результат", "Matching output")} · ${fmt(context.output_bytes, 0)} B · SHA-256</p><pre>${context.sha}</pre><button class="btn" data-csv>${icon("save")} ${tr("Весь цикл", "Full run")} · CSV</button>`,
+  );
+}
+function archive(id) {
+  if (!past) past = read("past");
+  modal(
+    tr("Архив GHOST · 01–03", "GHOST archive · 01–03"),
+    '<iframe title="GHOST 01–03" sandbox="allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe>',
+    true,
+  );
+  const frame = el("inner").querySelector("iframe");
+  const init =
+    "view.english = " + String(view.en) + "; view.pane = " + (id || 1) + ";";
+  const html = past
+    .replace('view.english = location.search.includes("lang=en");', init)
+    .replace(
+      '<html lang="ru">',
+      '<html lang="ru"' +
+        (document.documentElement.classList.contains("night")
+          ? ' class="night"'
+          : "") +
+        ">",
+    );
+  frame.srcdoc = id
+    ? html.replace(
+        "update();" + nl + "route(true);",
+        "update();" +
+          nl +
+          'route(true);document.getElementById("studies").scrollIntoView({behavior:"instant"});',
+      )
+    : html;
+}
+function cite(n) {
+  const file = "ghost-0" + n + ".bib";
+  const bib = new TextDecoder().decode(raw(legacy()[file].b64));
+  modal(
+    "GHOST-0" + n + " / BibTeX",
+    `<pre id="bib">${safe(bib)}</pre><button class="btn" data-legacy="${file}">${icon("save")} .bib</button>`,
+  );
+}
+function library() {
+  const t = tr;
+  const entries = [
+    null,
+    [
+      t("Две строки меняют выбор алгоритма", "Two rows reverse the choice"),
+      t(
+        "Когда строить индекс дороже, чем искать по списку.",
+        "When an index costs more than a scan.",
+      ),
+    ],
+    [
+      t("Что Python перечитывает 618 раз?", "What did Python read 618 times?"),
+      t(
+        "Кеш на время одного преобразования: 618 → 68 вызовов get_all().",
+        "A per-conversion cache: 618 → 68 calls to get_all().",
+      ),
+    ],
+    [
+      t("Собрать каталог за один проход", "One pass through an inventory"),
+      t(
+        "83 победы в 90 раундах у отдельной ручной оптимизации. Автопоиск отклонил все 48 идей.",
+        "A separately designed patch won 83 of 90 rounds. The search declined all 48 candidates.",
+      ),
+    ],
+    [
+      t("Проверка GHOST на Inflection", "A field test on Inflection"),
+      t(
+        "Четыре патча без ручных правок, два цикла замеров.",
+        "Four unedited patches. Two measurement cycles.",
+      ),
+    ],
+  ];
+  el("libraryRows").innerHTML = [4, 3, 2, 1]
+    .map(
+      (n) =>
+        `<article class="paperline"><b class="digit">0${n}</b><div><h3>${entries[n][0]}</h3><p>${entries[n][1]}</p></div><div class="actions">${n === 4 ? `<a class="btn" href="#flow">${t("Разбор", "Walkthrough")}</a><a class="btn" href="https://github.com/Balanov/ghost-research/tree/main/studies/GHOST-04">GitHub ↗</a><button class="btn" data-kit>${icon("save")} ZIP</button>` : `<button class="btn" data-past="${n}">${t("Опыт", "Study")} ↗</button><button class="btn" data-legacy="ghost-0${n}.pdf">${icon("save")} PDF</button><button class="btn" data-cite="${n}">BibTeX</button>`}</div></article>`,
+    )
+    .join("");
+}
+function commands() {
+  active("cmd", view.cmd);
+  const t = tr;
+  const cmds = {
+    scan: [
+      "scan ../my-project ../ghost-out",
+      t(
+        "Замените ../my-project на путь к своей папке. Укажите новую папку для отчёта вне проекта. Сканирование работает без сети.",
+        "Replace ../my-project with the source directory and choose a new report directory outside it. This scan runs offline.",
+      ),
+      t(
+        "В sites.json — файл, строка и причина. В errors.json — ошибки разбора. Просмотрите *.unverified.diff, проверьте на копии проекта результат, побочные эффекты и время. Не меняйте число и порядок записей или сигналов.",
+        "See sites.json for file, line and reason, errors.json for parse errors. Review *.unverified.diff, test behavior and time the workload on a copy. Preserve the count and order of writes and signals.",
+      ),
+    ],
+    demo: [
+      "demo ../inflection-report",
+      t(
+        "Скачает 15 КБ с PyPI, проверит хеш и просмотрит исходники Inflection. Код этой библиотеки не запускается.",
+        "Downloads 15 KB from PyPI, checks the hash and scans the Inflection sources without running them.",
+      ),
+      t(
+        "Получите четыре патча и sites.json. Статус needs_workload означает: ещё нужен тест на вашей задаче.",
+        "Expect four patches and sites.json. The needs_workload status means you still need a representative test.",
+      ),
+    ],
+    verify: [
+      "verify",
+      t(
+        "Пересчёт без интернета и запуска чужого кода. Он проверяет целостность данных, совпадение результатов и все 760 пар.",
+        "Offline audit, no third-party code execution. Checks data integrity, matching output, and all 760 pairs.",
+      ),
+      t(
+        "Обе серии результатов в терминале. Команда не собирает новые замеры.",
+        "Both recorded runs printed in the terminal. No new measurements are taken.",
+      ),
+    ],
+    repeat: [
+      "repeat ../field-cache ../field-new",
+      t(
+        "Только для Inflection. Нужны CPython 3.15.3, Git, интернет для первой загрузки и новая папка field-new. Проверено на Windows 11 x64.",
+        "Inflection only. Requires CPython 3.15.3, Git, internet for the first download and a new field-new folder. Tested on Windows 11 x64.",
+      ),
+      t(
+        "Запустит проверенную по хешу библиотеку и её тесты в отдельных процессах. Сначала изучите field.py. Результат: pairs.csv, tests.json и context.json.",
+        "Executes hash-pinned library code and tests in child processes. Inspect field.py before use. Outputs pairs.csv, tests.json and context.json.",
+      ),
+    ],
+  };
+  const [arg, desc, answer] = cmds[view.cmd];
+  el("commandBody").innerHTML =
+    `<div class="cmdline"><pre id="cmd">python -I -B ghost.py ${arg}</pre><button id="copy" aria-label="${t("Копировать команду", "Copy command")}" title="${t("Копировать", "Copy")}">${icon("copy")}</button></div><p>${desc}</p><p><strong>${t("На выходе.", "Output.")}</strong> ${answer}</p>`;
+  el("feedback").textContent = "";
+  el("kitInfo").innerHTML =
+    `${Math.ceil(kit.size / 1024)} KiB · ${t("сканер, стенд и результаты", "scanner, harness and results")}<br><a href="https://github.com/Balanov/ghost-research">${t("Клонировать репозиторий", "Clone the repository")} ↗</a>`;
+}
+function median(a) {
+  const arr = a.slice().sort((x, y) => x - y);
+  return (arr[(arr.length - 1) >> 1] + arr[arr.length >> 1]) / 2;
+}
+async function digest(b) {
+  const raw = await crypto.subtle.digest("SHA-256", b);
+  return Array.from(new Uint8Array(raw), (x) =>
+    x.toString(16).padStart(2, "0"),
+  ).join("");
+}
+async function verify() {
+  const receipt = el("receipt");
+  receipt.classList.remove("fail");
+  receipt.textContent = tr("Сверяю данные…", "Checking data…");
+  let total = 0,
+    hashed = 0;
+  const check = (ok) => {
+    if (!ok) throw Error("Mismatch");
+  };
   try {
-    await navigator.clipboard.writeText(el.textContent);
-    status.textContent = t("Скопировано.", "Copied.");
+    for (const run of ["evidence", "repeat"]) {
+      const data = db[run];
+      if (globalThis.crypto?.subtle) {
+        check(
+          (await digest(new TextEncoder().encode(data.csv))) === data.digest,
+        );
+        hashed++;
+      }
+      const rows = parse(data.csv);
+      check(rows.length === 380);
+      total += rows.length;
+      check(
+        Object.keys(data.tests).length === 5 &&
+          Object.values(data.tests).every(
+            (x) => x.exit === 0 && x.passed === 455,
+          ),
+      );
+      for (const key of order) {
+        const a = rows.filter((r) => r.case === key);
+        const ref = data.report[key];
+        const jobs = key === "cold" ? [0] : [1, 2, 3];
+        const stats = (vals, m) => {
+          check(
+            vals.length === m.pairs &&
+              vals.every(
+                (x) =>
+                  x.base_ns > 0 &&
+                  x.patch_ns > 0 &&
+                  x.patch_sha === x.base_sha &&
+                  x.base_sha === data.context.cases[key].sha,
+              ),
+          );
+          check(m.wins === vals.filter((x) => x.patch_ns < x.base_ns).length);
+          check(
+            Math.abs(
+              100 * (1 - median(vals.map((x) => x.patch_ns / x.base_ns))) -
+                m.saved,
+            ) < 1e-8,
+          );
+          check(
+            median(vals.map((x) => x.base_ns)) / 1e6 === m.base_ms &&
+              median(vals.map((x) => x.patch_ns)) / 1e6 === m.patch_ms &&
+              median(vals.map((x) => x.base_ns - x.patch_ns)) / 1e6 ===
+                m.delta_ms,
+          );
+        };
+        stats(a, ref);
+        check(a.length === jobs.length * 20);
+        jobs.forEach((n, i) => {
+          const v = a.filter((r) => r.worker === n);
+          check(
+            new Set(v.map((x) => x.pair)).size === 20 &&
+              v.every((x) => x.pair >= 1 && x.pair <= 20),
+          );
+          check(
+            ["base", "patch"].every(
+              (arm) => v.filter((x) => x.first === arm).length === 10,
+            ),
+          );
+          stats(v, ref.workers[i]);
+        });
+        if (key !== "cold")
+          check(
+            (ref.verdict === "pass") === ref.workers.every((x) => x.saved >= 5),
+          );
+      }
+    }
+    if (hashed === 2) check((await digest(raw(kit.b64))) === kit.sha);
+    receipt.textContent =
+      tr("Сошлось: " + total + " пар. ", "Matched: " + total + " pairs. ") +
+      (hashed === 2
+        ? tr(
+            "Оба CSV и ZIP сверены по SHA-256.",
+            "Both CSVs and the ZIP verified by SHA-256.",
+          )
+        : tr("SHA-256 недоступен.", "SHA-256 unavailable."));
+  } catch {
+    receipt.classList.add("fail");
+    receipt.textContent = tr(
+      "Расхождение. Сверьте данные с файлами в GitHub.",
+      "Mismatch. Check the source files on GitHub.",
+    );
+  }
+}
+async function copy() {
+  const line = el("cmd");
+  try {
+    await navigator.clipboard.writeText(line.textContent);
+    el("feedback").textContent = tr("Скопировано.", "Copied.");
   } catch {
     const range = document.createRange();
-    range.selectNodeContents(el);
-    const select = window.getSelection();
-    select.removeAllRanges();
-    select.addRange(range);
-    status.textContent = t(
+    range.selectNodeContents(line);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    el("feedback").textContent = tr(
       "Текст выделен. Нажмите Ctrl+C или ⌘C.",
       "Text selected. Press Ctrl+C or ⌘C.",
     );
   }
 }
-// Chart CSVs are generated with plain numeric cells and restricted project IDs.
-function csv(f) {
-  const [h, ...lines] = read(f).trim().split(/\r?\n/);
-  const keys = h.split(",");
-  return lines.map((s) => {
-    const row = s.split(",");
-    if (row.length !== keys.length) throw Error(f);
-    return Object.fromEntries(
-      keys.map((k, i) => [k, Number.isFinite(+row[i]) ? +row[i] : row[i]]),
-    );
-  });
+function setCase(k, scroll = false) {
+  view.case = k;
+  view.pair = 0;
+  drawResults();
+  if (scroll) el("numbers").scrollIntoView({ block: "start" });
 }
-async function recalc() {
-  const out = $("receipt");
-  out.textContent = t("Сверяем пары…", "Checking pairs…");
-  try {
-    let digests = 0;
-    const all = [
-      "inventory-ms.csv",
-      "swap-us.csv",
-      "metadata-us.csv",
-      "header-calls.csv",
-      "decisions.csv",
-      "tests.csv",
-    ];
-    for (const f of all) {
-      if (globalThis.crypto?.subtle) {
-        const h = await crypto.subtle.digest("SHA-256", bytes(f));
-        if (
-          Array.from(new Uint8Array(h), (x) =>
-            x.toString(16).padStart(2, "0"),
-          ).join("") !== files[f].sha
-        )
-          throw Error(f);
-        digests++;
-      }
-    }
-    const pairs = csv(all[0]),
-      swapdata = csv(all[1]),
-      mc = csv(all[2]),
-      hdr = csv(all[3]),
-      dec = csv(all[4]),
-      tests = csv(all[5]);
-    const must = (x) => {
-      if (!x) throw Error("data");
-    };
-    must(
-      pairs.length === 90 &&
-        new Set(pairs.map((v) => [v.batch, v.worker, v.round].join(":")))
-          .size === 90 &&
-        pairs.filter((v) => v.grouped < v.cached).length === 83,
-    );
-    must(
-      mc.length === 900 &&
-        swapdata.length === 124 &&
-        hdr.length === 20 &&
-        dec.length === 48 &&
-        tests.length === 12,
-    );
-    for (const g of inventory()) {
-      const rr = pairs.filter((x) => letter(x) === g.id);
-      must(
-        rr.length === 15 &&
-          Math.abs(saving(rr, "grouped", "cached") - g.cache) < 1e-8,
-      );
-    }
-    for (const i of [1, 2, 3]) {
-      const per = hdr.map((v) => {
-        const rr = mc.filter((x) => x.worker === i && x.release === v.release);
-        must(rr.length === 15);
-        return medianRatio(rr, "cached", "stock");
-      });
-      must(Math.abs(100 * (1 - meanMiddle(per)) - metadata(i).delta) < 1e-8);
-    }
-    for (const key of ["near", "far"])
-      for (const n of [1, 2]) {
-        const rr = swapdata.filter((x) => x.batch === n && x.layout === key);
-        must(
-          rr.length === 31 &&
-            Math.abs(
-              (key === "near"
-                ? medianRatio(rr, "eager", "scan")
-                : medianRatio(rr, "scan", "eager")) - swap(key, n).ratio,
-            ) < 1e-8,
-        );
-      }
-    must(
-      hdr.reduce((n, v) => n + v.stock, 0) === 618 &&
-        hdr.reduce((n, v) => n + v.cached, 0) === 68 &&
-        dec.reduce((n, v) => n + v.hits, 0) === 0 &&
-        dec.reduce((n, v) => n + v.misses, 0) === 8256 &&
-        dec.every((v) => v.decision === "abstain_support"),
-    );
-    must(
-      tests.filter(
-        (x) =>
-          x.module === "all" &&
-          x.passed === 88 &&
-          x.skipped === 4 &&
-          x.errors === 0 &&
-          x.failures === 0,
-      ).length === 3,
-    );
-    out.textContent =
-      t(
-        "Сошлось: 124 пары, 900 пар и 83 победы из 90. Рекомендаций: 0 из 48. ",
-        "Matched: 124 pairs, 900 pairs, 83 wins out of 90. Recommendations: 0 of 48. ",
-      ) +
-      (digests === 6
-        ? t("Проверены 6 хешей SHA-256.", "6 SHA-256 digests checked.")
-        : t(
-            "Проверены числа; SHA-256 в этом браузере недоступен.",
-            "Numbers checked; SHA-256 unavailable in this browser.",
-          ));
-  } catch {
-    out.textContent = t(
-      "Проверка не прошла. Не полагайтесь на эти значения; сверьте с архивом.",
-      "Verification failed. Do not rely on these values; check the archives.",
-    );
-  }
-}
-function update() {
-  document.documentElement.lang = t("ru", "en");
-  document.title = t(
-    "GHOST — исследования скорости Python",
-    "GHOST — Python performance studies",
+function outputCsv() {
+  save(
+    "GHOST-04-" + (view.run === "evidence" ? "A" : "B") + "-pairs.csv",
+    db[view.run].csv,
+    "text/csv;charset=utf-8",
   );
-  $("ru").setAttribute("aria-pressed", String(!view.english));
-  $("en").setAttribute("aria-pressed", String(view.english));
-  $("receipt").textContent = "";
-  renderGrid();
-  study();
-  pub();
-  $("theme").setAttribute("aria-label", t("Сменить тему", "Switch theme"));
 }
-function route(move) {
-  const route = location.hash.match(/^#study-(1|2|3|4)$/);
-  if (route) {
-    view.pane = +route[1];
-    study();
-    if (move) $("studies").scrollIntoView({ block: "start" });
+function paint() {
+  document.documentElement.lang = tr("ru", "en");
+  document.title = tr(
+    "GHOST — как сократить работу при вызове Python-функции",
+    "GHOST — Reduce work per Python call",
+  );
+  el("ru").setAttribute("aria-pressed", String(!view.en));
+  el("en").setAttribute("aria-pressed", String(view.en));
+  el("theme").setAttribute("aria-label", tr("Сменить тему", "Switch theme"));
+  renderHero();
+  renderCounts();
+  renderStory();
+  drawResults();
+  commands();
+  library();
+  el("receipt").textContent = "";
+  el("notice").textContent = db.mit;
+}
+function goHash() {
+  const h = location.hash.slice(1);
+  if (["study-1", "study-2", "study-3", "study-4"].includes(h))
+    archive(Number(h.slice(-1)));
+  if (h === "studies") el("library").scrollIntoView();
+  if (h === "replicate") el("start").scrollIntoView();
+}
+el("dialog").addEventListener("close", () => {
+  el("inner").replaceChildren();
+  if (location.hash.startsWith("#study-")) {
+    try {
+      history.replaceState(null, "", "#library");
+    } catch {}
   }
-}
+});
+el("seePairs").onclick = () => {
+  view.run = "evidence";
+  setCase(view.scope);
+};
+el("numbers").addEventListener("keydown", (e) => {
+  const k = e.target.closest("[data-pair]");
+  if (!k) return;
+  const items = selected().length;
+  const cols = matchMedia("(max-width:560px)").matches ? 10 : 20;
+  const dx = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -cols, ArrowDown: cols }[
+    e.key
+  ];
+  if (dx) {
+    e.preventDefault();
+    updatePair((view.pair + items + dx) % items, true);
+  }
+});
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  const a = b.dataset;
-  if (a.file) {
-    saveFile(a.file);
-    return;
+  const d = b.dataset,
+    id = b.id;
+  if (id === "ru" || id === "en") {
+    view.en = id === "en";
+    paint();
   }
-  if (a.check) inspection(+a.check);
-  if (a.cite) citation(+a.cite);
-  if (a.read) readNote(+a.read);
-  if (a.copy) copy(a.copy);
-  if (a.id) {
-    view.pane = +a.id;
-    study();
-    try {
-      history.pushState(null, "", "#study-" + a.id);
-    } catch {
-      location.hash = "study-" + a.id;
-    }
-  }
-  if (a.switch) {
-    view[a.switch] = +a.index;
-    study();
-    const focus = $("story").querySelector(
-      '[data-switch="' + a.switch + '"][aria-pressed="true"]',
+  if (id === "theme") {
+    b.setAttribute(
+      "aria-pressed",
+      String(document.documentElement.classList.toggle("night")),
     );
-    if (focus) focus.focus({ preventScroll: true });
   }
+  if (id === "sampleBtn") {
+    view.sample = (view.sample + 1) % samples.length;
+    sample();
+  }
+  if (d.scope) {
+    view.scope = d.scope;
+    renderHero();
+  }
+  if (d.step !== undefined || id === "nextStep") {
+    view.step = id === "nextStep" ? view.step + 1 : Number(d.step);
+    renderStory();
+    if (id === "nextStep")
+      el("steps")
+        .querySelector("[aria-pressed=true]")
+        .focus({ preventScroll: true });
+  }
+  if (d.patch) patch(d.patch);
+  if (d.getpatch)
+    save(
+      db.evidence.scan.find((x) => x.function === d.getpatch)
+        .unverified_preview,
+      db.patches[d.getpatch],
+    );
+  if (d.goresult) {
+    el("dialog").close();
+    setCase(d.goresult, true);
+  }
+  if (d.skipcase) setCase(d.skipcase, true);
+  if (d.run) {
+    view.run = d.run;
+    view.pair = 0;
+    drawResults();
+  }
+  if (d.case) {
+    setCase(d.case);
+    el("worklist")
+      .querySelector("[aria-pressed=true]")
+      .focus({ preventScroll: true });
+  }
+  if (d.pair !== undefined) updatePair(Number(d.pair));
+  if (id === "slower") {
+    const a = selected().flatMap((v, i) => (v.patch_ns > v.base_ns ? [i] : []));
+    if (a.length) updatePair(a.find((i) => i > view.pair) ?? a[0]);
+  }
+  if (id === "recalc") verify();
+  if (id === "rowsBtn") table();
+  if (id === "getCsv" || d.csv !== undefined) outputCsv();
+  if (d.kit !== undefined)
+    save("GHOST-04.zip", raw(kit.b64), "application/zip");
+  if (d.cmd) {
+    view.cmd = d.cmd;
+    commands();
+  }
+  if (id === "copy") copy();
+  if (d.past !== undefined) archive(Number(d.past));
+  if (d.legacy) downloadPrior(d.legacy);
+  if (d.cite) cite(d.cite);
+  if (id === "close") el("dialog").close();
 });
-$("en").onclick = () => {
-  view.english = true;
-  update();
-};
-$("ru").onclick = () => {
-  view.english = false;
-  update();
-};
-$("theme").onclick = () => {
-  const night = document.documentElement.classList.toggle("night");
-  $("theme").innerHTML = icon(night ? "sun" : "moon");
-  $("theme").setAttribute("aria-pressed", String(night));
-};
-$("recalc").onclick = recalc;
-document
-  .querySelectorAll("i[data-icon]")
-  .forEach((i) => (i.outerHTML = icon(i.dataset.icon)));
-window.addEventListener("hashchange", () => route(true));
-view.english = location.search.includes("lang=en");
-update();
-route(true);
+window.addEventListener("hashchange", goHash);
+paint();
+goHash();

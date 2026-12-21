@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 356" width="1120" height="356" role="img" aria-label="GHOST found four opportunities in Inflection. The unchanged underscore patch saved 12.92% on the EC2 job, 12.93% in the repeat. Import plus a single call showed no clear gain.">
+<rect width="1120" height="356" rx="24" fill="#142439"/>
+<g font-family="ui-monospace,Consolas,monospace" font-size="16" fill="#b2c7dd">
+<text x="43" y="49">GHOST / 04   ·   INFLECTION 0.5.1</text><text x="650" y="49">EC2   /   7,665 FIELD NAMES</text>
+<text x="45" y="157" fill="#ffa99b">− word = re.sub(pattern, repl, word)</text><text x="45" y="190" fill="#88f0c6">+ word = compiled.sub(repl, word)</text>
+<text x="45" y="223" font-size="14">One pattern shown · both now resolved at import</text><text x="45" y="244" font-size="13" fill="#88f0c6">Warm lookups: 15,330 → 0 · Pattern.sub still called 15,330 times</text>
+<text x="650" y="103">Original</text><text x="1072" y="103" text-anchor="end" fill="white">34.87 ms</text><text x="650" y="176">Patched</text><text x="1072" y="176" text-anchor="end" fill="white">29.90 ms</text>
+</g>
+<g fill="#fff" font-family="Arial, sans-serif"><text x="42" y="108" font-weight="bold" font-size="37">One function. 7,665 calls.</text>
+<path d="M606 42V234M43 259H1077" fill="none" stroke="#40516b"/>
+<rect x="650" y="115" width="422" height="18" rx="5" fill="#8299bd"/><rect x="650" y="188" width="362" height="18" rx="5" fill="#79e7bd"/>
+<text x="650" y="233" font-size="15" fill="#b2c7dd">Median batch times · paired savings below</text>
+<text x="44" y="305" font-size="21" font-weight="bold">4 patches</text><text x="44" y="330" font-size="15" fill="#b2c7dd">from the scanner</text>
+<text x="277" y="305" font-size="21" font-weight="bold">455 / 455</text><text x="277" y="330" font-size="15" fill="#b2c7dd">tests per variant</text>
+<text x="510" y="305" font-size="21" font-weight="bold" fill="#79e7bd">12.92%  /  12.93%</text><text x="510" y="330" font-size="15" fill="#b2c7dd">time saved · two runs, one host</text>
+<text x="833" y="305" font-size="21" font-weight="bold" fill="#ffd397">No clear gain</text><text x="833" y="330" font-size="15" fill="#b2c7dd">import + one call</text></g>
+</svg>
