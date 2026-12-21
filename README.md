@@ -1,6 +1,6 @@
 # GHOST · When is a cache worth it?
 
-[Explore the 90 rounds](https://80d5849868tvp.space.mcode.io/?lang=en) · [Русский](#по-русски) · [Complete research archive](https://80d5849868tvp.space.mcode.io/GHOST-Research.zip) · [BibTeX](CITATIONS.bib)
+[Explore the 90 rounds](https://balanov.github.io/ghost-research/?lang=en) · [Русский](#по-русски) · [Complete research archive](https://balanov.github.io/ghost-research/GHOST-Research.zip) · [BibTeX](CITATIONS.bib) · [Checksums](docs/SHA256SUMS.txt)
 
 ![One pass won 83 of 90 paired rounds; each ghost is a single comparison.](assets/rounds.svg)
 
@@ -12,9 +12,9 @@ The grouped implementation won the other **83 of 90** comparisons. Median time s
 
 | Question | Manuscript and citation | Measurements | Implementation |
 |---|---|---|---|
-| Can moving two rows reverse an optimization? | [01 · draft](https://80d5849868tvp.space.mcode.io/papers/ghost-01.pdf) · [BibTeX](papers/ghost-01.bib) | [124 paired rounds](data/swap-us.csv) | [Swap fixture](studies/GHOST-01-recheck/clean/ghost-transfer/swap.py) |
-| Why scan the same headers more than once? | [02 · note](https://80d5849868tvp.space.mcode.io/papers/ghost-02.pdf) · [BibTeX](papers/ghost-02.bib) | [900 pairs](data/metadata-us.csv) · [618 → 68 calls](data/header-calls.csv) | [In-memory prototype](studies/GHOST-02/reproduction/extension/candidates.py) |
-| Does it still help when files are read? | [03 · note](https://80d5849868tvp.space.mcode.io/papers/ghost-03.pdf) · [BibTeX](papers/ghost-03.bib) | [90 rounds](data/inventory-ms.csv) · [Test record](data/tests.csv) | [Cache patch](studies/GHOST-03/cpython/GHOST-02.diff) · [One-pass patch](studies/GHOST-03/cpython/GHOST-03.diff) |
+| Can moving two rows reverse an optimization? | [01 · draft](https://balanov.github.io/ghost-research/ghost-01.pdf) · [BibTeX](papers/ghost-01.bib) | [124 paired rounds](data/swap-us.csv) | [Swap fixture](studies/GHOST-01-recheck/clean/ghost-transfer/swap.py) |
+| Why scan the same headers more than once? | [02 · note](https://balanov.github.io/ghost-research/ghost-02.pdf) · [BibTeX](papers/ghost-02.bib) | [900 pairs](data/metadata-us.csv) · [618 → 68 calls](data/header-calls.csv) | [In-memory prototype](studies/GHOST-02/reproduction/extension/candidates.py) |
+| Does it still help when files are read? | [03 · note](https://balanov.github.io/ghost-research/ghost-03.pdf) · [BibTeX](papers/ghost-03.bib) | [90 rounds](data/inventory-ms.csv) · [Test record](data/tests.csv) | [Cache patch](studies/GHOST-03/cpython/GHOST-02.diff) · [One-pass patch](studies/GHOST-03/cpython/GHOST-03.diff) |
 | What failed to transfer? | [Workload design](studies/GHOST-03/WORKLOADS.md) | [48 abstentions](data/decisions.csv) | [Coverage audit](studies/GHOST-03/fixture_probe.py) |
 
 A and B are the primary cycle and its repeat on the same machine. Each includes three processes with 15 randomized rounds apiece. Time saved is 100 × (1 − median(grouped / cached)) for pairs from one process, not a ratio of two unrelated medians.
@@ -37,13 +37,13 @@ python -I -B studies/GHOST-03/test_invent.py
 
 ## Full reproduction and offline site
 
-This repository exposes all 57 Python source files, experiment protocols, locked inputs, chart data, two CPython diffs, citations, web templates and figure. **For raw timing journals, binary files, full audits and rebuilding, use the [478-file snapshot](https://80d5849868tvp.space.mcode.io/GHOST-Research.zip)** rather than the GitHub source download. The snapshot contains the three original study archives, recorded outputs, PDFs, fonts and offline index.html. Verify its SHA-256 before extraction:
+This repository exposes all 57 Python source files, experiment protocols, locked inputs, chart data, two CPython diffs, citations, web templates and figure. **For raw timing journals, binary files, full audits and rebuilding, use the [478-file snapshot](https://balanov.github.io/ghost-research/GHOST-Research.zip)** or the same file in the [docs directory](docs/GHOST-Research.zip). The snapshot contains the three original study archives, recorded outputs, PDFs, fonts and offline index.html. Verify its SHA-256 before extraction:
 
 ~~~text
 ef4f8a6ee2be28bbbccb4d13de7de952d2df75240da96187ea5fd24e15ea89c7  GHOST-Research.zip
 ~~~
 
-Open index.html from the snapshot for a self-contained experience. The [checksums](https://80d5849868tvp.space.mcode.io/SHA256SUMS.txt) identify the original files. The hosting service adds its own analytics and badge to the served page, so the index.html digest refers to the offline file. From the extracted GHOST-Research folder:
+Open index.html from the snapshot for a self-contained experience. The [checksums](https://balanov.github.io/ghost-research/SHA256SUMS.txt) identify the original files. These digests cover the files served by GitHub Pages. The snapshot preserves the original offline page; its navigation differs from the hosted edition, but all 19 embedded files are byte-identical. From the extracted GHOST-Research folder:
 
 ~~~sh
 python -I -B reproduce.py
@@ -60,7 +60,7 @@ Independent project by [@Balanov](https://github.com/Balanov). One draft and two
 
 ## По-русски
 
-[Открыть интерактивный GHOST](https://80d5849868tvp.space.mcode.io/) · [Скачать полный комплект](https://80d5849868tvp.space.mcode.io/GHOST-Research.zip)
+[Открыть интерактивный GHOST](https://balanov.github.io/ghost-research/) · [Скачать полный комплект](https://balanov.github.io/ghost-research/GHOST-Research.zip)
 
 На одном компьютере сравнили три способа собрать JSON-каталог из метаданных 100 выпусков Python-пакетов. Группировка за один проход опередила кеш в 83 из 90 парных раундов. В оставшихся семи быстрее оказался кеш. На сайте можно выбрать любой замер и проверить обе цифры. Установка пакетов в эксперимент не входила.
 
