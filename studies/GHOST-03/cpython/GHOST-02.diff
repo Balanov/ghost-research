@@ -1,0 +1,19 @@
+--- a/Lib/importlib/metadata/_adapters.py
++++ b/Lib/importlib/metadata/_adapters.py
+@@ -126,11 +126,14 @@
+         per PEP 0566.
+         """
+ 
+-        def transform(key):
++        from functools import cache as _ghost_cache
++        @_ghost_cache
++        def transform(_ghost_item):
++            key = FoldedCase(_ghost_item)
+             value = self.get_all(key) if key in self.multiple_use_keys else self[key]
+             if key == 'Keywords':
+                 value = re.split(r'\s+', value)
+             tk = key.lower().replace('-', '_')
+             return tk, value
+ 
+-        return dict(map(transform, map(FoldedCase, self)))
++        return dict(map(transform, self))

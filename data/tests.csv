@@ -1,0 +1,13 @@
+variant,module,total,passed,skipped,failures,errors,json_tests,exit,after_exit_rename
+stock,test_api,36,36,0,0,0,3,0,True
+stock,test_main,39,37,2,0,0,0,0,True
+stock,test_zip,17,15,2,0,0,0,0,True
+stock,all,92,88,4,0,0,3,0,True
+patched,test_api,36,36,0,0,0,3,0,True
+patched,test_main,39,37,2,0,0,0,0,True
+patched,test_zip,17,15,2,0,0,0,0,True
+patched,all,92,88,4,0,0,3,0,True
+grouped,test_api,36,36,0,0,0,3,0,True
+grouped,test_main,39,37,2,0,0,0,0,True
+grouped,test_zip,17,15,2,0,0,0,0,True
+grouped,all,92,88,4,0,0,3,0,True

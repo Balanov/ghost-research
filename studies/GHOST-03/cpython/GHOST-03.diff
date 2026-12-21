@@ -1,0 +1,31 @@
+--- a/Lib/importlib/metadata/_adapters.py
++++ b/Lib/importlib/metadata/_adapters.py
+@@ -126,6 +126,28 @@
+         per PEP 0566.
+         """
+ 
++        # Linear grouping for plain metadata. Keep the old path for subclasses,
++        # custom policies, and non-text fields. Replay normalized assignments
++        # in input order: X-Y and X_Y are different names sharing an output key.
++        if type(self) is Message and self.policy is email.policy.compat32:
++            grouped = {}
++            result = {}
++            for raw_name, raw_value in self.items():
++                if type(raw_name) is not str or type(raw_value) is not str:
++                    break
++                name = raw_name.lower()
++                if name in self.multiple_use_keys:
++                    if name not in grouped:
++                        grouped[name] = []
++                    grouped[name].append(raw_value)
++                elif name not in grouped:
++                    grouped[name] = (
++                        re.split(r'\s+', raw_value) if name == 'keywords' else raw_value
++                    )
++                result[name.replace('-', '_')] = grouped[name]
++            else:
++                return result
++
+         def transform(key):
+             value = self.get_all(key) if key in self.multiple_use_keys else self[key]
+             if key == 'Keywords':
