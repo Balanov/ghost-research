@@ -82,16 +82,16 @@ function renderHero() {
     cold = key === "cold";
   const caption = {
     ec2_json: tr(
-      "времени для схемы EC2: JSON → 7 665 имён → JSON",
-      "time for the EC2 model: JSON → 7,665 names → JSON",
+      "времени на разбор JSON, обработку имён и сборку списка",
+      "time to parse JSON, convert names and write the list",
     ),
     underscore: tr(
-      "времени на 7 665 имён без обработки JSON",
-      "time on 7,665 names without the JSON work",
+      "времени на преобразование готового списка имён",
+      "time to convert names already in memory",
     ),
     cold: tr(
-      "импорт + один вызов. Патч выиграл 11 из 20 пар.",
-      "import + one call. The patch won 11 of 20 pairs.",
+      "При импорте и одном вызове патч был быстрее в 11 из 20 сравнений.",
+      "For import and one call, the patch was faster in 11 of 20 pairs.",
     ),
   }[key];
   const bar = (b, n) =>
@@ -101,14 +101,14 @@ function renderHero() {
     bar(false, m.base_ms) +
     bar(true, m.patch_ms);
   el("seePairs").textContent =
-    tr("К " + m.pairs + " парам", "See " + m.pairs + " pairs") + " ↘";
+    tr("Серия A: " + m.pairs + " пар", "Run A: " + m.pairs + " pairs") + " ↘";
 }
 function renderCounts() {
   const counts = db.trace;
   const rows = [
     ["re._compile", tr("Поиск шаблона в кеше", "Pattern lookups")],
-    ["Pattern.sub", tr("Вызовы замены", "Substitution calls")],
-    ["re._compiler.compile", tr("Компиляции шаблона", "Pattern compilations")],
+    ["Pattern.sub", tr("Вызовы Pattern.sub", "Substitution calls")],
+    ["re._compiler.compile", tr("Новые компиляции", "Pattern compilations")],
   ];
   el("counters").innerHTML =
     "<div><span>" +
@@ -136,52 +136,55 @@ function renderStory() {
   const t = tr;
   const phases = [
     [
-      t("Сканер · без запуска чужого кода", "Scanner · no target execution"),
-      t("Четыре функции с повторяющимися вызовами", "Four places worth a look"),
+      t("Отчёт GHOST", "GHOST scan report"),
       t(
-        "На входе — папка с четырьмя файлами Python. GHOST разобрал их синтаксис и обнаружил вызовы re.sub с постоянными шаблонами. Выберите строку, чтобы увидеть настоящий diff.",
-        "GHOST parsed all four Python files and spotted calls to re.sub with fixed patterns. Pick a row to read its actual diff.",
+        "Четыре функции используют постоянные шаблоны",
+        "Four functions use fixed patterns",
+      ),
+      t(
+        "Мы передали сканеру все четыре Python-файла Inflection. GHOST нашёл вызовы re.sub с фиксированными регулярными выражениями. Выберите функцию, чтобы посмотреть предложенную правку.",
+        "GHOST scanned all four Python files in the library. In the functions below, re.sub uses the same patterns on each call. Select a function to see its patch.",
       ),
       `<div class="codebox">${db.evidence.scan.map((s) => `<button class="found" data-patch="${s.function}"><b>${s.function}()</b><span>L${s.line}</span><span>${s.variants.length} ${t("вар.", "alts")} ↗</span></button>`).join("")}</div>`,
       t(
-        "18 вариантов. Для каждой функции взяли первый, без отбора по скорости.",
-        "18 alternatives. First preview per function, not the fastest of 18.",
+        "GHOST нашёл 18 вариантов и сохранил первый для каждой функции.",
+        "GHOST listed 18 alternatives and saved the first one for each function.",
       ),
     ],
     [
-      t("Сканер · без ручной правки", "Scanner · no manual edits"),
       t(
-        "Два шаблона вынесены из функции",
-        "Two regexes move outside the function",
+        "Предложение GHOST для underscore()",
+        "GHOST suggestion for underscore()",
       ),
+      t("Подготовить шаблоны один раз", "Prepare both patterns at import"),
       t(
-        "В underscore() один и тот же код вызывается для каждого имени. GHOST предлагает один раз создать два объекта шаблонов и вызывать их методы напрямую.",
-        "Each name goes through the same calls in underscore(). GHOST proposes creating the two pattern objects once and using their methods directly.",
+        "Имена полей меняются, а два регулярных выражения остаются прежними. GHOST предложил создать объекты шаблонов при импорте модуля. Тогда функция сможет сразу вызвать метод sub() у каждого из них.",
+        "The field names change, but the two regular expressions stay the same. GHOST suggested storing both patterns when the module loads so each call can use their sub() methods directly.",
       ),
-      `<div class="codebox"><div class="minus">− word = re.sub(pattern, repl, word)</div><div class="plus">+ rx = re.compile(pattern)  # ${t("при импорте", "at import")}</div><div class="plus">+ word = rx.sub(repl, word)</div></div><p class="note">${t("Схема одной замены. Python уже кеширует выражения: речь о более прямом вызове, а не о компиляции на каждом шаге.", "One simplified substitution. Python already caches patterns: this is a more direct call, not a full compilation avoided on every step.")}</p>`,
-      `<button class="textlink" data-patch="underscore">${t("Полный diff", "Full diff")} ↗</button>`,
+      `<div class="codebox"><div class="minus">− word = re.sub(pattern, repl, word)</div><div class="plus">+ rx = re.compile(pattern)  # ${t("при импорте", "at import")}</div><div class="plus">+ word = rx.sub(repl, word)</div></div><p class="note">${t("Здесь показан один шаблон в упрощённом виде. Прямой вызов метода позволяет пропустить поиск шаблона в кеше Python.", "This simplified example shows one pattern. Calling its method directly skips a lookup in Python’s pattern cache.")}</p>`,
+      `<button class="textlink" data-patch="underscore">${t("Открыть полный патч", "Full diff")} ↗</button>`,
     ],
     [
+      t("Проверка на копиях библиотеки", "Tests on separate copies"),
+      t("Все версии прошли 455 тестов", "Every version passed all 455 tests"),
       t(
-        "Отдельная проверка · не часть scan",
-        "Separate validation · not part of scan",
+        "Каждый из четырёх патчей мы применили к отдельной копии Inflection без ручных правок. Затем запустили штатные тесты и сравнили результаты с оригиналом на одних и тех же данных.",
+        "We applied each patch as written to a separate copy of Inflection. Then we ran the library’s own tests and compared each variant with the original on identical inputs.",
       ),
-      t("Меняется скорость, а ответ?", "Did the output change?"),
-      t(
-        "Мы написали стенд и взяли описания API из Botocore. Каждый из четырёх патчей применяли к отдельной чистой копии Inflection. Ни один diff не исправляли вручную.",
-        "We built a harness around API models from Botocore. Each preview was applied to its own clean copy of Inflection without hand edits.",
-      ),
-      `<div class="codebox"><div>${t("Оригинал", "Original")} · 455 / 455 ✓</div><div>${t("Каждая из 4 копий", "Each of 4 copies")} · 455 / 455 ✓</div><div class="add">EC2 · ${fmt(db.evidence.context.cases.ec2_json.output_bytes, 0)} ${t("байт совпали", "identical bytes")} ✓</div></div><p>${t("Проверены штатные тесты библиотеки и ответы на наших данных. Это не доказательство для любого входа.", "These are upstream tests and output checks on our inputs, not a proof for every input.")}</p>`,
+      `<div class="codebox"><div>${t("Оригинал", "Original")} · 455 / 455 ✓</div><div>${t("Каждая из 4 копий", "Each of 4 copies")} · 455 / 455 ✓</div><div class="add">EC2 · ${fmt(db.evidence.context.cases.ec2_json.output_bytes, 0)} ${t("байт совпали", "identical bytes")} ✓</div></div><p>${t("Для underscore() мы сравнили весь список имён из описания EC2. Обе версии выдали одинаковый JSON, байт в байт.", "For underscore(), we compared the complete list of EC2 field names. The JSON output matched byte for byte.")}</p>`,
       `<a class="textlink" href="https://github.com/Balanov/ghost-research/blob/main/studies/GHOST-04/evidence/tests.json">tests.json ↗</a>`,
     ],
     [
-      t("Решение · для разработчика", "Decision · for the developer"),
-      t("Для пакета имён — да. Для одного?", "For a batch, yes. For one call?"),
+      t("Вывод по результатам замеров", "What the timings show"),
       t(
-        "В каждом из трёх процессов экономия на EC2 была не меньше 5%. Во втором цикле на том же компьютере условие снова выполнилось.",
-        "All three processes cleared the 5% threshold on EC2. The repeat on the same machine also passed.",
+        "Патч ускорил обработку списка имён",
+        "The patch helped on a large batch",
       ),
-      `<div class="outcome">${t("Вынести на ревью для пакетной обработки. Не применять автоматически.", "Review for batch processing. Do not apply automatically.")}</div><p>${t("Импорт и один вызов: разница около 1%, выигрыш только в 11 из 20 пар в каждом цикле. Если это ваш сценарий, оставьте исходный код.", "For import plus a single call, the gap was about 1%, with just 11 wins in 20 pairs per run. For that scenario, keep the original.")}</p>`,
+      t(
+        "Обработка JSON с 7 665 именами полей заняла на 4,39 мс меньше в первой серии и на 4,73 мс меньше во второй. В каждом из трёх процессов время сократилось как минимум на 5%.",
+        "Processing one JSON document with 7,665 field names saved 4.39 ms in run A and 4.73 ms in run B. All three processes saved at least 5% in both runs.",
+      ),
+      `<div class="outcome">${t("Если вы регулярно обрабатываете тысячи имён полей, проверьте этот патч на своих данных.", "If you batch thousands of names, try the patch on your own inputs.")}</div><p>${t("При импорте и одном вызове разница составила около 1%. В обеих сериях патч оказался быстрее лишь в 11 из 20 сравнений. Для разового вызова мы бы оставили исходный код.", "For import plus a single call, the gap was about 1%, with just 11 wins in 20 pairs per run. For that scenario, keep the original.")}</p>`,
       `<button class="textlink" data-skipcase="cold">${t("Посмотреть первый вызов", "Inspect first call")} ↓</button>`,
     ],
   ];
@@ -233,20 +236,20 @@ function heading(key) {
 function explanation(key) {
   return {
     ec2_json: tr(
-      "Разбор JSON → имена полей → underscore → новый JSON.",
+      "Время включает разбор JSON, преобразование имён через underscore() и запись списка в JSON.",
       "Parse JSON → field names → underscore → new JSON.",
     ),
     s3_json: tr(
-      "Тот же патч и другие данные. Входы S3 не смешаны с EC2.",
-      "Same patch, different inputs. S3 data is kept apart from EC2.",
+      "Мы повторили полную обработку JSON с тем же патчем для underscore() на описании API S3.",
+      "We ran the full JSON task on the S3 API description with the same underscore() patch.",
     ),
     underscore: tr(
-      "Список имён уже в памяти. Без разбора и записи JSON.",
+      "Мы подготовили список заранее и замерили только преобразование имён.",
       "Field names already in memory. No JSON parsing or encoding.",
     ),
     camelize: tr(
-      "Имена полей EC2 заранее переведены в snake_case.",
-      "EC2 names converted to snake_case before timing.",
+      "Функция переводит заранее подготовленные имена из snake_case в CamelCase.",
+      "Convert EC2 names prepared in snake_case to CamelCase.",
     ),
     humanize: tr(
       "Из имён в snake_case получаем подписи для человека.",
@@ -257,7 +260,7 @@ function explanation(key) {
       "Convert prepared field labels to URL slugs.",
     ),
     cold: tr(
-      "Свежий интерпретатор для каждой версии. Импорт + HTTPServerError → http_server_error. Сам запуск Python вне таймера.",
+      "Для каждой версии мы запустили новый процесс Python. Замеряли только импорт и преобразование HTTPServerError в http_server_error.",
       "Fresh interpreter per version. Import + HTTPServerError → http_server_error. Interpreter startup is excluded.",
     ),
   }[key];
@@ -288,15 +291,15 @@ function drawResults() {
     .map((k, i) => {
       const group =
         i === 0
-          ? t("Операция с JSON", "JSON task")
+          ? t("Обработка JSON", "JSON task")
           : i === 2
             ? t("Отдельные функции", "Isolated functions")
             : i === 6
-              ? t("Контроль", "Control")
+              ? t("Разовый запуск", "Single call")
               : "";
       return (
         (group ? `<span class="listgroup">${group}</span>` : "") +
-        `<button class="work" data-case="${k}" aria-pressed="${k === key}"><span>${labels()[k]}</span>${k === "cold" ? `<em>${t("неясно", "unclear")}</em>` : `<b>−${pct(report[k].saved)}</b>`}</button>`
+        `<button class="work" data-case="${k}" aria-pressed="${k === key}"><span>${labels()[k]}</span>${k === "cold" ? `<em>${t("Неустойчиво", "Inconclusive")}</em>` : `<b>−${pct(report[k].saved)}</b>`}</button>`
       );
     })
     .join("");
@@ -322,17 +325,20 @@ function drawResults() {
     .join("");
   const tag =
     r.verdict === "pass"
-      ? t("Порог пройден", "Threshold met")
+      ? t(
+          "Экономия от 5% в каждом процессе",
+          "At least 5% saved in each process",
+        )
       : t("Нет явного выигрыша", "No clear gain");
   const note = cold
     ? t(
-        "Патч выиграл лишь 11 пар из 20. Сравнение отдельных медиан и пар может дать разные знаки. Для одного вызова оставьте исходный код.",
-        "Just 11 wins out of 20. Separate medians and paired ratios can point in opposite directions. For one call, keep the original.",
+        "Патч был быстрее в 11 из 20 пар и медленнее в остальных 9. Процент рассчитан внутри пар, поэтому его знак может отличаться от разницы между медианами.",
+        "The patch ran faster in 11 pairs and slower in 9. The percentage uses paired ratios, so it can point in the opposite direction to the difference between the medians.",
       )
-    : t("Экономия по процессам: ", "Time saved per process: ") +
+    : t("Экономия по процессам P1, P2 и P3: ", "Time saved per process: ") +
       r.workers.map((x) => pct(x.saved)).join(" · ");
   el("detail").innerHTML =
-    `<div class="row space"><span class="metrichead">${t("Цикл", "Run")} ${view.run === "evidence" ? "A" : "B"} / ${r.pairs} ${t("пар", "pairs")}</span><span class="tag ${cold ? "caution" : ""}">${tag}</span></div><h3>${heading(key)}</h3><p>${explanation(key)}</p><div class="detailscore"><strong>${ms(r.base_ms)} → ${ms(r.patch_ms)}</strong><span>${t("В парах", "Paired")} −${pct(r.saved)}</span></div><div class="row measurelegend"><span>${t("Быстрее", "Faster")} · ${r.wins}</span><span class="loss">${t("Медленнее", "Slower")} · ${r.pairs - r.wins}</span>${r.pairs > r.wins ? `<button class="textlink" id="slower">${t("Показать проигрыш", "Show a loss")} ↗</button>` : ""}</div><div class="dots">${strips}</div><div class="pair" id="pair" aria-live="polite"></div><p class="note">${note}</p>`;
+    `<div class="row space"><span class="metrichead">${t("Серия", "Run")} ${view.run === "evidence" ? "A" : "B"} / ${r.pairs} ${t("пар", "pairs")}</span><span class="tag ${cold ? "caution" : ""}">${tag}</span></div><h3>${heading(key)}</h3><p>${explanation(key)}</p><div class="detailscore"><strong>${ms(r.base_ms)} → ${ms(r.patch_ms)}</strong><span>${t("По парам", "Paired change")} −${pct(r.saved)}</span></div><div class="row measurelegend"><span>${t("Быстрее", "Faster")} · ${r.wins}</span><span class="loss">${t("Медленнее", "Slower")} · ${r.pairs - r.wins}</span>${r.pairs > r.wins ? `<button class="textlink" id="slower">${t("Где патч медленнее", "Show a slower run")} ↗</button>` : ""}</div><div class="dots">${strips}</div><div class="pair" id="pair" aria-live="polite"></div><p class="note">${note}</p>`;
   updatePair(Math.min(view.pair, rows.length - 1));
   el("getCsv").innerHTML =
     icon("save") + " CSV · " + (view.run === "evidence" ? "A" : "B") + " (380)";

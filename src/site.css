@@ -269,7 +269,7 @@ footer a:hover,
   grid-template-columns: 1.03fr 1fr;
   align-items: center;
   gap: 5.2%;
-  padding: clamp(30px, 3.3vw, 62px) 0 clamp(40px, 4.5vw, 80px);
+  padding: clamp(26px, 2.45vw, 55px) 0 clamp(38px, 3.6vw, 70px);
 }
 .intro,
 .bench,
@@ -310,7 +310,7 @@ footer a:hover,
   color: var(--sub);
 }
 h1 {
-  font-size: clamp(44px, 4.65vw, 64px);
+  font-size: clamp(40px, 4.1vw, 56px);
   line-height: 1.1;
   letter-spacing: -0.062em;
   font-weight: 800;
@@ -436,10 +436,41 @@ h1 em {
 }
 .filemark {
   color: #98e7cc;
+  font-weight: 630;
+}
+.terminalhead {
+  flex-wrap: wrap;
+}
+.case-intro {
+  color: #dce7f5;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 13px;
+}
+.chart-guide {
+  max-width: 810px;
   font-size: 15px;
+  line-height: 1.6;
+  color: var(--sub);
+  margin-top: 12px;
+}
+#review .prose,
+#review a {
+  overflow-wrap: anywhere;
+}
+#review {
+  padding-bottom: 42px;
+}
+#review + #library {
+  padding-top: 50px;
+}
+#review code,
+.sub code,
+.tracebox code {
+  font-size: 0.89em;
 }
 .sample {
-  padding: 15px 0 18px;
+  padding: 13px 0 12px;
   position: relative;
 }
 .caseheading {
@@ -1331,7 +1362,7 @@ iframe {
     padding-left: 12px;
   }
   .intro h1 {
-    font-size: 4.5vw;
+    font-size: 4.05vw;
   }
   .heroactions {
     gap: 16px;
@@ -1379,7 +1410,7 @@ iframe {
     padding: 45px 0 62px;
   }
   .intro h1 {
-    font-size: clamp(42px, 7.4vw, 63px);
+    font-size: clamp(40px, 7.3vw, 61px);
     margin-block: 20px;
   }
   .lede {
@@ -1518,7 +1549,7 @@ iframe {
     gap: 29px;
   }
   .intro h1 {
-    font-size: clamp(31px, 9.2vw, 49px);
+    font-size: clamp(28px, 8.45vw, 47px);
     letter-spacing: -0.055em;
     margin: 16px 0;
   }
@@ -1548,8 +1579,11 @@ iframe {
     gap: 6px;
     font-size: 11px;
   }
+  .case-intro {
+    font-size: 13px;
+  }
   .sample {
-    padding: 20px 0;
+    padding: 16px 0;
   }
   .heroGhost {
     width: 24%;

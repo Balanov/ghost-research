@@ -1,42 +1,14 @@
-# GHOST · Do less work on each Python call
+# GHOST · Python performance suggestions
 
-**One function, 7,665 calls. What could you do once instead of on every call?** GHOST is a static scanner for Python. It looks for work that may repeat at runtime, not copies of source code. It returns file names, line numbers and proposed patches. It does not measure call frequency, run your project or edit it.
+GHOST is a local tool that reads Python source code and suggests changes to functions and loops. For example, if a loop normalizes the same string on every iteration, GHOST can suggest moving that operation before the loop.
 
-In Inflection, two lines ask for the same two regex patterns for every field name. The GHOST patch gets the patterns at import and calls their methods directly. A [separate counting pass](studies/GHOST-04/calls.json) on warm inputs found **15,330 → 0 pattern lookups** and **15,330 → 15,330 calls to the substitution method**. No new pattern compilations in either version during this pass. [See the diff](studies/GHOST-04/evidence/scan/site-00004-pattern_all.unverified.diff).
+Point it at a project folder. The report shows which lines to review and why. GHOST saves proposed changes as patch files. The scanner reads source files without running or changing them.
 
-[Walk through the real case](https://balanov.github.io/ghost-research/?lang=en) · [Русский](#по-русски) · [Run on your project](#try-it) · [Inspect the measurements](studies/GHOST-04/) · [Earlier studies](#research-archive)
-
-![GHOST scanned Inflection and flagged four functions. A separate test of the unchanged underscore patch saved 12.92% on one EC2 schema conversion.](assets/inflection.svg)
-
-## What did it find in real code?
-
-A tool generating Python bindings might turn `InstanceId` into `instance_id` thousands of times. We gave GHOST [Inflection 0.5.1](https://pypi.org/project/inflection/0.5.1/), **without a function list**. What happened next:
-
-| Step | Who did it | Artifact |
-|---|---|---|
-| Read the 4 Python files and flag 4 functions | Unmodified GHOST scanner | [sites.json](studies/GHOST-04/evidence/scan/sites.json) |
-| List 18 alternatives, write the first preview for each function | Scanner | [4 unverified diffs](studies/GHOST-04/evidence/scan/) |
-| Pick real input data and specify a 5% threshold | Experiment design, not the scanner | [Protocol](studies/GHOST-04/protocol.json) |
-| Apply each original diff separately and check upstream behavior | Dedicated harness | [455 tests per version](studies/GHOST-04/evidence/tests.json) |
-| Time stock vs. patched code on identical inputs | Three fresh workers per cycle | [Raw A](studies/GHOST-04/evidence/pairs.csv) · [Raw B](studies/GHOST-04/repeat/pairs.csv) |
-| Decide what is worth reviewing | Developer | [Decision and limitations](studies/GHOST-04/README.md) |
-
-The [actual patch](studies/GHOST-04/evidence/scan/site-00004-pattern_all.unverified.diff) uses two compiled regex objects in `underscore()`. Python already caches patterns. This patch bypasses repeated calls to the module-level substitution helper, not a full compilation per field.
-
-**Results depend on what you time.** We built a workload from real [Botocore service models](https://pypi.org/project/botocore/1.35.54/). It reads uncompressed JSON from memory, converts all member names, and serializes the resulting list. The script does not call AWS.
-
-| Same patch, different workload | Run A · time saved | Run B | Takeaway |
-|---|---:|---:|---|
-| Only convert 7,665 EC2 names | 32.65% | 31.34% | Hot function, inputs ready |
-| **Full EC2 JSON conversion** | **12.92%** | **12.93%** | 4.39 / 4.73 ms saved per batch |
-| Full S3 JSON conversion, 1,346 names | 12.58% | 12.63% | Same direction on different data |
-| Import + one call | 1.23% | 0.94% | No clear gain; just 11 wins in 20 pairs each time |
-
-All 132,030 output bytes matched for EC2. The patch won 47 of 60 paired EC2 rounds in A, 53 of 60 in B. Savings use the median within-pair time ratio. Windows 11 x64, CPython 3.15.3, one host, two runs. Not an end-to-end application benchmark, an AWS SDK speedup or an accepted upstream change.
+[Interactive example](https://balanov.github.io/ghost-research/?lang=en) · [Run a scan](#try-it) · [Русский](#по-русски) · [Measurements](studies/GHOST-04/) · [Earlier studies](#research-archive)
 
 ## Try it
 
-Use Python 3.12+ from the root of a [checkout](https://github.com/Balanov/ghost-research). No pip, account or GPU is required. Each report directory must be new and outside the input folder.
+Use Python 3.12 or later. Scanning runs offline with the standard library. From a fresh checkout:
 
 ~~~sh
 git clone https://github.com/Balanov/ghost-research.git
@@ -44,32 +16,65 @@ cd ghost-research
 python -I -B ghost.py scan ../my-project ../ghost-report
 ~~~
 
-Replace `../my-project` with your project directory. Open `sites.json` for file names, lines, reasons and alternatives. Inspect the `*.unverified.diff` previews; read `errors.json` for skipped parses. By default, the first 12 findings get a preview. Use `--limit 100` for up to 100. All detected sites remain in `sites.json`. The detector looks for literal regex calls, selected nested map transforms and possible loop invariants. It is not a profiler. A zero count is not a clean bill of health.
+Replace `../my-project` with the folder you want to scan. Choose a report path outside that folder. GHOST creates the report directory, so it must not already exist.
 
-**No project handy?** Reproduce the discovery on the pinned Inflection source (15 KB from PyPI), or audit both sets of existing measurements offline:
+| File | What to look for |
+|---|---|
+| `sites.json` | All findings with the file, line, function, reason and alternatives. |
+| `*.unverified.diff` | One proposed patch for each of the first 12 findings. Set `--limit 100` for up to 100 previews. |
+| `errors.json` | Files the scanner could not parse. |
+| `summary.json` | Counts of files, findings, alternatives and patches. |
+
+The scanner recognizes a few patterns: fixed regular expressions, selected nested `map` calls and operations that might be moved out of a loop. It does not measure how often a line runs. A scan with no findings only tells you that these rules found no candidates. Review reports before sharing them: patches include parts of your source code.
+
+## Example: converting field names with Inflection
+
+A code generator needs Python variable names. The [Inflection 0.5.1](https://pypi.org/project/inflection/0.5.1/) function `underscore()` turns `InstanceId` into `instance_id`. To try the same scan, download and check the pinned 15 KB source archive from PyPI with:
 
 ~~~sh
 python -I -B ghost.py demo ../inflection-report
-python -I -B ghost.py verify
 ~~~
 
-The real report contains four entries like this:
+One line from the report:
 
 ~~~text
 inflection/__init__.py:397  underscore()  regex  needs_workload
 ~~~
 
-**What next?** Inspect the proposed diff before applying it to a disposable copy. Run your own tests, compare output and time the operation your users care about. Keep the original if behavior changes or the gain disappears. `scan` does not perform those steps for arbitrary projects. Diffs contain parts of your code; review them before sharing.
+Line 397 is where the function starts. The scanner spotted two calls to `re.sub` with fixed patterns. The [proposed patch](studies/GHOST-04/evidence/scan/site-00004-pattern_all.unverified.diff) stores both patterns when the module loads and calls their methods directly for each field name. The status `needs_workload` means the change still needs testing on representative inputs.
 
-For fresh measurements of the **fixed Inflection experiment only**, see [reproduction instructions](studies/GHOST-04/README.md). It requires CPython 3.15.3 and Git, fetches pinned sources, and executes the reviewed module and its upstream tests locally.
+![The Inflection patch reuses two regex patterns. The full EC2 JSON task took 12.92% less time in run A and 12.93% less in run B.](assets/inflection.svg)
 
-## What the scanner cannot decide
+### How we tested the suggestion
 
-**Is it safe?** A matching return value is not enough. In a [counterexample](tests/test_entry.py), a custom `strip()` writes a signal. GHOST proposed moving it out of a loop. The return value and final file bytes were identical, but **two writes became one**. Reject this patch. Test ordering, exceptions, locks, mutation and observable effects, not just the final value. No static proof of purity is claimed.
+The [scanner](studies/GHOST-02/ghostlab/) read all four Python files without a list of function names. It reported [four functions and 18 possible changes](studies/GHOST-04/evidence/scan/sites.json). We tested the [first patch for each function](studies/GHOST-04/evidence/scan/) on a separate clean copy, exactly as generated. The original and every patched copy passed [all 455 upstream tests](studies/GHOST-04/evidence/tests.json) in both runs.
 
-**What does a profiler see?** A counting wrapper around Inflection’s public underscore function observed both calls before and after the patch (2 → 2). A decorator on the custom strip method in the counterexample lost an event (2 → 1). The scanner cannot generally infer which calls your program must preserve.
+We designed a [separate benchmark](studies/GHOST-04/protocol.json) using API descriptions from [Botocore 1.35.54](https://pypi.org/project/botocore/1.35.54/). The full task reads JSON from memory, converts all field names in order, including repeats, and writes the resulting list to JSON in memory. The EC2 output matched byte for byte (132,030 bytes). These measurements cover local processing of the data, with no AWS requests or SDK execution.
 
-**Is this a compiler?** No. It proposes plain Python edits using the syntax tree. Compilers can eliminate redundant work too. If a JIT or XLA already delivers the intended behavior and speed, this change may be unnecessary. We compared stock with patched Inflection, not with Numba, JAX or XLA.
+| Workload for the same underscore patch | Time saved in [run A](studies/GHOST-04/evidence/pairs.csv) | [Run B](studies/GHOST-04/repeat/pairs.csv) | Interpretation |
+|---|---:|---:|---|
+| Full EC2 JSON task, 7,665 names | 12.92% | 12.93% | 4.39 and 4.73 ms saved per batch |
+| Full S3 JSON task, 1,346 names | 12.58% | 12.63% | Similar savings on a different input |
+| Convert 7,665 EC2 names already in memory | 32.65% | 31.34% | Excludes JSON parsing and encoding |
+| Import and one call | 1.23% | 0.94% | No clear gain: faster in only 11 of 20 pairs in each run |
+
+A [separate profile](studies/GHOST-04/calls.json) showed what changed after warm-up. Pattern lookups fell from 15,330 to zero. Both versions still called `Pattern.sub` 15,330 times. Python caches patterns, so neither version compiled a new pattern during the measured batch.
+
+The EC2 patch was faster in 47 of 60 pairs in run A and 53 of 60 in run B. Savings use the median of the within-pair time ratios. We used CPython 3.15.3 on one Windows 11 x64 machine. The results apply to these workloads. The patches remain experimental.
+
+### Recheck the numbers
+
+Run `python -I -B ghost.py verify` to audit the two saved runs offline. To collect new measurements for Inflection, follow the [reproduction instructions](studies/GHOST-04/README.md). This requires CPython 3.15.3 and Git. The benchmark downloads pinned sources and runs the library and its tests locally.
+
+## Reviewing a patch in your own project
+
+Start with a function your application calls often. Review its diff, apply it to a disposable copy and compare the behavior of both versions. Measure the task your users care about.
+
+**Check observable effects.** In a [test case](tests/test_entry.py), a custom `strip()` method writes a signal to a file each time it runs. Moving the call outside a loop preserved the return value and final file contents but reduced two writes to one. Reject that change if the signals matter. Check exceptions, ordering, locks and mutations too.
+
+**Count calls at the right level.** A decorator around `underscore()` recorded both calls before and after the Inflection patch. In the file example, a decorator on `strip()` caught the lost call. The scanner cannot infer which effects your application relies on.
+
+**Use your usual runtime.** GHOST suggests Python source edits. If you use a JIT, Numba or XLA, measure with the same settings you use in production. Our Inflection timings compare two library versions on CPython, not different compilers.
 
 ## Repository map
 
@@ -109,16 +114,22 @@ GHOST · project by [@Balanov](https://github.com/Balanov). Manuscripts are unre
 
 ## По-русски
 
-[Сайт и разбор Inflection](https://balanov.github.io/ghost-research/) · [Запуск на своём проекте](https://balanov.github.io/ghost-research/#start) · [Методика и результаты](studies/GHOST-04/)
+GHOST анализирует исходники Python и подсказывает, где можно сократить число вычислений. Например, если программа на каждом шаге цикла обрабатывает одну и ту же строку, GHOST может предложить вынести эту операцию за пределы цикла.
 
-**GHOST не ищет копипаст. Он подсказывает, что можно сделать один раз вместо того, чтобы повторять при каждом вызове функции.** Команда `python -I -B ghost.py scan ../my-project ../ghost-report` читает файлы без импорта. В новой папке появятся список мест, причины, ошибки разбора и черновики патчей. Проект останется нетронутым. Для поиска достаточно Python 3.12+.
+[Пример с Inflection](https://balanov.github.io/ghost-research/#flow) · [Запуск на своём проекте](https://balanov.github.io/ghost-research/#start) · [Проверка правки](https://balanov.github.io/ghost-research/#review)
 
-Пример: две строки в одной функции при обработке 7 665 имён обращались за шаблонами 15 330 раз. После правки на прогретых данных — ни разу. Вызовов самой замены по-прежнему 15 330. Это отдельный подсчёт, не результат статического сканирования.
+Для сканирования нужен Python 3.12 или новее. Запустите команду из папки с `ghost.py`. Замените `../my-project` на путь к проекту, а для отчёта выберите новую папку за его пределами.
 
-Одинаковый ответ не гарантирует безопасную замену. В отдельном тесте пробный патч оставил одну запись в файл вместо двух. Финальные байты совпали, но сигнал потерян. Эту правку принимать нельзя.
+~~~sh
+python -I -B ghost.py scan ../my-project ../ghost-report
+~~~
 
-На библиотеке Inflection сканер нашёл четыре функции. Тестовую нагрузку подбирали отдельно. Патч для `underscore()` сэкономил 12,92% и 12,93% времени преобразования JSON-схемы EC2 в двух циклах на одной машине. При импорте и единственном вызове уверенного выигрыша нет. Это не автоматическое ускорение любого проекта.
+Сканер работает локально и читает файлы без запуска и изменений. В `sites.json` вы увидите имена файлов, номера строк и объяснения. Для первых 12 находок GHOST сохранит предлагаемые правки в файлах `*.unverified.diff`. Статус `needs_workload` означает, что правку нужно проверить на вашей задаче.
 
-**GHOST · автор проекта [@Balanov](https://github.com/Balanov).** ИИ помогал с программированием, экспериментами, анализом и текстами.
+В библиотеке Inflection сканер предложил подготовить два регулярных выражения при импорте модуля и использовать их при обработке каждого имени поля. Мы проверили правку отдельно на описании API EC2. Обработка JSON с 7 665 именами полей заняла на 12,92% меньше времени. При повторном запуске на том же компьютере экономия составила 12,93%. При импорте и одном вызове явного выигрыша не было.
 
-`demo` скачивает проверенный исходный архив и повторяет поиск, `verify` без сети пересчитывает сохранённые результаты, `repeat` запускает новый эксперимент для Inflection. В архиве 01–03 остаются прежние исследования, а опыт 04 находится в самом репозитории.
+Проверяйте патч на копии проекта. Кроме результата и скорости сравните важные побочные эффекты. В [тестовом примере](tests/test_entry.py) содержимое файла совпало, но после правки программа записала один сигнал вместо двух. В таком случае стоит оставить исходный код.
+
+Команда `demo` скачивает исходники Inflection и повторяет поиск. Команда `verify` пересчитывает сохранённые результаты без интернета. Для новых измерений по [методике Inflection](studies/GHOST-04/) используйте `repeat`.
+
+GHOST · автор проекта [@Balanov](https://github.com/Balanov). ИИ помогал с программированием, экспериментами, анализом и текстами.

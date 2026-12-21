@@ -51,7 +51,7 @@ function patch(name) {
     .join("");
   modal(
     name + "() · " + s.path + ":" + s.line,
-    `<pre class="codepatch" tabindex="0">${lines}</pre><p class="note">${tr("Точный вывод scan. Патч меняет код на уровне модуля. Проверьте запуск и свои тесты до применения.", "Unedited scan output. This patch changes module-level work. Review startup and run your own tests before use.")}</p><div class="actions"><button class="btn primary" data-getpatch="${name}">${icon("save")} ${tr("Скачать diff", "Download diff")}</button><button class="btn" data-goresult="${name}">${tr("Сравнить время", "Compare timings")} →</button></div><details><summary>Inflection · MIT</summary><pre>${safe(db.mit)}</pre></details>`,
+    `<pre class="codepatch" tabindex="0">${lines}</pre><p class="note">${tr("Так выглядит файл правки, который создал GHOST. Строки с минусом удаляются, с плюсом добавляются. Патч меняет и код, который выполняется при импорте.", "This is the original patch from GHOST. Minus lines are removed and plus lines added. This patch also changes what runs at import.")}</p><div class="actions"><button class="btn primary" data-getpatch="${name}">${icon("save")} ${tr("Скачать diff", "Download diff")}</button><button class="btn" data-goresult="${name}">${tr("Сравнить время", "Compare timings")} →</button></div><details><summary>Inflection · MIT</summary><pre>${safe(db.mit)}</pre></details>`,
   );
 }
 function table() {
@@ -65,7 +65,7 @@ function table() {
     .join("");
   modal(
     labels()[view.case] + " · " + (view.run === "evidence" ? "A" : "B"),
-    `<p class="note">${tr("Время в наносекундах. Отрицательная экономия — патч медленнее. Порядок указан для каждой пары.", "Nanoseconds. Negative savings mean the patch was slower. First shows which version ran first.")}</p><div class="tray" tabindex="0"><table><thead><tr>${[tr("Пара", "Pair"), tr("Первым", "First"), tr("До · нс", "Base · ns"), tr("После · нс", "Patch · ns"), tr("Экономия", "Saved")].map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${cells}</tbody></table></div><p class="note">${tr("Одинаковый результат", "Matching output")} · ${fmt(context.output_bytes, 0)} B · SHA-256</p><pre>${context.sha}</pre><button class="btn" data-csv>${icon("save")} ${tr("Весь цикл", "Full run")} · CSV</button>`,
+    `<p class="note">${tr("В каждой строке два замера в наносекундах. Колонка «Первым» показывает, какая версия запускалась первой: base (оригинал) или patch (с правкой). Отрицательная экономия означает, что патч работал медленнее.", "Nanoseconds. Negative savings mean the patch was slower. First shows which version ran first.")}</p><div class="tray" tabindex="0"><table><thead><tr>${[tr("Пара", "Pair"), tr("Первым", "First"), tr("До · нс", "Base · ns"), tr("После · нс", "Patch · ns"), tr("Экономия", "Saved")].map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${cells}</tbody></table></div><p class="note">${tr("Одинаковый результат", "Matching output")} · ${fmt(context.output_bytes, 0)} B · SHA-256</p><pre>${context.sha}</pre><button class="btn" data-csv>${icon("save")} ${tr("Вся серия", "Full run")} · CSV</button>`,
   );
 }
 function archive(id) {
@@ -110,38 +110,41 @@ function library() {
   const entries = [
     null,
     [
-      t("Две строки меняют выбор алгоритма", "Two rows reverse the choice"),
+      t("Поиск по списку и построение индекса", "List search or an index"),
       t(
-        "Когда строить индекс дороже, чем искать по списку.",
-        "When an index costs more than a scan.",
+        "Как перестановка двух строк меняет время поиска при одинаковых запросах.",
+        "How swapping two rows changes search time for the same queries.",
       ),
     ],
     [
-      t("Что Python перечитывает 618 раз?", "What did Python read 618 times?"),
+      t("Чтение метаданных Python-пакетов", "Reading Python package metadata"),
       t(
-        "Кеш на время одного преобразования: 618 → 68 вызовов get_all().",
-        "A per-conversion cache: 618 → 68 calls to get_all().",
+        "На 20 файлах метаданных кеш сократил число вызовов get_all() с 618 до 68.",
+        "Across 20 metadata files, caching cut get_all() calls from 618 to 68.",
       ),
     ],
     [
-      t("Собрать каталог за один проход", "One pass through an inventory"),
+      t("Обработка каталога за один проход", "One pass through an inventory"),
       t(
-        "83 победы в 90 раундах у отдельной ручной оптимизации. Автопоиск отклонил все 48 идей.",
-        "A separately designed patch won 83 of 90 rounds. The search declined all 48 candidates.",
+        "Ручная правка обошла кеш в 83 из 90 сравнений. Из 48 автоматически найденных вариантов ни один не прошёл все проверки.",
+        "A manual edit beat the cache in 83 of 90 pairs. None of the 48 automatically generated candidates passed every check.",
       ),
     ],
     [
-      t("Проверка GHOST на Inflection", "A field test on Inflection"),
       t(
-        "Четыре патча без ручных правок, два цикла замеров.",
-        "Four unedited patches. Two measurement cycles.",
+        "Преобразование имён полей в Inflection",
+        "Converting field names in Inflection",
+      ),
+      t(
+        "Четыре патча GHOST, тесты библиотеки и два прогона на данных EC2 и S3.",
+        "Four GHOST patches, the library’s own tests and two runs on EC2 and S3 data.",
       ),
     ],
   ];
   el("libraryRows").innerHTML = [4, 3, 2, 1]
     .map(
       (n) =>
-        `<article class="paperline"><b class="digit">0${n}</b><div><h3>${entries[n][0]}</h3><p>${entries[n][1]}</p></div><div class="actions">${n === 4 ? `<a class="btn" href="#flow">${t("Разбор", "Walkthrough")}</a><a class="btn" href="https://github.com/Balanov/ghost-research/tree/main/studies/GHOST-04">GitHub ↗</a><button class="btn" data-kit>${icon("save")} ZIP</button>` : `<button class="btn" data-past="${n}">${t("Опыт", "Study")} ↗</button><button class="btn" data-legacy="ghost-0${n}.pdf">${icon("save")} PDF</button><button class="btn" data-cite="${n}">BibTeX</button>`}</div></article>`,
+        `<article class="paperline"><b class="digit">0${n}</b><div><h3>${entries[n][0]}</h3><p>${entries[n][1]}</p></div><div class="actions">${n === 4 ? `<a class="btn" href="#flow">${t("Разбор", "Walkthrough")}</a><a class="btn" href="https://github.com/Balanov/ghost-research/tree/main/studies/GHOST-04">GitHub ↗</a><button class="btn" data-kit>${icon("save")} ZIP</button>` : `<button class="btn" data-past="${n}">${t("Разбор", "Study")} ↗</button><button class="btn" data-legacy="ghost-0${n}.pdf">${icon("save")} PDF</button><button class="btn" data-cite="${n}">BibTeX</button>`}</div></article>`,
     )
     .join("");
 }
@@ -152,54 +155,54 @@ function commands() {
     scan: [
       "scan ../my-project ../ghost-out",
       t(
-        "Замените ../my-project на путь к своей папке. Укажите новую папку для отчёта вне проекта. Сканирование работает без сети.",
-        "Replace ../my-project with the source directory and choose a new report directory outside it. This scan runs offline.",
+        "Замените ../my-project на путь к своему проекту. GHOST создаст папку ../ghost-out для отчёта. Если она уже есть, укажите другое имя за пределами проекта.",
+        "Replace ../my-project with your source directory. Choose a path outside it for the report. GHOST creates ../ghost-out, so that folder must not exist yet.",
       ),
       t(
-        "В sites.json — файл, строка и причина. В errors.json — ошибки разбора. Просмотрите *.unverified.diff, проверьте на копии проекта результат, побочные эффекты и время. Не меняйте число и порядок записей или сигналов.",
-        "See sites.json for file, line and reason, errors.json for parse errors. Review *.unverified.diff, test behavior and time the workload on a copy. Preserve the count and order of writes and signals.",
+        "В sites.json вы найдёте список предложений. Для первых 12 GHOST сохранит правки в файлах *.unverified.diff. Ошибки разбора попадут в errors.json.",
+        "Open sites.json for all findings. GHOST writes *.unverified.diff patches for the first 12. The errors.json file lists files the scanner could not parse.",
       ),
     ],
     demo: [
       "demo ../inflection-report",
       t(
-        "Скачает 15 КБ с PyPI, проверит хеш и просмотрит исходники Inflection. Код этой библиотеки не запускается.",
+        "Команда скачает исходники Inflection 0.5.1 с PyPI (15 КБ), сверит контрольную сумму и проанализирует файлы без запуска библиотеки.",
         "Downloads 15 KB from PyPI, checks the hash and scans the Inflection sources without running them.",
       ),
       t(
-        "Получите четыре патча и sites.json. Статус needs_workload означает: ещё нужен тест на вашей задаче.",
+        "В папке inflection-report появятся четыре патча и отчёт sites.json. Статус needs_workload означает, что для оценки правки нужен тест на типичной для вас задаче.",
         "Expect four patches and sites.json. The needs_workload status means you still need a representative test.",
       ),
     ],
     verify: [
       "verify",
       t(
-        "Пересчёт без интернета и запуска чужого кода. Он проверяет целостность данных, совпадение результатов и все 760 пар.",
+        "Команда сверит контрольные суммы файлов и результаты обеих версий, затем пересчитает показатели по 760 парам замеров. Интернет не нужен.",
         "Offline audit, no third-party code execution. Checks data integrity, matching output, and all 760 pairs.",
       ),
       t(
-        "Обе серии результатов в терминале. Команда не собирает новые замеры.",
+        "В терминале появятся итоги серий A и B по сохранённым данным.",
         "Both recorded runs printed in the terminal. No new measurements are taken.",
       ),
     ],
     repeat: [
       "repeat ../field-cache ../field-new",
       t(
-        "Только для Inflection. Нужны CPython 3.15.3, Git, интернет для первой загрузки и новая папка field-new. Проверено на Windows 11 x64.",
-        "Inflection only. Requires CPython 3.15.3, Git, internet for the first download and a new field-new folder. Tested on Windows 11 x64.",
+        "Для нового эксперимента с Inflection нужны CPython 3.15.3, Git и интернет при первой загрузке. Укажите новую папку для результатов. Перед запуском изучите field.py: команда выполняет код библиотеки и её тесты.",
+        "To rerun the Inflection experiment, use CPython 3.15.3, Git and a new output directory. The first download needs internet access. Review field.py first: the command runs the library and its tests.",
       ),
       t(
-        "Запустит проверенную по хешу библиотеку и её тесты в отдельных процессах. Сначала изучите field.py. Результат: pairs.csv, tests.json и context.json.",
-        "Executes hash-pinned library code and tests in child processes. Inspect field.py before use. Outputs pairs.csv, tests.json and context.json.",
+        "В папке field-new будут замеры (pairs.csv), результаты тестов (tests.json) и параметры эксперимента (context.json).",
+        "See field-new for the timings (pairs.csv), test results (tests.json) and run details (context.json).",
       ),
     ],
   };
   const [arg, desc, answer] = cmds[view.cmd];
   el("commandBody").innerHTML =
-    `<div class="cmdline"><pre id="cmd">python -I -B ghost.py ${arg}</pre><button id="copy" aria-label="${t("Копировать команду", "Copy command")}" title="${t("Копировать", "Copy")}">${icon("copy")}</button></div><p>${desc}</p><p><strong>${t("На выходе.", "Output.")}</strong> ${answer}</p>`;
+    `<div class="cmdline"><pre id="cmd">python -I -B ghost.py ${arg}</pre><button id="copy" aria-label="${t("Копировать команду", "Copy command")}" title="${t("Копировать", "Copy")}">${icon("copy")}</button></div><p>${desc}</p><p><strong>${t("Результат:", "Output:")}</strong> ${answer}</p>`;
   el("feedback").textContent = "";
   el("kitInfo").innerHTML =
-    `${Math.ceil(kit.size / 1024)} KiB · ${t("сканер, стенд и результаты", "scanner, harness and results")}<br><a href="https://github.com/Balanov/ghost-research">${t("Клонировать репозиторий", "Clone the repository")} ↗</a>`;
+    `${Math.ceil(kit.size / 1024)} KiB · ${t("сканер, пример и замеры", "scanner, harness and results")}<br><a href="https://github.com/Balanov/ghost-research">${t("Исходники на GitHub", "Source on GitHub")} ↗</a>`;
 }
 function median(a) {
   const arr = a.slice().sort((x, y) => x - y);
@@ -290,7 +293,10 @@ async function verify() {
     }
     if (hashed === 2) check((await digest(raw(kit.b64))) === kit.sha);
     receipt.textContent =
-      tr("Сошлось: " + total + " пар. ", "Matched: " + total + " pairs. ") +
+      tr(
+        "Все " + total + " пар замеров проверены. ",
+        "Checked " + total + " timing pairs. ",
+      ) +
       (hashed === 2
         ? tr(
             "Оба CSV и ZIP сверены по SHA-256.",
@@ -337,8 +343,8 @@ function outputCsv() {
 function paint() {
   document.documentElement.lang = tr("ru", "en");
   document.title = tr(
-    "GHOST — как сократить работу при вызове Python-функции",
-    "GHOST — Reduce work per Python call",
+    "GHOST · Анализ Python-кода и предложения по ускорению",
+    "GHOST · Local Python performance analyzer",
   );
   el("ru").setAttribute("aria-pressed", String(!view.en));
   el("en").setAttribute("aria-pressed", String(view.en));
