@@ -1,0 +1,1505 @@
+{
+  "excluded": {},
+  "releases": {
+    "alabaster": {
+      "bytes": 2826,
+      "metadata": "48ee753502a33e5e7f5a23db5f01cf42981d47b38f95dd9c1ef16853cf0cbe57",
+      "source": {
+        "sha256": "c00dca57bca26fa62a6d7d0a9fcce65f3e026e9bfe33e9c538fd3fbb2144fd9e",
+        "size": 24210,
+        "url": "https://files.pythonhosted.org/packages/a6/f8/d9c74d0daf3f742840fd818d69cfae176fa332022fd44e3469487d5a9420/alabaster-1.0.0.tar.gz"
+      },
+      "version": "1.0.0",
+      "wheel": {
+        "sha256": "fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b",
+        "size": 13929,
+        "url": "https://files.pythonhosted.org/packages/7e/b3/6b4067be973ae96ba0d615946e314c5ae35f9f993eca561b356540bb0c2b/alabaster-1.0.0-py3-none-any.whl"
+      }
+    },
+    "arrow": {
+      "bytes": 7719,
+      "metadata": "36407a40cd6a7f3147f8c8ab802d516fb4c152d7e2aabab52718ff3407a1706d",
+      "source": {
+        "sha256": "ed0cc050e98001b8779e84d461b0098c4ac597e88704a655582b21d116e526d7",
+        "size": 152931,
+        "url": "https://files.pythonhosted.org/packages/b9/33/032cdc44182491aa708d06a68b62434140d8c50820a087fac7af37703357/arrow-1.4.0.tar.gz"
+      },
+      "version": "1.4.0",
+      "wheel": {
+        "sha256": "749f0769958ebdc79c173ff0b0670d59051a535fa26e8eba02953dc19eb43205",
+        "size": 68797,
+        "url": "https://files.pythonhosted.org/packages/ed/c9/d7977eaacb9df673210491da99e6a247e93df98c715fc43fd136ce1d3d33/arrow-1.4.0-py3-none-any.whl"
+      }
+    },
+    "asttokens": {
+      "bytes": 4911,
+      "metadata": "6ad77bc2b1289f0d9232027e1877cc37fa6ddc4af5cac8bd2d29641a733e6888",
+      "source": {
+        "sha256": "71a4ee5de0bde6a31d64f6b13f2293ac190344478f081c3d1bccfcf5eacb0cb7",
+        "size": 62308,
+        "url": "https://files.pythonhosted.org/packages/be/a5/8e3f9b6771b0b408517c82d97aed8f2036509bc247d46114925e32fe33f0/asttokens-3.0.1.tar.gz"
+      },
+      "version": "3.0.1",
+      "wheel": {
+        "sha256": "15a3ebc0f43c2d0a50eeafea25e19046c68398e487b9f1f5b517f7c0f40f976a",
+        "size": 27047,
+        "url": "https://files.pythonhosted.org/packages/d2/39/e7eaf1799466a4aef85b6a4fe7bd175ad2b1c6345066aa33f1f58d4b18d0/asttokens-3.0.1-py3-none-any.whl"
+      }
+    },
+    "autocommand": {
+      "bytes": 15006,
+      "metadata": "3800d9b91dceea2065a6ed6279383362e97ac38b8e56b9343f404ee531860099",
+      "source": {
+        "sha256": "878de9423c5596491167225c2a455043c3130fb5b7286ac83443d45e74955f34",
+        "size": 22894,
+        "url": "https://files.pythonhosted.org/packages/5b/18/774bddb96bc0dc0a2b8ac2d2a0e686639744378883da0fc3b96a54192d7a/autocommand-2.2.2.tar.gz"
+      },
+      "version": "2.2.2",
+      "wheel": {
+        "sha256": "710afe251075e038e19e815e25f8155cabe02196cfb545b2185e0d9c8b2b0459",
+        "size": 19377,
+        "url": "https://files.pythonhosted.org/packages/b5/62/05203c39d21aa3171454a6c5391ea3b582a97bfb1bc1adad25628331a1cd/autocommand-2.2.2-py3-none-any.whl"
+      }
+    },
+    "backoff": {
+      "bytes": 14827,
+      "metadata": "5a07df92ccbe75c0c9e066a8a97ca373c5f1ac4d03433dc56d6c26ac3aa8fba5",
+      "source": {
+        "sha256": "03f829f5bb1923180821643f8753b0502c3b682293992485b0eef2807afa5cba",
+        "size": 17001,
+        "url": "https://files.pythonhosted.org/packages/47/d7/5bbeb12c44d7c4f2fb5b56abce497eb5ed9f34d85701de869acedd602619/backoff-2.2.1.tar.gz"
+      },
+      "version": "2.2.1",
+      "wheel": {
+        "sha256": "63579f9a0628e06278f7e47b7d7d5b6ce20dc65c5e96a6f3ca99a6adca0396e8",
+        "size": 15148,
+        "url": "https://files.pythonhosted.org/packages/df/73/b6e24bd22e6720ca8ee9a85a0c4a2971af8497d8f3193fa05390cbd46e09/backoff-2.2.1-py3-none-any.whl"
+      }
+    },
+    "binaryornot": {
+      "bytes": 2857,
+      "metadata": "8887d4227a6c530f061dcde877cb5bd0562bfdb229a7f6f74b1eb6d1b0dde9f5",
+      "source": {
+        "sha256": "cc8d57cfa71d74ff8c28a7726734d53a851d02fad9e3a5581fb807f989f702f0",
+        "size": 478718,
+        "url": "https://files.pythonhosted.org/packages/86/72/4755b85101f37707c71526a301c1203e413c715a0016ecb592de3d2dcfff/binaryornot-0.6.0.tar.gz"
+      },
+      "version": "0.6.0",
+      "wheel": {
+        "sha256": "900adfd5e1b821255ba7e63139b0396b14c88b9286e74e03b6f51e0200331337",
+        "size": 14185,
+        "url": "https://files.pythonhosted.org/packages/cd/0c/31cfaa6b56fe23488ecb993bc9fc526c0d84d89607decdf2a10776426c2e/binaryornot-0.6.0-py3-none-any.whl"
+      }
+    },
+    "black": {
+      "bytes": 95112,
+      "metadata": "9c05b65024e316dba3c0b2ba10a19bfd2dff39ee95a4d2260a2be5e7a55b62ef",
+      "source": {
+        "sha256": "dd321f668053961824bcc1be1cc1df748b2d7e4fa28086b08331e577b0100a73",
+        "size": 679439,
+        "url": "https://files.pythonhosted.org/packages/c0/37/5628dd55bf2b34257fc7603f0fe97c40e3aaf24265f416a9c85c95ca1436/black-26.5.1.tar.gz"
+      },
+      "version": "26.5.1",
+      "wheel": {
+        "sha256": "4ed7f7da04046d2e488437170797d3b4a4ad83906683bcb7dfc68b673bbce5e2",
+        "size": 213693,
+        "url": "https://files.pythonhosted.org/packages/94/51/f975cae76d44274cc2868dc9040ac5d58d464784610234455b4e7b19c6ef/black-26.5.1-py3-none-any.whl"
+      }
+    },
+    "bleach": {
+      "bytes": 31297,
+      "metadata": "6e956dad47551c6a6121d444df72d0fa16e1f0cc9c75da5b6166186413b04702",
+      "source": {
+        "sha256": "6f3b91b1c0a02bb9a78b5a454c92506aa0fdf197e1d5e114d2e00c6f64306d22",
+        "size": 203533,
+        "url": "https://files.pythonhosted.org/packages/07/18/3c8523962314be6bf4c8989c79ad9531c825210dd13a8669f6b84336e8bd/bleach-6.3.0.tar.gz"
+      },
+      "version": "6.3.0",
+      "wheel": {
+        "sha256": "fe10ec77c93ddf3d13a73b035abaac7a9f5e436513864ccdad516693213c65d6",
+        "size": 164437,
+        "url": "https://files.pythonhosted.org/packages/cd/3a/577b549de0cc09d95f11087ee63c739bba856cd3952697eec4c4bb91350a/bleach-6.3.0-py3-none-any.whl"
+      }
+    },
+    "boltons": {
+      "bytes": 6511,
+      "metadata": "1204e7bd877cea9b78a7323ff22d483eb3bf27a835b1eeb74df99b0c2046e90c",
+      "source": {
+        "sha256": "e110fbdc30b7b9868cb604e3f71d4722dd8f4dcb4a5ddd06028ba8f1ab0b5ace",
+        "size": 246294,
+        "url": "https://files.pythonhosted.org/packages/63/54/71a94d8e02da9a865587fb3fff100cb0fc7aa9f4d5ed9ed3a591216ddcc7/boltons-25.0.0.tar.gz"
+      },
+      "version": "25.0.0",
+      "wheel": {
+        "sha256": "dc9fb38bf28985715497d1b54d00b62ea866eca3938938ea9043e254a3a6ca62",
+        "size": 194210,
+        "url": "https://files.pythonhosted.org/packages/45/7f/0e961cf3908bc4c1c3e027de2794f867c6c89fb4916fc7dba295a0e80a2d/boltons-25.0.0-py3-none-any.whl"
+      }
+    },
+    "build": {
+      "bytes": 5703,
+      "metadata": "e02a29e6013647e2f74b3bd14213efafe24874667bd5eff709be2d34c2dc0b48",
+      "source": {
+        "sha256": "302c22c3ba2a0fd5f3911918651341ebb3896176cbdec15bd421f80b1afc7647",
+        "size": 89796,
+        "url": "https://files.pythonhosted.org/packages/78/e0/df5e171f685f82f37b12e1f208064e24244911079d7b767447d1af7e0d70/build-1.5.0.tar.gz"
+      },
+      "version": "1.5.0",
+      "wheel": {
+        "sha256": "13f3eecb844759ab66efec90ca17639bbf14dc06cb2fdf37a9010322d9c50a6f",
+        "size": 26018,
+        "url": "https://files.pythonhosted.org/packages/0d/fe/6bea5c9162869c5beba5d9c8abbed835ec85bf1ec1fba05a3822325c45f3/build-1.5.0-py3-none-any.whl"
+      }
+    },
+    "cachetools": {
+      "bytes": 5455,
+      "metadata": "578df7b603cb34fc4c2179be67f1937ced577ee7ed95d8ad01752965f680a10c",
+      "source": {
+        "sha256": "437f55a4e0c1b01a4f3077cc470e6991d47430970e36fbcb77e2be0df4fc1cd6",
+        "size": 40085,
+        "url": "https://files.pythonhosted.org/packages/f4/8b/0d3945a13955303b81272f759a0331e54c5c793da455e6f5706b89d2639c/cachetools-7.1.4.tar.gz"
+      },
+      "version": "7.1.4",
+      "wheel": {
+        "sha256": "323dc4127934744db5b54eb4924482d7edafbf9554e820d1531c2e08c0e4ef54",
+        "size": 16761,
+        "url": "https://files.pythonhosted.org/packages/8c/7b/1fc1c09cc0756cf25861a3be10565915953876da48bb228fb9a672b20a42/cachetools-7.1.4-py3-none-any.whl"
+      }
+    },
+    "cattrs": {
+      "bytes": 8542,
+      "metadata": "77de10b9d43480cd19cbf28d3ed2fb9f680479aeecf958abdade3facb0f8ccb0",
+      "source": {
+        "sha256": "fa239e0f0ec0715ba34852ce813986dfed1e12117e209b816ab87401271cdd40",
+        "size": 495672,
+        "url": "https://files.pythonhosted.org/packages/a0/ec/ba18945e7d6e55a58364d9fb2e46049c1c2998b3d805f19b703f14e81057/cattrs-26.1.0.tar.gz"
+      },
+      "version": "26.1.0",
+      "wheel": {
+        "sha256": "d1e0804c42639494d469d08d4f26d6b9de9b8ab26b446db7b5f8c2e97f7c3096",
+        "size": 73054,
+        "url": "https://files.pythonhosted.org/packages/80/56/60547f7801b97c67e97491dc3d9ade9fbccbd0325058fd3dfcb2f5d98d90/cattrs-26.1.0-py3-none-any.whl"
+      }
+    },
+    "chardet": {
+      "bytes": 9437,
+      "metadata": "edf756a378fe2c87814aad02ba9ca0dc0151f02b06c37a4382cc2d6d9874fdaa",
+      "source": {
+        "sha256": "cc1d4eb92a4ec1c2df3b490836ffa46922e599d34ce0bb75cf41fd2bf6303d56",
+        "size": 784800,
+        "url": "https://files.pythonhosted.org/packages/19/b6/9df434a8eeba2e6628c465a1dfa31034228ef79b26f76f46278f4ef7e49d/chardet-7.4.3.tar.gz"
+      },
+      "version": "7.4.3",
+      "wheel": {
+        "sha256": "1173b74051570cf08099d7429d92e4882d375ad4217f92a6e5240ccfb26f231e",
+        "size": 626562,
+        "url": "https://files.pythonhosted.org/packages/8c/6c/0a40afdb50a0fe041ab95553b835a8160b6cf0e81edf2ae2fe9f5224cbf9/chardet-7.4.3-py3-none-any.whl"
+      }
+    },
+    "charset-normalizer": {
+      "bytes": 40931,
+      "metadata": "2bc94af0bf0b699d5898abd62eddf3124a48c6208e0b9f31361cc542b7d02714",
+      "source": {
+        "sha256": "ae89db9e5f98a11a4bf50407d4363e7b09b31e55bc117b4f7d80aab97ba009e5",
+        "size": 144271,
+        "url": "https://files.pythonhosted.org/packages/e7/a1/67fe25fac3c7642725500a3f6cfe5821ad557c3abb11c9d20d12c7008d3e/charset_normalizer-3.4.7.tar.gz"
+      },
+      "version": "3.4.7",
+      "wheel": {
+        "sha256": "3dce51d0f5e7951f8bb4900c257dad282f49190fdbebecd4ba99bcc41fef404d",
+        "size": 61958,
+        "url": "https://files.pythonhosted.org/packages/db/8f/61959034484a4a7c527811f4721e75d02d653a35afb0b6054474d8185d4c/charset_normalizer-3.4.7-py3-none-any.whl"
+      }
+    },
+    "click-plugins": {
+      "bytes": 6461,
+      "metadata": "c80a7c96f421277fd4e9db73a74cdf875f35aa7b58b484412ecfbf327e4a3c6c",
+      "source": {
+        "sha256": "d7af3984a99d243c131aa1a828331e7630f4a88a9741fd05c927b204bcf92261",
+        "size": 8343,
+        "url": "https://files.pythonhosted.org/packages/c3/a4/34847b59150da33690a36da3681d6bbc2ec14ee9a846bc30a6746e5984e4/click_plugins-1.1.1.2.tar.gz"
+      },
+      "version": "1.1.1.2",
+      "wheel": {
+        "sha256": "008d65743833ffc1f5417bf0e78e8d2c23aab04d9745ba817bd3e71b0feb6aa6",
+        "size": 11051,
+        "url": "https://files.pythonhosted.org/packages/3d/9a/2abecb28ae875e39c8cad711eb1186d8d14eab564705325e77e4e6ab9ae5/click_plugins-1.1.1.2-py2.py3-none-any.whl"
+      }
+    },
+    "cligj": {
+      "bytes": 5002,
+      "metadata": "d0ceef78b49b08d255179ee3b796a1e384b8ddabe38d3bbdc2e0c2e6aafdd6d4",
+      "source": {
+        "sha256": "a4bc13d623356b373c2c27c53dbd9c68cae5d526270bfa71f6c6fa69669c6b27",
+        "size": 9803,
+        "url": "https://files.pythonhosted.org/packages/ea/0d/837dbd5d8430fd0f01ed72c4cfb2f548180f4c68c635df84ce87956cff32/cligj-0.7.2.tar.gz"
+      },
+      "version": "0.7.2",
+      "wheel": {
+        "sha256": "c1ca117dbce1fe20a5809dc96f01e1c2840f6dcc939b3ddbb1111bf330ba82df",
+        "size": 7069,
+        "url": "https://files.pythonhosted.org/packages/73/86/43fa9f15c5b9fb6e82620428827cd3c284aa933431405d1bcf5231ae3d3e/cligj-0.7.2-py3-none-any.whl"
+      }
+    },
+    "cloudpickle": {
+      "bytes": 7079,
+      "metadata": "3d0263bfe9ee4f23b244bdcaff73acbe7a1957ebf82743b6ae42693adc48d721",
+      "source": {
+        "sha256": "7fda9eb655c9c230dab534f1983763de5835249750e85fbcef43aaa30a9a2414",
+        "size": 22330,
+        "url": "https://files.pythonhosted.org/packages/27/fb/576f067976d320f5f0114a8d9fa1215425441bb35627b1993e5afd8111e5/cloudpickle-3.1.2.tar.gz"
+      },
+      "version": "3.1.2",
+      "wheel": {
+        "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a",
+        "size": 22228,
+        "url": "https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl"
+      }
+    },
+    "colorlog": {
+      "bytes": 11202,
+      "metadata": "8d2bc5088a07a5c554206fb453916d0c918c643aa4f67e452084d1417c93cbe0",
+      "source": {
+        "sha256": "eb4ae5cb65fe7fec7773c2306061a8e63e02efc2c72eba9d27b0fa23c94f1321",
+        "size": 17162,
+        "url": "https://files.pythonhosted.org/packages/a2/61/f083b5ac52e505dfc1c624eafbf8c7589a0d7f32daa398d2e7590efa5fda/colorlog-6.10.1.tar.gz"
+      },
+      "version": "6.10.1",
+      "wheel": {
+        "sha256": "2d7e8348291948af66122cff006c9f8da6255d224e7cf8e37d8de2df3bad8c9c",
+        "size": 11743,
+        "url": "https://files.pythonhosted.org/packages/6d/c1/e419ef3723a074172b68aaa89c9f3de486ed4c2399e2dbd8113a4fdcaf9e/colorlog-6.10.1-py3-none-any.whl"
+      }
+    },
+    "comm": {
+      "bytes": 3661,
+      "metadata": "e475291f8fdedbecbbfd788a2c5de9c912424d23574aba7b9fc51985d7158878",
+      "source": {
+        "sha256": "2dc8048c10962d55d7ad693be1e7045d891b7ce8d999c97963a5e3e99c055971",
+        "size": 6319,
+        "url": "https://files.pythonhosted.org/packages/4c/13/7d740c5849255756bc17888787313b61fd38a0a8304fc4f073dfc46122aa/comm-0.2.3.tar.gz"
+      },
+      "version": "0.2.3",
+      "wheel": {
+        "sha256": "c615d91d75f7f04f095b30d1c1711babd43bdc6419c1be9886a85f2f4e489417",
+        "size": 7294,
+        "url": "https://files.pythonhosted.org/packages/60/97/891a0971e1e4a8c5d2b20bbe0e524dc04548d2307fee33cdeba148fd4fc7/comm-0.2.3-py3-none-any.whl"
+      }
+    },
+    "commonmark": {
+      "bytes": 6321,
+      "metadata": "552992ac8258ccf9ccc96773a122f476433d48b2dbc0297dffcef78912d6a36c",
+      "source": {
+        "sha256": "194d693e0c1ac49e83c26455bdeeb2483235e6280313c58b11d0b71c19f58ed1",
+        "size": 97077,
+        "url": "https://files.pythonhosted.org/packages/3e/e4/0800832e530c88a8f80cb9e486879ea74257062dfe03a38c1ad535c2860e/commonmark-0.9.2.tar.gz"
+      },
+      "version": "0.9.2",
+      "wheel": {
+        "sha256": "cc7dfaea4557c79e32ce1ad36727185ea8cfe9c7e797cf79297c5cdffe6c7f5a",
+        "size": 51416,
+        "url": "https://files.pythonhosted.org/packages/a0/5f/8258106ce24cfcb92134de904905a3118574a8b205c2a135301751797ec3/commonmark-0.9.2-py2.py3-none-any.whl"
+      }
+    },
+    "configargparse": {
+      "bytes": 23633,
+      "metadata": "19249d050378ebb291ab634df5687ca6824f7c13b41dd8564b02daae09422e58",
+      "source": {
+        "sha256": "e3f9a7bb6be34d66b2e3c4a2f58e3045f8dfae47b0dc039f87bcfaa0f193fb0f",
+        "size": 53548,
+        "url": "https://files.pythonhosted.org/packages/3f/0b/30328302903c55218ffc5199646d0e9d28348ff26c02ba77b2ffc58d294a/configargparse-1.7.5.tar.gz"
+      },
+      "version": "1.7.5",
+      "wheel": {
+        "sha256": "1e63fdffedf94da9cd435fc13a1cd24777e76879dd2343912c1f871d4ac8c592",
+        "size": 27692,
+        "url": "https://files.pythonhosted.org/packages/fe/19/3ba5e1b0bcc7b91aeab6c258afd70e4907d220fed3972febe38feb40db30/configargparse-1.7.5-py3-none-any.whl"
+      }
+    },
+    "cookiecutter": {
+      "bytes": 7323,
+      "metadata": "059204c23e73a11c50dbf083f5a74ea53b4c936d1f19d5288b0ce4e00f23979b",
+      "source": {
+        "sha256": "ca7bb7bc8c6ff441fbf53921b5537668000e38d56e28d763a1b73975c66c6138",
+        "size": 142854,
+        "url": "https://files.pythonhosted.org/packages/92/03/f4c96d8fd4f5e8af0210bf896eb63927f35d3014a8e8f3bf9d2c43ad3332/cookiecutter-2.7.1.tar.gz"
+      },
+      "version": "2.7.1",
+      "wheel": {
+        "sha256": "cee50defc1eaa7ad0071ee9b9893b746c1b3201b66bf4d3686d0f127c8ed6cf9",
+        "size": 41317,
+        "url": "https://files.pythonhosted.org/packages/14/a9/8c855c14b401dc67d20739345295af5afce5e930a69600ab20f6cfa50b5c/cookiecutter-2.7.1-py3-none-any.whl"
+      }
+    },
+    "cssselect": {
+      "bytes": 2384,
+      "metadata": "aaf40b19b15a5bd10dd2a7b92a487b8e0f49bd91e81175a6e3b361c2af96a488",
+      "source": {
+        "sha256": "fdaf0a1425e17dfe8c5cf66191d211b357cf7872ae8afc4c6762ddd8ac47fc92",
+        "size": 40589,
+        "url": "https://files.pythonhosted.org/packages/ec/2e/cdfd8b01c37cbf4f9482eefd455853a3cf9c995029a46acd31dfaa9c1dd6/cssselect-1.4.0.tar.gz"
+      },
+      "version": "1.4.0",
+      "wheel": {
+        "sha256": "c0ec5c0191c8ee39fcc8afc1540331d8b55b0183478c50e9c8a79d44dbceb1d8",
+        "size": 18540,
+        "url": "https://files.pythonhosted.org/packages/20/0c/7bb51e3acfafd16c48875bf3db03607674df16f5b6ef8d056586af7e2b8b/cssselect-1.4.0-py3-none-any.whl"
+      }
+    },
+    "cssselect2": {
+      "bytes": 2916,
+      "metadata": "535b857ac2f9193032a53ba84f841964af01b72dccad98e88f2de0d0a6d26148",
+      "source": {
+        "sha256": "759aa22c216326356f65e62e791d66160a0f9c91d1424e8d8adc5e74dddfc6fb",
+        "size": 35595,
+        "url": "https://files.pythonhosted.org/packages/e0/20/92eaa6b0aec7189fa4b75c890640e076e9e793095721db69c5c81142c2e1/cssselect2-0.9.0.tar.gz"
+      },
+      "version": "0.9.0",
+      "wheel": {
+        "sha256": "6a99e5f91f9a016a304dd929b0966ca464bcfda15177b6fb4a118fc0fb5d9563",
+        "size": 15453,
+        "url": "https://files.pythonhosted.org/packages/21/0e/8459ca4413e1a21a06c97d134bfaf18adfd27cea068813dc0faae06cbf00/cssselect2-0.9.0-py3-none-any.whl"
+      }
+    },
+    "cycler": {
+      "bytes": 3779,
+      "metadata": "23289e19b76f1e01394227696e6af2b6cd1ce79e89731209bf9195148b18ed36",
+      "source": {
+        "sha256": "88bb128f02ba341da8ef447245a9e138fae777f6a23943da4540077d3601eb1c",
+        "size": 7615,
+        "url": "https://files.pythonhosted.org/packages/a9/95/a3dbbb5028f35eafb79008e7522a75244477d2838f38cbb722248dabc2a8/cycler-0.12.1.tar.gz"
+      },
+      "version": "0.12.1",
+      "wheel": {
+        "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+        "size": 8321,
+        "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl"
+      }
+    },
+    "decorator": {
+      "bytes": 3886,
+      "metadata": "2133792485403bbd739e1db5960228bedbcde6d00c0acc052b27f39dbae5b5c4",
+      "source": {
+        "sha256": "4cbcdd55a6efadb9dbea26b858f4fb3264567b52d69ca0d25b721b553f60ea82",
+        "size": 58084,
+        "url": "https://files.pythonhosted.org/packages/60/8b/32f9823da46cde7df2087faa08cd98d01b908f8dcab982cdba9c84e85355/decorator-5.3.1.tar.gz"
+      },
+      "version": "5.3.1",
+      "wheel": {
+        "sha256": "f47fe6fdbd2edd623ecfe36875d37aba411624e2670dd395dddae1358689bb3c",
+        "size": 10365,
+        "url": "https://files.pythonhosted.org/packages/05/7f/798705f5296a58ca505d600456748d1be48078eac8a7050d8a98bc9edb89/decorator-5.3.1-py3-none-any.whl"
+      }
+    },
+    "defusedxml": {
+      "bytes": 32518,
+      "metadata": "369d3cef64870daf849fba711cb8d05a7efe3c8d9ab0f763adc34079fe378bb1",
+      "source": {
+        "sha256": "1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69",
+        "size": 75520,
+        "url": "https://files.pythonhosted.org/packages/0f/d5/c66da9b79e5bdb124974bfe172b4daf3c984ebd9c2a06e2b8a4dc7331c72/defusedxml-0.7.1.tar.gz"
+      },
+      "version": "0.7.1",
+      "wheel": {
+        "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+        "size": 25604,
+        "url": "https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl"
+      }
+    },
+    "dill": {
+      "bytes": 10171,
+      "metadata": "040d6c84eddf29c8c14dc2aef214962a919803f557243824dd4f8aa3b49e3868",
+      "source": {
+        "sha256": "423092df4182177d4d8ba8290c8a5b640c66ab35ec7da59ccfa00f6fa3eea5fa",
+        "size": 187315,
+        "url": "https://files.pythonhosted.org/packages/81/e1/56027a71e31b02ddc53c7d65b01e68edf64dea2932122fe7746a516f75d5/dill-0.4.1.tar.gz"
+      },
+      "version": "0.4.1",
+      "wheel": {
+        "sha256": "1e1ce33e978ae97fcfcff5638477032b801c46c7c65cf717f95fbc2248f79a9d",
+        "size": 120019,
+        "url": "https://files.pythonhosted.org/packages/1e/77/dc8c558f7593132cf8fefec57c4f60c83b16941c574ac5f619abb3ae7933/dill-0.4.1-py3-none-any.whl"
+      }
+    },
+    "distlib": {
+      "bytes": 5246,
+      "metadata": "8c3ae3fc9faff13706d3357ec3750777f0c50054abc026c9c24ce5882ef1dde7",
+      "source": {
+        "sha256": "feec40075be03a04501a973d81f633735b4b69f98b05450592310c0f401a4e0d",
+        "size": 614605,
+        "url": "https://files.pythonhosted.org/packages/96/8e/709914eb2b5749865801041647dc7f4e6d00b549cfe88b65ca192995f07c/distlib-0.4.0.tar.gz"
+      },
+      "version": "0.4.0",
+      "wheel": {
+        "sha256": "9659f7d87e46584a30b5780e43ac7a2143098441670ff0a49d5f9034c54a6c16",
+        "size": 469047,
+        "url": "https://files.pythonhosted.org/packages/33/6b/e0547afaf41bf2c42e52430072fa5658766e3d65bd4b03a563d1b6336f57/distlib-0.4.0-py2.py3-none-any.whl"
+      }
+    },
+    "docutils": {
+      "bytes": 15944,
+      "metadata": "35c0857d0f40af076ae5aad8f9c31d0cc9494118a98e07693c040042132ced92",
+      "source": {
+        "sha256": "746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e",
+        "size": 2303823,
+        "url": "https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-0.23.tar.gz"
+      },
+      "version": "0.23",
+      "wheel": {
+        "sha256": "25d013af9bf23bc1c7b2b093dff4208166c53a94786c9e447808335ef1185fea",
+        "size": 634701,
+        "url": "https://files.pythonhosted.org/packages/32/91/30151a39f7570f448ed84529390628a651d7f27c87d73c9b887f8189695e/docutils-0.23-py3-none-any.whl"
+      }
+    },
+    "entrypoints": {
+      "bytes": 2589,
+      "metadata": "952c55cf89ff4db06017f89650be1c91c93631b9289835a0f4c3e289e7acd267",
+      "source": {
+        "sha256": "b706eddaa9218a19ebcd67b56818f05bb27589b1ca9e8d797b74affad4ccacd4",
+        "size": 13974,
+        "url": "https://files.pythonhosted.org/packages/ea/8d/a7121ffe5f402dc015277d2d31eb82d2187334503a011c18f2e78ecbb9b2/entrypoints-0.4.tar.gz"
+      },
+      "version": "0.4",
+      "wheel": {
+        "sha256": "f174b5ff827504fd3cd97cc3f8649f3693f51538c7e4bdf3ef002c8429d42f9f",
+        "size": 5294,
+        "url": "https://files.pythonhosted.org/packages/35/a8/365059bbcd4572cbc41de17fd5b682be5868b218c3c5479071865cab9078/entrypoints-0.4-py3-none-any.whl"
+      }
+    },
+    "executing": {
+      "bytes": 8914,
+      "metadata": "d7586d1ae225bee126c4237eb0c4d7699a8580b81eb558cc500c263d29a633ff",
+      "source": {
+        "sha256": "3632cc370565f6648cc328b32435bd120a1e4ebb20c77e3fdde9a13cd1e533c4",
+        "size": 1129488,
+        "url": "https://files.pythonhosted.org/packages/cc/28/c14e053b6762b1044f34a13aab6859bbf40456d37d23aa286ac24cfd9a5d/executing-2.2.1.tar.gz"
+      },
+      "version": "2.2.1",
+      "wheel": {
+        "sha256": "760643d3452b4d777d295bb167ccc74c64a81df23fb5e08eff250c425a4b2017",
+        "size": 28317,
+        "url": "https://files.pythonhosted.org/packages/c1/ea/53f2148663b321f21b5a606bd5f191517cf40b7072c0497d3c92c4a13b1e/executing-2.2.1-py2.py3-none-any.whl"
+      }
+    },
+    "feedparser": {
+      "bytes": 2682,
+      "metadata": "b23c1052c972ddff22554ea67ee3c9d3b59c61f9252ddb69d4141030d5740b25",
+      "source": {
+        "sha256": "64f76ce90ae3e8ef5d1ede0f8d3b50ce26bcce71dd8ae5e82b1cd2d4a5f94228",
+        "size": 286579,
+        "url": "https://files.pythonhosted.org/packages/dc/79/db7edb5e77d6dfbc54d7d9df72828be4318275b2e580549ff45a962f6461/feedparser-6.0.12.tar.gz"
+      },
+      "version": "6.0.12",
+      "wheel": {
+        "sha256": "6bbff10f5a52662c00a2e3f86a38928c37c48f77b3c511aedcd51de933549324",
+        "size": 81480,
+        "url": "https://files.pythonhosted.org/packages/4e/eb/c96d64137e29ae17d83ad2552470bafe3a7a915e85434d9942077d7fd011/feedparser-6.0.12-py3-none-any.whl"
+      }
+    },
+    "fonttools": {
+      "bytes": 118704,
+      "metadata": "878374d811bfa83c045c55eabbcaa09e646f426fd4777b5e7f716e4e2198fbc1",
+      "source": {
+        "sha256": "caeb583deeb5168e694b65cda8b4ee62abedfa66cf88488734466f2366b9c4e0",
+        "size": 3597189,
+        "url": "https://files.pythonhosted.org/packages/84/69/c97f2c18e0db87d2c7b15da1974dace76ae938f1cfa22e2727a648b7ed43/fonttools-4.63.0.tar.gz"
+      },
+      "version": "4.63.0",
+      "wheel": {
+        "sha256": "445af2eab030a16b9171ea8bdda7ebf7d96bda2df88ee182a464252f6e05e20d",
+        "size": 1164562,
+        "url": "https://files.pythonhosted.org/packages/2c/47/c99d5268f354002ce80f8d029cd9d7d872969da1de8b93d32de4dc56d6f4/fonttools-4.63.0-py3-none-any.whl"
+      }
+    },
+    "fsspec": {
+      "bytes": 10524,
+      "metadata": "8f49c4404b507182ac953dfd4551641df0bf36ccf67e08ac8a68cce323bf1d4c",
+      "source": {
+        "sha256": "301d8ac70ae90ef3ad05dcf94d6c3754a097f9b5fe4667d2787aa359ec7df7e4",
+        "size": 312760,
+        "url": "https://files.pythonhosted.org/packages/d5/8d/1c51c094345df128ca4a990d633fe1a0ff28726c9e6b3c41ba65087bba1d/fsspec-2026.4.0.tar.gz"
+      },
+      "version": "2026.4.0",
+      "wheel": {
+        "sha256": "11ef7bb35dab8a394fde6e608221d5cf3e8499401c249bebaeaad760a1a8dec2",
+        "size": 203402,
+        "url": "https://files.pythonhosted.org/packages/d5/0c/043d5e551459da400957a1395e0febbf771446ff34291afcbe3d8be2a279/fsspec-2026.4.0-py3-none-any.whl"
+      }
+    },
+    "future": {
+      "bytes": 3959,
+      "metadata": "30d35a50a3116d9026558ab9026ffed4db58675562102a526bc56c4235db913e",
+      "source": {
+        "sha256": "bd2968309307861edae1458a4f8a4f3598c03be43b97521076aebf5d94c07b05",
+        "size": 1228490,
+        "url": "https://files.pythonhosted.org/packages/a7/b2/4140c69c6a66432916b26158687e821ba631a4c9273c474343badf84d3ba/future-1.0.0.tar.gz"
+      },
+      "version": "1.0.0",
+      "wheel": {
+        "sha256": "929292d34f5872e70396626ef385ec22355a1fae8ad29e1a734c3e43f9fbc216",
+        "size": 491326,
+        "url": "https://files.pythonhosted.org/packages/da/71/ae30dadffc90b9006d77af76b393cb9dfbfc9629f339fc1574a1c52e6806/future-1.0.0-py3-none-any.whl"
+      }
+    },
+    "humanize": {
+      "bytes": 7850,
+      "metadata": "a0b134eb3f4708b777994033630b14d878348d78bb77c184065db175b4110334",
+      "source": {
+        "sha256": "1dd098483eb1c7ee8e32eb2e99ad1910baefa4b75c3aff3a82f4d78688993b10",
+        "size": 83599,
+        "url": "https://files.pythonhosted.org/packages/ba/66/a3921783d54be8a6870ac4ccffcd15c4dc0dd7fcce51c6d63b8c63935276/humanize-4.15.0.tar.gz"
+      },
+      "version": "4.15.0",
+      "wheel": {
+        "sha256": "b1186eb9f5a9749cd9cb8565aee77919dd7c8d076161cf44d70e59e3301e1769",
+        "size": 132203,
+        "url": "https://files.pythonhosted.org/packages/c5/7b/bca5613a0c3b542420cf92bd5e5fb8ebd5435ce1011a091f66bb7693285e/humanize-4.15.0-py3-none-any.whl"
+      }
+    },
+    "hyperlink": {
+      "bytes": 1490,
+      "metadata": "352bfbfc495eee28082013d4bc883c9d8c0e6c1c0cde1fed1681e2da72bb2ad0",
+      "source": {
+        "sha256": "427af957daa58bc909471c6c40f74c5450fa123dd093fc53efd2e91d2705a56b",
+        "size": 140743,
+        "url": "https://files.pythonhosted.org/packages/3a/51/1947bd81d75af87e3bb9e34593a4cf118115a8feb451ce7a69044ef1412e/hyperlink-21.0.0.tar.gz"
+      },
+      "version": "21.0.0",
+      "wheel": {
+        "sha256": "e6b14c37ecb73e89c77d78cdb4c2cc8f3fb59a885c5b3f819ff4ed80f25af1b4",
+        "size": 74638,
+        "url": "https://files.pythonhosted.org/packages/6e/aa/8caf6a0a3e62863cbb9dab27135660acba46903b703e224f14f447e57934/hyperlink-21.0.0-py2.py3-none-any.whl"
+      }
+    },
+    "imagesize": {
+      "bytes": 1469,
+      "metadata": "d56afebcac05eca8ab6f88232288bb20c7e2290fb4160a94626c57b3dbecf66f",
+      "source": {
+        "sha256": "8e8358c4a05c304f1fccf7ff96f036e7243a189e9e42e90851993c558cfe9ee3",
+        "size": 1773045,
+        "url": "https://files.pythonhosted.org/packages/6c/e6/7bf14eeb8f8b7251141944835abd42eb20a658d89084b7e1f3e5fe394090/imagesize-2.0.0.tar.gz"
+      },
+      "version": "2.0.0",
+      "wheel": {
+        "sha256": "5667c5bbb57ab3f1fa4bc366f4fbc971db3d5ed011fd2715fd8001f782718d96",
+        "size": 9441,
+        "url": "https://files.pythonhosted.org/packages/5f/53/fb7122b71361a0d121b669dcf3d31244ef75badbbb724af388948de543e2/imagesize-2.0.0-py2.py3-none-any.whl"
+      }
+    },
+    "inflect": {
+      "bytes": 24809,
+      "metadata": "2fc0e84865b9bc7ede08ee9c011e2273a860e84965743019e81e5338b58be180",
+      "source": {
+        "sha256": "faf19801c3742ed5a05a8ce388e0d8fe1a07f8d095c82201eb904f5d27ad571f",
+        "size": 73751,
+        "url": "https://files.pythonhosted.org/packages/78/c6/943357d44a21fd995723d07ccaddd78023eace03c1846049a2645d4324a3/inflect-7.5.0.tar.gz"
+      },
+      "version": "7.5.0",
+      "wheel": {
+        "sha256": "2aea70e5e70c35d8350b8097396ec155ffd68def678c7ff97f51aa69c1d92344",
+        "size": 35197,
+        "url": "https://files.pythonhosted.org/packages/8a/eb/427ed2b20a38a4ee29f24dbe4ae2dafab198674fe9a85e3d6adf9e5f5f41/inflect-7.5.0-py3-none-any.whl"
+      }
+    },
+    "isodate": {
+      "bytes": 11852,
+      "metadata": "90bc9d1eee7c3c97fd3a52001dece07c0f9b480cfc8fbbf767ca4ae0ab848529",
+      "source": {
+        "sha256": "4cd1aa0f43ca76f4a6c6c0292a85f40b35ec2e43e315b59f06e6d32171a953e6",
+        "size": 29705,
+        "url": "https://files.pythonhosted.org/packages/54/4d/e940025e2ce31a8ce1202635910747e5a87cc3a6a6bb2d00973375014749/isodate-0.7.2.tar.gz"
+      },
+      "version": "0.7.2",
+      "wheel": {
+        "sha256": "28009937d8031054830160fce6d409ed342816b543597cece116d966c6d99e15",
+        "size": 22320,
+        "url": "https://files.pythonhosted.org/packages/15/aa/0aca39a37d3c7eb941ba736ede56d689e7be91cab5d9ca846bde3999eba6/isodate-0.7.2-py3-none-any.whl"
+      }
+    },
+    "isort": {
+      "bytes": 11685,
+      "metadata": "82cf73ef3593e3e067d22a85e1078fc424808951788ef0ec339b3092b3296380",
+      "source": {
+        "sha256": "171ac4ff559cdc060bcfff550bc8404a486fee0caab245679c2abe7cb253c78d",
+        "size": 769592,
+        "url": "https://files.pythonhosted.org/packages/ef/7c/ec4ab396d31b3b395e2e999c8f46dec78c5e29209fac49d1f4dace04041d/isort-8.0.1.tar.gz"
+      },
+      "version": "8.0.1",
+      "wheel": {
+        "sha256": "28b89bc70f751b559aeca209e6120393d43fbe2490de0559662be7a9787e3d75",
+        "size": 89733,
+        "url": "https://files.pythonhosted.org/packages/3e/95/c7c34aa53c16353c56d0b802fba48d5f5caa2cdee7958acbcb795c830416/isort-8.0.1-py3-none-any.whl"
+      }
+    },
+    "jaraco.classes": {
+      "bytes": 2623,
+      "metadata": "2e6b102232edd45ae1bb8a6b4091fd40cf3201a6bb6fd4bc97c5e8cd765a44b8",
+      "source": {
+        "sha256": "47a024b51d0239c0dd8c8540c6c7f484be3b8fcf0b2d85c13825780d3b3f3acd",
+        "size": 11780,
+        "url": "https://files.pythonhosted.org/packages/06/c0/ed4a27bc5571b99e3cff68f8a9fa5b56ff7df1c2251cc715a652ddd26402/jaraco.classes-3.4.0.tar.gz"
+      },
+      "version": "3.4.0",
+      "wheel": {
+        "sha256": "f662826b6bed8cace05e7ff873ce0f9283b5c924470fe664fff1c2f00f581790",
+        "size": 6777,
+        "url": "https://files.pythonhosted.org/packages/7f/66/b15ce62552d84bbfcec9a4873ab79d993a1dd4edb922cbfccae192bd5b5f/jaraco.classes-3.4.0-py3-none-any.whl"
+      }
+    },
+    "jaraco.functools": {
+      "bytes": 2920,
+      "metadata": "e64af3e83e1cca078bd000171d539b958c60757f12a91be707ac9785ad0a6c5d",
+      "source": {
+        "sha256": "3bb5665ea4a020cf78a7040e89154c77edadb3ca74f366479669c5999aa70b03",
+        "size": 20272,
+        "url": "https://files.pythonhosted.org/packages/36/cf/ea4ef2920830dea3f5ab2ea4da6fb67724e6dca80ee2553788c3607243d0/jaraco_functools-4.5.0.tar.gz"
+      },
+      "version": "4.5.0",
+      "wheel": {
+        "sha256": "79ce39246eddbde4b3a03b77ea5f0f7878dc669b166a66cf3fa8e266aa3fa2f4",
+        "size": 10594,
+        "url": "https://files.pythonhosted.org/packages/96/9a/982e48afcffcd727a9144506720ffd4224b6b7e355c98641866f38b7c043/jaraco_functools-4.5.0-py3-none-any.whl"
+      }
+    },
+    "jsonpointer": {
+      "bytes": 2418,
+      "metadata": "b461427459b7a1d595585ba05a9d0466b134b849204f4ddfbc1b1ed20775ba5d",
+      "source": {
+        "sha256": "0b801c7db33a904024f6004d526dcc53bbb8a4a0f4e32bfd10beadf60adf1900",
+        "size": 9068,
+        "url": "https://files.pythonhosted.org/packages/18/c7/af399a2e7a67fd18d63c40c5e62d3af4e67b836a2107468b6a5ea24c4304/jsonpointer-3.1.1.tar.gz"
+      },
+      "version": "3.1.1",
+      "wheel": {
+        "sha256": "8ff8b95779d071ba472cf5bc913028df06031797532f08a7d5b602d8b2a488ca",
+        "size": 7659,
+        "url": "https://files.pythonhosted.org/packages/9e/6a/a83720e953b1682d2d109d3c2dbb0bc9bf28cc1cbc205be4ef4be5da709d/jsonpointer-3.1.1-py3-none-any.whl"
+      }
+    },
+    "jsonschema": {
+      "bytes": 7592,
+      "metadata": "05b189866ca98a96da3934bf6b83687ced3ff85325273b77e16b705f6d8b26d2",
+      "source": {
+        "sha256": "0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326",
+        "size": 366583,
+        "url": "https://files.pythonhosted.org/packages/b3/fc/e067678238fa451312d4c62bf6e6cf5ec56375422aee02f9cb5f909b3047/jsonschema-4.26.0.tar.gz"
+      },
+      "version": "4.26.0",
+      "wheel": {
+        "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+        "size": 90630,
+        "url": "https://files.pythonhosted.org/packages/69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl"
+      }
+    },
+    "jsonschema-specifications": {
+      "bytes": 2907,
+      "metadata": "35abd41757f32b4ea24756920ded47b70173d77cbc052a5a6d3ab583b2e8d89d",
+      "source": {
+        "sha256": "b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d",
+        "size": 32855,
+        "url": "https://files.pythonhosted.org/packages/19/74/a633ee74eb36c44aa6d1095e7cc5569bebf04342ee146178e2d36600708b/jsonschema_specifications-2025.9.1.tar.gz"
+      },
+      "version": "2025.9.1",
+      "wheel": {
+        "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+        "size": 18437,
+        "url": "https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl"
+      }
+    },
+    "jupyter-core": {
+      "bytes": 1520,
+      "metadata": "68a656d7e2ebe45d40becf6032998192790d8a7536942f72167d79b8559e5ded",
+      "source": {
+        "sha256": "4d09aaff303b9566c3ce657f580bd089ff5c91f5f89cf7d8846c3cdf465b5508",
+        "size": 89814,
+        "url": "https://files.pythonhosted.org/packages/02/49/9d1284d0dc65e2c757b74c6687b6d319b02f822ad039e5c512df9194d9dd/jupyter_core-5.9.1.tar.gz"
+      },
+      "version": "5.9.1",
+      "wheel": {
+        "sha256": "ebf87fdc6073d142e114c72c9e29a9d7ca03fad818c5d300ce2adc1fb0743407",
+        "size": 29032,
+        "url": "https://files.pythonhosted.org/packages/e7/e7/80988e32bf6f73919a113473a604f5a8f09094de312b9d52b79c2df7612b/jupyter_core-5.9.1-py3-none-any.whl"
+      }
+    },
+    "latexcodec": {
+      "bytes": 5155,
+      "metadata": "48002ae2158fe473302e58466163db1999525e5df1f148bd824a7d2c7beee82e",
+      "source": {
+        "sha256": "e78a6911cd72f9dec35031c6ec23584de6842bfbc4610a9678868d14cdfb0357",
+        "size": 31222,
+        "url": "https://files.pythonhosted.org/packages/27/dd/4270b2c5e2ee49316c3859e62293bd2ea8e382339d63ab7bbe9f39c0ec3b/latexcodec-3.0.1.tar.gz"
+      },
+      "version": "3.0.1",
+      "wheel": {
+        "sha256": "a9eb8200bff693f0437a69581f7579eb6bca25c4193515c09900ce76451e452e",
+        "size": 18532,
+        "url": "https://files.pythonhosted.org/packages/b5/40/23569737873cc9637fd488606347e9dd92b9fa37ba4fcda1f98ee5219a97/latexcodec-3.0.1-py3-none-any.whl"
+      }
+    },
+    "lazy-loader": {
+      "bytes": 5919,
+      "metadata": "ab65c86264937d8ac080d5fc895db927ff2f964a07cb92f91768db155fc0c37c",
+      "source": {
+        "sha256": "717f9179a0dbed357012ddad50a5ad3d5e4d9a0b8712680d4e687f5e6e6ed9b3",
+        "size": 15294,
+        "url": "https://files.pythonhosted.org/packages/49/ac/21a1f8aa3777f5658576777ea76bfb124b702c520bbe90edf4ae9915eafa/lazy_loader-0.5.tar.gz"
+      },
+      "version": "0.5",
+      "wheel": {
+        "sha256": "ab0ea149e9c554d4ffeeb21105ac60bed7f3b4fd69b1d2360a4add51b170b005",
+        "size": 8044,
+        "url": "https://files.pythonhosted.org/packages/8a/a1/8d812e53a5da1687abb10445275d41a8b13adb781bbf7196ddbcf8d88505/lazy_loader-0.5-py3-none-any.whl"
+      }
+    },
+    "lockfile": {
+      "bytes": 2405,
+      "metadata": "02d7c2259b489e7dfcf4213859eb6560b2466fe437b0b412ee0e0f7bbfaeeb5a",
+      "source": {
+        "sha256": "6aed02de03cba24efabcd600b30540140634fc06cfa603822d508d5361e9f799",
+        "size": 20874,
+        "url": "https://files.pythonhosted.org/packages/17/47/72cb04a58a35ec495f96984dddb48232b551aafb95bde614605b754fe6f7/lockfile-0.12.2.tar.gz"
+      },
+      "version": "0.12.2",
+      "wheel": {
+        "sha256": "6c3cb24f344923d30b2785d5ad75182c8ea7ac1b6171b08657258ec7429d50fa",
+        "size": 13564,
+        "url": "https://files.pythonhosted.org/packages/c8/22/9460e311f340cb62d26a38c419b1381b8593b0bb6b5d1f056938b086d362/lockfile-0.12.2-py2.py3-none-any.whl"
+      }
+    },
+    "markdown": {
+      "bytes": 5067,
+      "metadata": "d3ea71b57cc1a86a6a15eae20a03e0f4f73cbdb41278d8d0b641462be3e28085",
+      "source": {
+        "sha256": "994d51325d25ad8aa7ce4ebaec003febcce822c3f8c911e3b17c52f7f589f950",
+        "size": 368805,
+        "url": "https://files.pythonhosted.org/packages/2b/f4/69fa6ed85ae003c2378ffa8f6d2e3234662abd02c10d216c0ba96081a238/markdown-3.10.2.tar.gz"
+      },
+      "version": "3.10.2",
+      "wheel": {
+        "sha256": "e91464b71ae3ee7afd3017d9f358ef0baf158fd9a298db92f1d4761133824c36",
+        "size": 108180,
+        "url": "https://files.pythonhosted.org/packages/de/1f/77fa3081e4f66ca3576c896ae5d31c3002ac6607f9747d2e3aa49227e464/markdown-3.10.2-py3-none-any.whl"
+      }
+    },
+    "matplotlib-inline": {
+      "bytes": 2394,
+      "metadata": "fedb3d587ec2d3fa4b0a81fd5353df697d2534c8ee714dbf050009afc60bcab7",
+      "source": {
+        "sha256": "72f3fe8fce36b70d4a5b612f899090cd0401deddc4ea90e1572b9f4bfb058c79",
+        "size": 8150,
+        "url": "https://files.pythonhosted.org/packages/bd/c0/9f7c9a46090390368a4d7bcb76bb87a4a36c421e4c0792cdb53486ffac7a/matplotlib_inline-0.2.2.tar.gz"
+      },
+      "version": "0.2.2",
+      "wheel": {
+        "sha256": "3c821cf1c209f59fb2d2d64abbf5b23b67bcb2210d663f9918dd851c6da1fcf6",
+        "size": 9534,
+        "url": "https://files.pythonhosted.org/packages/41/09/5b161152e2d90f7b87f781c2e1267494aef9c32498df793f73ad0a0a494a/matplotlib_inline-0.2.2-py3-none-any.whl"
+      }
+    },
+    "mdurl": {
+      "bytes": 1638,
+      "metadata": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
+      "source": {
+        "sha256": "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba",
+        "size": 8729,
+        "url": "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz"
+      },
+      "version": "0.1.2",
+      "wheel": {
+        "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+        "size": 9979,
+        "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl"
+      }
+    },
+    "mpmath": {
+      "bytes": 9051,
+      "metadata": "6a9e8e375fd09b7236931a5b89e56a769abc6b152ecaeb6386e5c13cfb7249b6",
+      "source": {
+        "sha256": "efd6d1b75f09d69524a67609949812668b28e81ecbfe0ab449ced8c13e92642e",
+        "size": 2093211,
+        "url": "https://files.pythonhosted.org/packages/c5/b0/6de8e78014ff1842a90cc9a56da6ccfb598a5390ed0257fcdb7d9680c18b/mpmath-1.4.1.tar.gz"
+      },
+      "version": "1.4.1",
+      "wheel": {
+        "sha256": "dc4f0ea2304480d4a9a48a94c1020571558ade522b44a6912efac63a586e140f",
+        "size": 567787,
+        "url": "https://files.pythonhosted.org/packages/13/f2/abeec3db71d221ccd3cd89d206be1fabf5a3ee7178862f5fba23a59607e0/mpmath-1.4.1-py3-none-any.whl"
+      }
+    },
+    "nest-asyncio": {
+      "bytes": 2812,
+      "metadata": "7f7b98f9e1a28a9597d70df9158175a22d05446ce4b328908d920e7293d35bd2",
+      "source": {
+        "sha256": "6f172d5449aca15afd6c646851f4e31e02c598d553a667e38cafa997cfec55fe",
+        "size": 7418,
+        "url": "https://files.pythonhosted.org/packages/83/f8/51569ac65d696c8ecbee95938f89d4abf00f47d58d48f6fbabfe8f0baefe/nest_asyncio-1.6.0.tar.gz"
+      },
+      "version": "1.6.0",
+      "wheel": {
+        "sha256": "87af6efd6b5e897c81050477ef65c62e2b2f35d51703cae01aff2905b1852e1c",
+        "size": 5195,
+        "url": "https://files.pythonhosted.org/packages/a0/c4/c2971a3ba4c6103a3d10c4b0f24f461ddc027f0f09763220cf35ca1401b3/nest_asyncio-1.6.0-py3-none-any.whl"
+      }
+    },
+    "openpyxl": {
+      "bytes": 2510,
+      "metadata": "23f80ca9830dd89435da1710f26deda8f81e5409287e74540210c72627a4ad96",
+      "source": {
+        "sha256": "cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050",
+        "size": 186464,
+        "url": "https://files.pythonhosted.org/packages/3d/f9/88d94a75de065ea32619465d2f77b29a0469500e99012523b91cc4141cd1/openpyxl-3.1.5.tar.gz"
+      },
+      "version": "3.1.5",
+      "wheel": {
+        "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+        "size": 250910,
+        "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl"
+      }
+    },
+    "parso": {
+      "bytes": 8180,
+      "metadata": "2fd8c9f8209218163a6c086ba8075d177122430645fea770cc02c53cd426119d",
+      "source": {
+        "sha256": "eaaac4c9fdd5e9e8852dc778d2d7405897ec510f2a298071453e5e3a07914bb1",
+        "size": 401824,
+        "url": "https://files.pythonhosted.org/packages/30/4b/90c937815137d43ce71ba043cd3566221e9df6b9c805f24b5d138c9d40a7/parso-0.8.7.tar.gz"
+      },
+      "version": "0.8.7",
+      "wheel": {
+        "sha256": "a8926eb2a1b915486941fdbd31e86a4baf88fe8c210f25f2f35ecec5b574ca1c",
+        "size": 107025,
+        "url": "https://files.pythonhosted.org/packages/99/5d/8268b644392ee874ee82a635cd0df1773de230bde356c38de28e298392cc/parso-0.8.7-py2.py3-none-any.whl"
+      }
+    },
+    "pathspec": {
+      "bytes": 14797,
+      "metadata": "68de3f158b6592f086e78754c962092f32a761944ab66a660c0d62ad79c4b69b",
+      "source": {
+        "sha256": "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a",
+        "size": 135180,
+        "url": "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz"
+      },
+      "version": "1.1.1",
+      "wheel": {
+        "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+        "size": 57328,
+        "url": "https://files.pythonhosted.org/packages/f1/d9/7fb5aa316bc299258e68c73ba3bddbc499654a07f151cba08f6153988714/pathspec-1.1.1-py3-none-any.whl"
+      }
+    },
+    "pexpect": {
+      "bytes": 2463,
+      "metadata": "2d7c5ac5fdefde4a0194ec522fbcc0ca70e99e1a2a956eea444168f8591650aa",
+      "source": {
+        "sha256": "ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f",
+        "size": 166450,
+        "url": "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz"
+      },
+      "version": "4.9.0",
+      "wheel": {
+        "sha256": "7236d1e080e4936be2dc3e326cec0af72acf9212a7e1d060210e70a47e253523",
+        "size": 63772,
+        "url": "https://files.pythonhosted.org/packages/9e/c3/059298687310d527a58bb01f3b1965787ee3b40dce76752eda8b44e9a2c5/pexpect-4.9.0-py2.py3-none-any.whl"
+      }
+    },
+    "pickleshare": {
+      "bytes": 1519,
+      "metadata": "82d3478fea962651cab4b13daa41b13f33771b03cec3d76d1ece7555047e09ee",
+      "source": {
+        "sha256": "87683d47965c1da65cdacaf31c8441d12b8044cdec9aca500cd78fc2c683afca",
+        "size": 6161,
+        "url": "https://files.pythonhosted.org/packages/d8/b6/df3c1c9b616e9c0edbc4fbab6ddd09df9535849c64ba51fcb6531c32d4d8/pickleshare-0.7.5.tar.gz"
+      },
+      "version": "0.7.5",
+      "wheel": {
+        "sha256": "9649af414d74d4df115d5d718f82acb59c9d418196b7b4290ed47a12ce62df56",
+        "size": 6877,
+        "url": "https://files.pythonhosted.org/packages/9a/41/220f49aaea88bc6fa6cba8d05ecf24676326156c23b991e80b3f2fc24c77/pickleshare-0.7.5-py2.py3-none-any.whl"
+      }
+    },
+    "pkginfo": {
+      "bytes": 13026,
+      "metadata": "b53e5416318ed2787ee090c741fa91c44b62d54c2dbf9064e8712963cbf424a6",
+      "source": {
+        "sha256": "5cd957824ac36f140260964eba3c6be6442a8359b8c48f4adf90210f33a04b7b",
+        "size": 451828,
+        "url": "https://files.pythonhosted.org/packages/24/03/e26bf3d6453b7fda5bd2b84029a426553bb373d6277ef6b5ac8863421f87/pkginfo-1.12.1.2.tar.gz"
+      },
+      "version": "1.12.1.2",
+      "wheel": {
+        "sha256": "c783ac885519cab2c34927ccfa6bf64b5a704d7c69afaea583dd9b7afe969343",
+        "size": 32717,
+        "url": "https://files.pythonhosted.org/packages/fa/3d/f4f2ba829efb54b6cd2d91349c7463316a9cc55a43fc980447416c88540f/pkginfo-1.12.1.2-py3-none-any.whl"
+      }
+    },
+    "pooch": {
+      "bytes": 10926,
+      "metadata": "7a67b1fba8575748276b1abee0db0d0c7d673d1f4f8f404699e949f1359da962",
+      "source": {
+        "sha256": "de46729579b9857ffd3e741987a2f6d5e0e03219892c167c6578c0091fb511ed",
+        "size": 61788,
+        "url": "https://files.pythonhosted.org/packages/83/43/85ef45e8b36c6a48546af7b266592dc32d7f67837a6514d111bced6d7d75/pooch-1.9.0.tar.gz"
+      },
+      "version": "1.9.0",
+      "wheel": {
+        "sha256": "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b",
+        "size": 67175,
+        "url": "https://files.pythonhosted.org/packages/2a/2d/d4bf65e47cea8ff2c794a600c4fd1273a7902f268757c531e0ee9f18aa58/pooch-1.9.0-py3-none-any.whl"
+      }
+    },
+    "prompt-toolkit": {
+      "bytes": 6414,
+      "metadata": "80d4bd40a6a171dfd25c332baebee1fd8722342f133db5385e2d5719a5da2e29",
+      "source": {
+        "sha256": "28cde192929c8e7321de85de1ddbe736f1375148b02f2e17edd840042b1be855",
+        "size": 434198,
+        "url": "https://files.pythonhosted.org/packages/a1/96/06e01a7b38dce6fe1db213e061a4602dd6032a8a97ef6c1a862537732421/prompt_toolkit-3.0.52.tar.gz"
+      },
+      "version": "3.0.52",
+      "wheel": {
+        "sha256": "9aac639a3bbd33284347de5ad8d68ecc044b91a762dc39b7c21095fcd6a19955",
+        "size": 391431,
+        "url": "https://files.pythonhosted.org/packages/84/03/0d3ce49e2505ae70cf43bc5bb3033955d2fc9f932163e84dc0779cc47f48/prompt_toolkit-3.0.52-py3-none-any.whl"
+      }
+    },
+    "ptyprocess": {
+      "bytes": 1312,
+      "metadata": "c3c2b96b5d9a55da5958c34d08c18a0849f56609026cc46d5c95b8b77fcf3e0c",
+      "source": {
+        "sha256": "5c5d0a3b48ceee0b48485e0c26037c0acd7d29765ca3fbb5cb3831d347423220",
+        "size": 70762,
+        "url": "https://files.pythonhosted.org/packages/20/e5/16ff212c1e452235a90aeb09066144d0c5a6a8c0834397e03f5224495c4e/ptyprocess-0.7.0.tar.gz"
+      },
+      "version": "0.7.0",
+      "wheel": {
+        "sha256": "4b41f3967fce3af57cc7e94b888626c18bf37a083e3651ca8feeb66d492fef35",
+        "size": 13993,
+        "url": "https://files.pythonhosted.org/packages/22/a6/858897256d0deac81a172289110f31629fc4cee19b6f01283303e18c8db3/ptyprocess-0.7.0-py2.py3-none-any.whl"
+      }
+    },
+    "pure-eval": {
+      "bytes": 6278,
+      "metadata": "97cdad3355bf3083668e8a5e98ad2a958cd68839b369a35b171e372ab48ee986",
+      "source": {
+        "sha256": "5f4e983f40564c576c7c8635ae88db5956bb2229d7e9237d03b3c0b0190eaf42",
+        "size": 19752,
+        "url": "https://files.pythonhosted.org/packages/cd/05/0a34433a064256a578f1783a10da6df098ceaa4a57bbeaa96a6c0352786b/pure_eval-0.2.3.tar.gz"
+      },
+      "version": "0.2.3",
+      "wheel": {
+        "sha256": "1db8e35b67b3d218d818ae653e27f06c3aa420901fa7b081ca98cbedc874e0d0",
+        "size": 11842,
+        "url": "https://files.pythonhosted.org/packages/8e/37/efad0257dc6e593a18957422533ff0f87ede7c9c6ea010a2177d738fb82f/pure_eval-0.2.3-py3-none-any.whl"
+      }
+    },
+    "py-cpuinfo": {
+      "bytes": 794,
+      "metadata": "ad115e96f84576861c5e75d760301b81d23143cfe25546b99541e01265379dc1",
+      "source": {
+        "sha256": "3cdbbf3fac90dc6f118bfd64384f309edeadd902d7c8fb17f02ffa1fc3f49690",
+        "size": 104716,
+        "url": "https://files.pythonhosted.org/packages/37/a8/d832f7293ebb21690860d2e01d8115e5ff6f2ae8bbdc953f0eb0fa4bd2c7/py-cpuinfo-9.0.0.tar.gz"
+      },
+      "version": "9.0.0",
+      "wheel": {
+        "sha256": "859625bc251f64e21f077d099d4162689c762b5d6a4c3c97553d56241c9674d5",
+        "size": 22335,
+        "url": "https://files.pythonhosted.org/packages/e0/a9/023730ba63db1e494a271cb018dcd361bd2c917ba7004c3e49d5daf795a2/py_cpuinfo-9.0.0-py3-none-any.whl"
+      }
+    },
+    "pycodestyle": {
+      "bytes": 4482,
+      "metadata": "c19232e2348c6aa32a21b344038ad155cf40d27673a46973ea8582ee945e543e",
+      "source": {
+        "sha256": "c4b5b517d278089ff9d0abdec919cd97262a3367449ea1c8b49b91529167b783",
+        "size": 39472,
+        "url": "https://files.pythonhosted.org/packages/11/e0/abfd2a0d2efe47670df87f3e3a0e2edda42f055053c85361f19c0e2c1ca8/pycodestyle-2.14.0.tar.gz"
+      },
+      "version": "2.14.0",
+      "wheel": {
+        "sha256": "dd6bf7cb4ee77f8e016f9c8e74a35ddd9f67e1d5fd4184d86c3b98e07099f42d",
+        "size": 31594,
+        "url": "https://files.pythonhosted.org/packages/d7/27/a58ddaf8c588a3ef080db9d0b7e0b97215cee3a45df74f3a94dbbf5c893a/pycodestyle-2.14.0-py2.py3-none-any.whl"
+      }
+    },
+    "pycparser": {
+      "bytes": 8229,
+      "metadata": "f547a60b0ab54cc2f242213d1f87960ad80df7dd5dfeb98d17a444d48bfb6b93",
+      "source": {
+        "sha256": "600f49d217304a5902ac3c37e1281c9fe94e4d0489de643a9504c5cdfdfc6b29",
+        "size": 103492,
+        "url": "https://files.pythonhosted.org/packages/1b/7d/92392ff7815c21062bea51aa7b87d45576f649f16458d78b7cf94b9ab2e6/pycparser-3.0.tar.gz"
+      },
+      "version": "3.0",
+      "wheel": {
+        "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+        "size": 48172,
+        "url": "https://files.pythonhosted.org/packages/0c/c3/44f3fbbfa403ea2a7c779186dc20772604442dde72947e7d01069cbe98e3/pycparser-3.0-py3-none-any.whl"
+      }
+    },
+    "pydot": {
+      "bytes": 11232,
+      "metadata": "ccff72ac79446d01743370f6be3b3e4d656e96b5fa0bfff57af8fc30968a4191",
+      "source": {
+        "sha256": "c2148f681c4a33e08bf0e26a9e5f8e4099a82e0e2a068098f32ce86577364ad5",
+        "size": 162594,
+        "url": "https://files.pythonhosted.org/packages/50/35/b17cb89ff865484c6a20ef46bf9d95a5f07328292578de0b295f4a6beec2/pydot-4.0.1.tar.gz"
+      },
+      "version": "4.0.1",
+      "wheel": {
+        "sha256": "869c0efadd2708c0be1f916eb669f3d664ca684bc57ffb7ecc08e70d5e93fee6",
+        "size": 37087,
+        "url": "https://files.pythonhosted.org/packages/7e/32/a7125fb28c4261a627f999d5fb4afff25b523800faed2c30979949d6facd/pydot-4.0.1-py3-none-any.whl"
+      }
+    },
+    "pyflakes": {
+      "bytes": 3486,
+      "metadata": "eaa1bb77737dc7b12cf52a268360673ed718ae910bf39543c061313acdaf8641",
+      "source": {
+        "sha256": "b24f96fafb7d2ab0ec5075b7350b3d2d2218eab42003821c06344973d3ea2f58",
+        "size": 64669,
+        "url": "https://files.pythonhosted.org/packages/45/dc/fd034dc20b4b264b3d015808458391acbf9df40b1e54750ef175d39180b1/pyflakes-3.4.0.tar.gz"
+      },
+      "version": "3.4.0",
+      "wheel": {
+        "sha256": "f742a7dbd0d9cb9ea41e9a24a918996e8170c799fa528688d40dd582c8265f4f",
+        "size": 63551,
+        "url": "https://files.pythonhosted.org/packages/c2/2f/81d580a0fb83baeb066698975cb14a618bdbed7720678566f1b046a95fe8/pyflakes-3.4.0-py2.py3-none-any.whl"
+      }
+    },
+    "pyparsing": {
+      "bytes": 5638,
+      "metadata": "840b0b7efab238c3eb10b39ec552e39a9b96aa238d9504e92f77fb66c871304e",
+      "source": {
+        "sha256": "47fad0f17ac1e2cad3de3b458570fbc9b03560aa029ed5e16ee5554da9a2251c",
+        "size": 1550512,
+        "url": "https://files.pythonhosted.org/packages/33/c1/1d9de9aeaa1b89b0186e5fe23294ff6517fce1bc69149185577cd31016b2/pyparsing-3.3.1.tar.gz"
+      },
+      "version": "3.3.1",
+      "wheel": {
+        "sha256": "023b5e7e5520ad96642e2c6db4cb683d3970bd640cdf7115049a6e9c3682df82",
+        "size": 121793,
+        "url": "https://files.pythonhosted.org/packages/8b/40/2614036cdd416452f5bf98ec037f38a1afb17f327cb8e6b652d4729e0af8/pyparsing-3.3.1-py3-none-any.whl"
+      }
+    },
+    "pyproject-hooks": {
+      "bytes": 1288,
+      "metadata": "3bfd818e5a898e2c01d849e2342920136d822b59454b599ad55c0d293428654c",
+      "source": {
+        "sha256": "1e859bd5c40fae9448642dd871adf459e5e2084186e8d2c2a79a824c970da1f8",
+        "size": 19228,
+        "url": "https://files.pythonhosted.org/packages/e7/82/28175b2414effca1cdac8dc99f76d660e7a4fb0ceefa4b4ab8f5f6742925/pyproject_hooks-1.2.0.tar.gz"
+      },
+      "version": "1.2.0",
+      "wheel": {
+        "sha256": "9e5c6bfa8dcc30091c74b0cf803c81fdd29d94f01992a7707bc97babb1141913",
+        "size": 10216,
+        "url": "https://files.pythonhosted.org/packages/bd/24/12818598c362d7f300f18e74db45963dbcb85150324092410c8b49405e42/pyproject_hooks-1.2.0-py3-none-any.whl"
+      }
+    },
+    "pyshp": {
+      "bytes": 68260,
+      "metadata": "2b8e4e12e5b83631cf6182cfd7757a46b63195a98c9bb4f1bd98bb0870688119",
+      "source": {
+        "sha256": "a49d85f2fae1d561dfc11039271aa4f9d5a377765d0a3cd8ad98172f0c6aff81",
+        "size": 2203033,
+        "url": "https://files.pythonhosted.org/packages/65/be/b3929ee96a45eb791b79be041e595a74fd18b35d066b8c99659a8ceb0725/pyshp-3.0.9.tar.gz"
+      },
+      "version": "3.0.9",
+      "wheel": {
+        "sha256": "7d0ef9f5cef26ce3cea5099464a7b29f57fc169435c287663b6dbcc260c69ef9",
+        "size": 65766,
+        "url": "https://files.pythonhosted.org/packages/80/5f/010886558cde80f34f5eeef478a37004b97e3ac30281bd036f398ee342bd/pyshp-3.0.9-py3-none-any.whl"
+      }
+    },
+    "python-slugify": {
+      "bytes": 8469,
+      "metadata": "148d0eff8739c1e7caeda1a10ed13f826564df94c53d65ac41102ff6a2c2ef82",
+      "source": {
+        "sha256": "59202371d1d05b54a9e7720c5e038f928f45daaffe41dd10822f3907b937c856",
+        "size": 10921,
+        "url": "https://files.pythonhosted.org/packages/87/c7/5e1547c44e31da50a460df93af11a535ace568ef89d7a811069ead340c4a/python-slugify-8.0.4.tar.gz"
+      },
+      "version": "8.0.4",
+      "wheel": {
+        "sha256": "276540b79961052b66b7d116620b36518847f52d5fd9e3a70164fc8c50faa6b8",
+        "size": 10051,
+        "url": "https://files.pythonhosted.org/packages/a4/62/02da182e544a51a5c3ccf4b03ab79df279f9c60c5e82d5e8bec7ca26ac11/python_slugify-8.0.4-py2.py3-none-any.whl"
+      }
+    },
+    "pytokens": {
+      "bytes": 3788,
+      "metadata": "ca4c99dc536bed59d45a090394acaab74c95df01ee1987c64b347cf8da7cd0c4",
+      "source": {
+        "sha256": "292052fe80923aae2260c073f822ceba21f3872ced9a68bb7953b348e561179a",
+        "size": 23015,
+        "url": "https://files.pythonhosted.org/packages/b6/34/b4e015b99031667a7b960f888889c5bd34ef585c85e1cb56a594b92836ac/pytokens-0.4.1.tar.gz"
+      },
+      "version": "0.4.1",
+      "wheel": {
+        "sha256": "26cef14744a8385f35d0e095dc8b3a7583f6c953c2e3d269c7f82484bf5ad2de",
+        "size": 13729,
+        "url": "https://files.pythonhosted.org/packages/c6/78/397db326746f0a342855b81216ae1f0a32965deccfd7c830a2dbc66d2483/pytokens-0.4.1-py3-none-any.whl"
+      }
+    },
+    "pytz": {
+      "bytes": 22376,
+      "metadata": "56b1e4933e430bf524cc2cc6621bcd64cda12947ed22978d0ee241cd7f02f588",
+      "source": {
+        "sha256": "0e60b47b29f21574376f218fe21abc009894a2321ea16c6754f3cad6eb7cdd6a",
+        "size": 320861,
+        "url": "https://files.pythonhosted.org/packages/ff/46/dd499ec9038423421951e4fad73051febaa13d2df82b4064f87af8b8c0c3/pytz-2026.2.tar.gz"
+      },
+      "version": "2026.2",
+      "wheel": {
+        "sha256": "04156e608bee23d3792fd45c94ae47fae1036688e75032eea2e3bf0323d1f126",
+        "size": 510141,
+        "url": "https://files.pythonhosted.org/packages/ec/dd/96da98f892250475bdf2328112d7468abdd4acc7b902b6af23f4ed958ea0/pytz-2026.2-py2.py3-none-any.whl"
+      }
+    },
+    "pyxlsb": {
+      "bytes": 2460,
+      "metadata": "09d1c5791447197d3c353aae3e1969c5c138366c3980e573da99dd9aefc559fe",
+      "source": {
+        "sha256": "8062d1ea8626d3f1980e8b1cfe91a4483747449242ecb61013bc2df85435f685",
+        "size": 22424,
+        "url": "https://files.pythonhosted.org/packages/3f/13/eebaeb7a40b062d1c6f7f91d09e73d30a69e33e4baa7cbe4b7658548b1cd/pyxlsb-1.0.10.tar.gz"
+      },
+      "version": "1.0.10",
+      "wheel": {
+        "sha256": "87c122a9a622e35ca5e741d2e541201d28af00fb46bec492cfa9586890b120b4",
+        "size": 23849,
+        "url": "https://files.pythonhosted.org/packages/7e/92/345823838ae367c59b63e03aef9c331f485370f9df6d049256a61a28f06d/pyxlsb-1.0.10-py2.py3-none-any.whl"
+      }
+    },
+    "qrcode": {
+      "bytes": 17686,
+      "metadata": "3a8f1be6da9428b97806292d05e3148264b9053c22e79894918b670e930afc36",
+      "source": {
+        "sha256": "35c3f2a4172b33136ab9f6b3ef1c00260dd2f66f858f24d88418a015f446506c",
+        "size": 43317,
+        "url": "https://files.pythonhosted.org/packages/8f/b2/7fc2931bfae0af02d5f53b174e9cf701adbb35f39d69c2af63d4a39f81a9/qrcode-8.2.tar.gz"
+      },
+      "version": "8.2",
+      "wheel": {
+        "sha256": "16e64e0716c14960108e85d853062c9e8bba5ca8252c0b4d0231b9df4060ff4f",
+        "size": 45986,
+        "url": "https://files.pythonhosted.org/packages/dd/b8/d2d6d731733f51684bbf76bf34dab3b70a9148e8f2cef2bb544fccec681a/qrcode-8.2-py3-none-any.whl"
+      }
+    },
+    "rfc3339-validator": {
+      "bytes": 1533,
+      "metadata": "ac4dc2cdea6a8b61c16babbf35c0e9fa6e22e45f1c0338e66e089108dde872d2",
+      "source": {
+        "sha256": "138a2abdf93304ad60530167e51d2dfb9549521a836871b88d7f4695d0022f6b",
+        "size": 5513,
+        "url": "https://files.pythonhosted.org/packages/28/ea/a9387748e2d111c3c2b275ba970b735e04e15cdb1eb30693b6b5708c4dbd/rfc3339_validator-0.1.4.tar.gz"
+      },
+      "version": "0.1.4",
+      "wheel": {
+        "sha256": "24f6ec1eda14ef823da9e36ec7113124b39c04d50a4d3d3a3c2859577e7791fa",
+        "size": 3490,
+        "url": "https://files.pythonhosted.org/packages/7b/44/4e421b96b67b2daff264473f7465db72fbdf36a07e05494f50300cc7b0c6/rfc3339_validator-0.1.4-py2.py3-none-any.whl"
+      }
+    },
+    "rfc3986-validator": {
+      "bytes": 1713,
+      "metadata": "feddd8265433ba7be465e1649b486ec83c4c78f593f36284e7ae6d655cae163c",
+      "source": {
+        "sha256": "3d44bde7921b3b9ec3ae4e3adca370438eccebc676456449b145d533b240d055",
+        "size": 6760,
+        "url": "https://files.pythonhosted.org/packages/da/88/f270de456dd7d11dcc808abfa291ecdd3f45ff44e3b549ffa01b126464d0/rfc3986_validator-0.1.1.tar.gz"
+      },
+      "version": "0.1.1",
+      "wheel": {
+        "sha256": "2f235c432ef459970b4306369336b9d5dbdda31b510ca1e327636e01f528bfa9",
+        "size": 4242,
+        "url": "https://files.pythonhosted.org/packages/9e/51/17023c0f8f1869d8806b979a2bffa3f861f26a3f1a66b094288323fba52f/rfc3986_validator-0.1.1-py2.py3-none-any.whl"
+      }
+    },
+    "send2trash": {
+      "bytes": 4122,
+      "metadata": "04ea43f17e94fa7c08678432c37d5f608a4ca4384b868c8f53d25ec42da44533",
+      "source": {
+        "sha256": "1c72b39f09457db3c05ce1d19158c2cbef4c32b8bedd02c155e49282b7ea7459",
+        "size": 17255,
+        "url": "https://files.pythonhosted.org/packages/c5/f0/184b4b5f8d00f2a92cf96eec8967a3d550b52cf94362dad1100df9e48d57/send2trash-2.1.0.tar.gz"
+      },
+      "version": "2.1.0",
+      "wheel": {
+        "sha256": "0da2f112e6d6bb22de6aa6daa7e144831a4febf2a87261451c4ad849fe9a873c",
+        "size": 17610,
+        "url": "https://files.pythonhosted.org/packages/1c/78/504fdd027da3b84ff1aecd9f6957e65f35134534ccc6da8628eb71e76d3f/send2trash-2.1.0-py3-none-any.whl"
+      }
+    },
+    "snowballstemmer": {
+      "bytes": 7831,
+      "metadata": "6d43ad1226f68a935ef5123dc37b0b63c0ee85161a8071f892062a2c54d978a7",
+      "source": {
+        "sha256": "fd9e34526b23340cd23ffea6c9f9760974ecc2c2ac9e1d81401443ccdb2a801f",
+        "size": 122523,
+        "url": "https://files.pythonhosted.org/packages/63/ee/67eef9600338e245ad7838230969a34c823ddbdbccc5e1fc43cd75b55bc9/snowballstemmer-3.1.0.tar.gz"
+      },
+      "version": "3.1.0",
+      "wheel": {
+        "sha256": "17e6d1da216aa07db6dad37139ea70cf13c4b2e9a096f6e64a9648fc657d3154",
+        "size": 104550,
+        "url": "https://files.pythonhosted.org/packages/49/83/ddbf4533c62dd32667ef1238952abef155f3d3391f5be69a352ad1638a42/snowballstemmer-3.1.0-py3-none-any.whl"
+      }
+    },
+    "soupsieve": {
+      "bytes": 4635,
+      "metadata": "4f8f5d855dabd8b3c10706cbc01d7517bd5f027cc47b59183b604a2080e6b626",
+      "source": {
+        "sha256": "e121fd02e975c695e4e9e8774a5ee35d74714b59307868dcc5319ad2d9e3328e",
+        "size": 121110,
+        "url": "https://files.pythonhosted.org/packages/47/2c/0a5f6f8ee0d5589e48c7640213ed5175d52cf540a06725b628cc1a45d6ce/soupsieve-2.8.4.tar.gz"
+      },
+      "version": "2.8.4",
+      "wheel": {
+        "sha256": "e7e6b0769c8f51ed59acab6e994b00621096cfb1c640a7509295987388fbaf65",
+        "size": 37304,
+        "url": "https://files.pythonhosted.org/packages/5e/f5/0c41cb68dcae6b7de4fac4188a3a9589e21fb31df21ea3a2e888db95e6c9/soupsieve-2.8.4-py3-none-any.whl"
+      }
+    },
+    "sphinxcontrib-applehelp": {
+      "bytes": 2293,
+      "metadata": "e5506937a56150a0202a92c2febfd156f93a1e54e41efc0dba65429f681f67da",
+      "source": {
+        "sha256": "2f29ef331735ce958efa4734873f084941970894c6090408b079c61b2e1c06d1",
+        "size": 20053,
+        "url": "https://files.pythonhosted.org/packages/ba/6e/b837e84a1a704953c62ef8776d45c3e8d759876b4a84fe14eba2859106fe/sphinxcontrib_applehelp-2.0.0.tar.gz"
+      },
+      "version": "2.0.0",
+      "wheel": {
+        "sha256": "4cd3f0ec4ac5dd9c17ec65e9ab272c9b867ea77425228e68ecf08d6b28ddbdb5",
+        "size": 119300,
+        "url": "https://files.pythonhosted.org/packages/5d/85/9ebeae2f76e9e77b952f4b274c27238156eae7979c5421fba91a28f4970d/sphinxcontrib_applehelp-2.0.0-py3-none-any.whl"
+      }
+    },
+    "sphinxcontrib-devhelp": {
+      "bytes": 2325,
+      "metadata": "e2bb19a238a76ef865213988df18382e229ab251ac065eade57e106f8f0fa122",
+      "source": {
+        "sha256": "411f5d96d445d1d73bb5d52133377b4248ec79db5c793ce7dbe59e074b4dd1ad",
+        "size": 12967,
+        "url": "https://files.pythonhosted.org/packages/f6/d2/5beee64d3e4e747f316bae86b55943f51e82bb86ecd325883ef65741e7da/sphinxcontrib_devhelp-2.0.0.tar.gz"
+      },
+      "version": "2.0.0",
+      "wheel": {
+        "sha256": "aefb8b83854e4b0998877524d1029fd3e6879210422ee3780459e28a1f03a8a2",
+        "size": 82530,
+        "url": "https://files.pythonhosted.org/packages/35/7a/987e583882f985fe4d7323774889ec58049171828b58c2217e7f79cdf44e/sphinxcontrib_devhelp-2.0.0-py3-none-any.whl"
+      }
+    },
+    "sphinxcontrib-htmlhelp": {
+      "bytes": 2323,
+      "metadata": "da51b182b062633f1ea4cafe72c6e6fea705012f1f6672ccadf55133fd91300d",
+      "source": {
+        "sha256": "c9e2916ace8aad64cc13a0d233ee22317f2b9025b9cf3295249fa985cc7082e9",
+        "size": 22617,
+        "url": "https://files.pythonhosted.org/packages/43/93/983afd9aa001e5201eab16b5a444ed5b9b0a7a010541e0ddfbbfd0b2470c/sphinxcontrib_htmlhelp-2.1.0.tar.gz"
+      },
+      "version": "2.1.0",
+      "wheel": {
+        "sha256": "166759820b47002d22914d64a075ce08f4c46818e17cfc9470a9786b759b19f8",
+        "size": 98705,
+        "url": "https://files.pythonhosted.org/packages/0a/7b/18a8c0bcec9182c05a0b3ec2a776bba4ead82750a55ff798e8d406dae604/sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl"
+      }
+    },
+    "sphinxcontrib-qthelp": {
+      "bytes": 2313,
+      "metadata": "d3b42b8de1907c4ce97d9c712919f4cb3eb67171fc4e10c4b3c3ac3d3688c594",
+      "source": {
+        "sha256": "4fe7d0ac8fc171045be623aba3e2a8f613f8682731f9153bb2e40ece16b9bbab",
+        "size": 17165,
+        "url": "https://files.pythonhosted.org/packages/68/bc/9104308fc285eb3e0b31b67688235db556cd5b0ef31d96f30e45f2e51cae/sphinxcontrib_qthelp-2.0.0.tar.gz"
+      },
+      "version": "2.0.0",
+      "wheel": {
+        "sha256": "b18a828cdba941ccd6ee8445dbe72ffa3ef8cbe7505d8cd1fa0d42d3f2d5f3eb",
+        "size": 88743,
+        "url": "https://files.pythonhosted.org/packages/27/83/859ecdd180cacc13b1f7e857abf8582a64552ea7a061057a6c716e790fce/sphinxcontrib_qthelp-2.0.0-py3-none-any.whl"
+      }
+    },
+    "sqlparse": {
+      "bytes": 4734,
+      "metadata": "64608ce1633133346851d8ecfa683931d0a1b70c1620720d8a21958917353621",
+      "source": {
+        "sha256": "e20d4a9b0b8585fdf63b10d30066c7c94c5d7a7ec47c889a2d83a3caa93ff28e",
+        "size": 120815,
+        "url": "https://files.pythonhosted.org/packages/90/76/437d71068094df0726366574cf3432a4ed754217b436eb7429415cf2d480/sqlparse-0.5.5.tar.gz"
+      },
+      "version": "0.5.5",
+      "wheel": {
+        "sha256": "12a08b3bf3eec877c519589833aed092e2444e68240a3577e8e26148acc7b1ba",
+        "size": 46138,
+        "url": "https://files.pythonhosted.org/packages/49/4b/359f28a903c13438ef59ebeee215fb25da53066db67b305c125f1c6d2a25/sqlparse-0.5.5-py3-none-any.whl"
+      }
+    },
+    "stack-data": {
+      "bytes": 18440,
+      "metadata": "f28a66f2adde54e7031355e09a166e437bc0d023a31c10c973ac494288ca4c6f",
+      "source": {
+        "sha256": "836a778de4fec4dcd1dcd89ed8abff8a221f58308462e1c4aa2a3cf30148f0b9",
+        "size": 44707,
+        "url": "https://files.pythonhosted.org/packages/28/e3/55dcc2cfbc3ca9c29519eb6884dd1415ecb53b0e934862d3559ddcb7e20b/stack_data-0.6.3.tar.gz"
+      },
+      "version": "0.6.3",
+      "wheel": {
+        "sha256": "d5558e0c25a4cb0853cddad3d77da9891a08cb85dd9f9f91b9f8cd66e511e695",
+        "size": 24521,
+        "url": "https://files.pythonhosted.org/packages/f1/7b/ce1eafaf1a76852e2ec9b22edecf1daa58175c090266e9f6c64afcd81d91/stack_data-0.6.3-py3-none-any.whl"
+      }
+    },
+    "tabulate": {
+      "bytes": 40783,
+      "metadata": "38dfc6db689745ff4c3890b3c30ef7e5d0b156fdbeeb765b9027fd917043d84b",
+      "source": {
+        "sha256": "e2cfde8f79420f6deeffdeda9aaec3b6bc5abce947655d17ac662b126e48a60d",
+        "size": 91754,
+        "url": "https://files.pythonhosted.org/packages/46/58/8c37dea7bbf769b20d58e7ace7e5edfe65b849442b00ffcdd56be88697c6/tabulate-0.10.0.tar.gz"
+      },
+      "version": "0.10.0",
+      "wheel": {
+        "sha256": "f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3",
+        "size": 39814,
+        "url": "https://files.pythonhosted.org/packages/99/55/db07de81b5c630da5cbf5c7df646580ca26dfaefa593667fc6f2fe016d2e/tabulate-0.10.0-py3-none-any.whl"
+      }
+    },
+    "tenacity": {
+      "bytes": 1174,
+      "metadata": "2e3b45ca8334494f30fd1306d2adce6d47bc5c1d7a4e5df5462a3d1bd74bf5b0",
+      "source": {
+        "sha256": "adb31d4c263f2bd041081ab33b498309a57c77f9acf2db65aadf0898179cf93a",
+        "size": 49413,
+        "url": "https://files.pythonhosted.org/packages/47/c6/ee486fd809e357697ee8a44d3d69222b344920433d3b6666ccd9b374630c/tenacity-9.1.4.tar.gz"
+      },
+      "version": "9.1.4",
+      "wheel": {
+        "sha256": "6095a360c919085f28c6527de529e76a06ad89b23659fa881ae0649b867a9d55",
+        "size": 28926,
+        "url": "https://files.pythonhosted.org/packages/d7/c1/eb8f9debc45d3b7918a32ab756658a0904732f75e555402972246b0b8e71/tenacity-9.1.4-py3-none-any.whl"
+      }
+    },
+    "text-unidecode": {
+      "bytes": 2422,
+      "metadata": "07d8fed65e3ec8df4fe5ef26a41ad70aa010b11527038233cb2d211bb272ae7e",
+      "source": {
+        "sha256": "bad6603bb14d279193107714b288be206cac565dfa49aa5b105294dd5c4aab93",
+        "size": 76885,
+        "url": "https://files.pythonhosted.org/packages/ab/e2/e9a00f0ccb71718418230718b3d900e71a5d16e701a3dae079a21e9cd8f8/text-unidecode-1.3.tar.gz"
+      },
+      "version": "1.3",
+      "wheel": {
+        "sha256": "1311f10e8b895935241623731c2ba64f4c455287888b18189350b67134a822e8",
+        "size": 78154,
+        "url": "https://files.pythonhosted.org/packages/a6/a5/c0b6468d3824fe3fde30dbb5e1f687b291608f9473681bbf7dabbf5a87d7/text_unidecode-1.3-py2.py3-none-any.whl"
+      }
+    },
+    "tomli": {
+      "bytes": 10463,
+      "metadata": "b2b3fdf2566bba313106abf4a806f9c217f8f814587f1017c494d49079a0a683",
+      "source": {
+        "sha256": "7c7e1a961a0b2f2472c1ac5b69affa0ae1132c39adcb67aba98568702b9cc23f",
+        "size": 17543,
+        "url": "https://files.pythonhosted.org/packages/22/de/48c59722572767841493b26183a0d1cc411d54fd759c5607c4590b6563a6/tomli-2.4.1.tar.gz"
+      },
+      "version": "2.4.1",
+      "wheel": {
+        "sha256": "0d85819802132122da43cb86656f8d1f8c6587d54ae7dcaf30e90533028b49fe",
+        "size": 14583,
+        "url": "https://files.pythonhosted.org/packages/7b/61/cceae43728b7de99d9b847560c262873a1f6c98202171fd5ed62640b494b/tomli-2.4.1-py3-none-any.whl"
+      }
+    },
+    "tomlkit": {
+      "bytes": 2839,
+      "metadata": "4b788424fb9a1e57b9791edb980f4c6be91e02fca6d45a7217377ee47472c8d0",
+      "source": {
+        "sha256": "7d1a9ecba3086638211b13814ea79c90dd54dd11993564376f3aa92271f5c7a3",
+        "size": 161875,
+        "url": "https://files.pythonhosted.org/packages/51/db/03eaf4331631ef6b27d6e3c9b68c54dc6f0d63d87201fed600cc409307fd/tomlkit-0.15.0.tar.gz"
+      },
+      "version": "0.15.0",
+      "wheel": {
+        "sha256": "4dbc8f0fc024412b57ced8757ac7461305126a648ff8c2c807fcb8e133a78738",
+        "size": 41328,
+        "url": "https://files.pythonhosted.org/packages/6a/43/8bd850ee71a191bf072e31302c73a66be413fecdd98fdcd111ecbcce13ca/tomlkit-0.15.0-py3-none-any.whl"
+      }
+    },
+    "toolz": {
+      "bytes": 5141,
+      "metadata": "24b01cee796d9d1b679bda1b5edc8306148aa76681fafc2028fef054da29250a",
+      "source": {
+        "sha256": "27a5c770d068c110d9ed9323f24f1543e83b2f300a687b7891c1a6d56b697b5b",
+        "size": 52613,
+        "url": "https://files.pythonhosted.org/packages/11/d6/114b492226588d6ff54579d95847662fc69196bdeec318eb45393b24c192/toolz-1.1.0.tar.gz"
+      },
+      "version": "1.1.0",
+      "wheel": {
+        "sha256": "15ccc861ac51c53696de0a5d6d4607f99c210739caf987b5d2054f3efed429d8",
+        "size": 58093,
+        "url": "https://files.pythonhosted.org/packages/fb/12/5911ae3eeec47800503a238d971e51722ccea5feb8569b735184d5fcdbc0/toolz-1.1.0-py3-none-any.whl"
+      }
+    },
+    "tqdm": {
+      "bytes": 57679,
+      "metadata": "7c0e9a662c19095f339a4b761201eb06cff9c61fb9581535b2f96f44e718ed29",
+      "source": {
+        "sha256": "7d825f03f89244ef73f1d4ce193cb1774a8179fd96f31d7e1dcde62092b960bb",
+        "size": 169598,
+        "url": "https://files.pythonhosted.org/packages/09/a9/6ba95a270c6f1fbcd8dac228323f2777d886cb206987444e4bce66338dd4/tqdm-4.67.3.tar.gz"
+      },
+      "version": "4.67.3",
+      "wheel": {
+        "sha256": "ee1e4c0e59148062281c49d80b25b67771a127c85fc9676d3be5f243206826bf",
+        "size": 78374,
+        "url": "https://files.pythonhosted.org/packages/16/e1/3079a9ff9b8e11b846c6ac5c8b5bfb7ff225eee721825310c91b3b50304f/tqdm-4.67.3-py3-none-any.whl"
+      }
+    },
+    "traitlets": {
+      "bytes": 10788,
+      "metadata": "2d4e570ec742addffa562a367665393ae77b21d1c28e34710309a801d2bd7edd",
+      "source": {
+        "sha256": "4fead733f81cf1c4c938e06f8ca4633896833c9d89eff878159457f4d4392971",
+        "size": 163197,
+        "url": "https://files.pythonhosted.org/packages/1b/22/40f55b26baeab80c2d7b3f1db0682f8954e4617fee7d90ce634022ef05c6/traitlets-5.15.0.tar.gz"
+      },
+      "version": "5.15.0",
+      "wheel": {
+        "sha256": "fb36a18867a6803deab09f3c5e0fa81bb7b26a5c9e82501c9933f759166eff40",
+        "size": 85877,
+        "url": "https://files.pythonhosted.org/packages/da/98/a9937a969d018a23badfea0b381f66783649d48e0ea6c41923265c3cbeb3/traitlets-5.15.0-py3-none-any.whl"
+      }
+    },
+    "wcwidth": {
+      "bytes": 36080,
+      "metadata": "611878142d836a2111d580d4debbfa2507bb290952811b6226a9c5989a4453b2",
+      "source": {
+        "sha256": "90e3a7ea092341c44b99562e75d09e4d5160fe7a3974c6fb842a101a95e7eed0",
+        "size": 182132,
+        "url": "https://files.pythonhosted.org/packages/2c/ee/afaf0f85a9a18fe47a67f1e4422ed6cf1fe642f0ae0a2f81166231303c52/wcwidth-0.7.0.tar.gz"
+      },
+      "version": "0.7.0",
+      "wheel": {
+        "sha256": "5d69154c429a82910e241c738cd0e2976fac8a2dd47a1a805f4afed1c0f136f2",
+        "size": 110825,
+        "url": "https://files.pythonhosted.org/packages/41/52/e465037f5375f43533d1a80b6923955201596a99142ed524d77b571a1418/wcwidth-0.7.0-py3-none-any.whl"
+      }
+    },
+    "webencodings": {
+      "bytes": 2063,
+      "metadata": "290ec583c2efe3f9db5006f3012dbd426897cc6ec79d62c85e9176a0de0fdaee",
+      "source": {
+        "sha256": "b36a1c245f2d304965eb4e0a82848379241dc04b865afcc4aab16748587e1923",
+        "size": 9721,
+        "url": "https://files.pythonhosted.org/packages/0b/02/ae6ceac1baeda530866a85075641cec12989bd8d31af6d5ab4a3e8c92f47/webencodings-0.5.1.tar.gz"
+      },
+      "version": "0.5.1",
+      "wheel": {
+        "sha256": "a0af1213f3c2226497a97e2b3aa01a7e4bee4f403f95be16fc9acd2947514a78",
+        "size": 11774,
+        "url": "https://files.pythonhosted.org/packages/f4/24/2a3e3df732393fed8b3ebf2ec078f05546de641fe1b667ee316ec1dcf3b7/webencodings-0.5.1-py2.py3-none-any.whl"
+      }
+    }
+  }
+}
