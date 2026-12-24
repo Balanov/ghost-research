@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<title>GHOST · Анализ Python-кода и предложения по ускорению</title>
-<meta name="description" content="GHOST анализирует Python-код на вашем компьютере и предлагает правки для функций и циклов. Посмотрите пример с библиотекой Inflection или проверьте свой проект.">
+<title>GHOST · Анализ кода и предложения по ускорению</title>
+<meta name="description" content="GHOST анализирует код на вашем компьютере и предлагает правки для функций и циклов: %%DESC%%. Посмотрите пример с библиотекой Inflection или проверьте свой проект.">
 <link rel="canonical" href="https://balanov.github.io/ghost-research/">
 <style>%%FONTS%%
 %%CSS%%</style></head><body>
@@ -15,16 +15,17 @@
 <nav><a href="#flow">[[Пример|Example]]</a><a href="#numbers">[[Замеры|Timings]]</a><a href="#start">[[Запуск|Quick start]]</a><a href="#library">[[Исследования|Studies]]</a></nav>
 <div class="tools"><div class="switch lang"><button id="ru" aria-pressed="true">RU</button><button id="en" aria-pressed="false">EN</button></div><button id="theme" aria-label="Сменить тему" aria-pressed="false"><svg class="ico"><use href="#mode"/></svg></button><a class="repo" href="https://github.com/Balanov/ghost-research" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico"><use href="#out"/></svg></a></div></div></header>
 <main id="main">
-<section id="top" class="hero shell"><div class="intro"><div class="flag"><span class="pulse"></span>[[Локальный анализатор кода|Local code analyzer]]</div>
-<h1><span class="ru">Что можно ускорить<br><em>в Python-коде?</em></span><span class="en">Find ways to speed up<br><em>your Python code</em></span></h1>
-<p class="lede">[[GHOST ищет в исходниках операции, которые можно выполнять реже. Например, если цикл на каждом шаге приводит одну и ту же строку к нижнему регистру, GHOST предложит сделать это один раз перед циклом.|GHOST looks for work your Python code could do less often. For example, if a loop lowercases the same string on every iteration, GHOST can suggest doing it once before the loop.]]</p>
-<p class="howto">[[Укажите папку проекта. Вы получите отчёт с именами файлов, номерами строк и объяснением каждой правки. GHOST сохранит предложения отдельно, не запуская и не меняя ваш код.|Point GHOST at a folder. The report shows which lines to review and why. Suggested changes are saved as separate patches. GHOST reads your code locally without running or editing it.]]</p>
+<section id="top" class="hero shell" data-lang="python"><div class="intro"><div class="flag"><span class="pulse"></span>[[Локальный анализатор кода|Local code analyzer]]</div>
+%%LANGBAR%%
+%%H1%%
+%%LEDES%%
+<p class="howto">[[Укажите папку проекта. GHOST сохранит отчёт и патчи отдельно, не запуская и не меняя ваш код.|Point GHOST at a folder. It saves the report and the patches separately, without running or editing your code.]]</p>
 <div class="row heroactions"><a class="btn primary" href="#start">[[Как запустить у себя|Run GHOST locally]] <svg class="ico"><use href="#go"/></svg></a><a class="textlink" href="#flow">[[Посмотреть пример|Walk through an example]] ↓</a></div>
-<div class="byline">[[GHOST · автор проекта|GHOST · project by]] <a href="https://github.com/Balanov">@Balanov</a><span>·</span> Python 3.12+ <span>·</span> [[без API-ключей|no API keys]]</div></div>
-<article class="bench" aria-label="Inflection 0.5.1"><div class="terminalhead"><span class="filemark">[[Пример|Example]]</span> Inflection 0.5.1 <span>/</span> <b>underscore()</b></div>
+<div class="byline">[[GHOST · автор проекта|GHOST · project by]] <a href="https://github.com/Balanov">@Balanov</a><span>·</span> [[нужен Python 3.12+|needs Python 3.12+]] <span>·</span> [[без API-ключей|no API keys]]</div></div>
+<div class="panels"><article class="bench on" id="panel-python" role="tabpanel" aria-labelledby="tab-python" data-for="python" aria-label="Inflection 0.5.1"><div class="terminalhead"><span class="filemark">[[Пример|Example]]</span> Inflection 0.5.1 <span>/</span> <b>underscore()</b></div>
 <div class="sample"><div class="caseheading">[[Как функция меняет имя поля|How the function renames a field]]</div>
 <button id="sampleBtn"><code id="before">InstanceId</code><svg class="ico"><use href="#go"/></svg><code id="after">instance_id</code><span class="cycle">↻</span></button>
-<svg class="heroGhost" role="img" aria-label="GHOST" viewBox="0 0 150 135"><path d="M9 45h14M16 38v14m107 51h16m-8-8v16M116 16h10m-5-5v10" stroke="#9df4cb" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="77" cy="122" rx="39" ry="5" fill="#091627"/><g transform="rotate(-10 77 69)"><use x="15" y="4" width="117" height="118" href="#mascot"/></g></svg></div>
+<svg class="heroGhost" role="img" aria-label="GHOST" viewBox="0 0 150 135"><path d="M9 45h14M16 38v14m107 51h16m-8-8v16M116 16h10m-5-5v10" stroke="var(--lang-dark)" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="77" cy="122" rx="39" ry="5" fill="#091627"/><g transform="rotate(-10 77 69)"><use x="15" y="4" width="117" height="118" href="#mascot"/></g></svg></div>
 <p class="case-intro">[[В нашем тесте функция обработала 7 665 имён полей. Для каждого нужны одни и те же два шаблона. GHOST предложил подготовить их один раз при загрузке модуля.|In our test, this function applied the same two patterns to 7,665 field names. GHOST suggested preparing both patterns once when the module loads.]]</p>
 <div class="preview">
 <div class="example-line"><span>[[Было: при каждом вызове|Before: every call]]</span><code>re.sub(pattern, repl, word)</code></div>
@@ -33,6 +34,7 @@
 <div class="patch-key">[[Упрощённый пример для одного шаблона|Simplified example for one pattern]] <button class="textlink" data-patch="underscore">[[Весь патч|View full patch]] ↗</button></div></div>
 <div class="heroControls" id="scope"><button data-scope="ec2_json" aria-pressed="true">[[Обработка JSON|Full JSON task]]</button><button data-scope="underscore" aria-pressed="false">[[Только имена|Names only]]</button><button data-scope="cold" aria-pressed="false">[[Первый вызов|First call]]</button></div>
 <div id="heroResults" aria-live="polite"></div><div class="terminalfoot"><span>[[Время: медианы. Процент: по парам.|Median times · paired % change]]</span><a id="seePairs" href="#numbers">[[Все пары|See pairs]] ↘</a></div></article>
+%%PANELS%%</div>
 </section>
 <section id="flow" class="light block"><div class="shell"><div class="eyebrow">[[Пример из библиотеки Inflection|Inflection case study]] <span>·</span> GHOST / 04</div>
 <h2>[[Один патч для 7 665 имён полей|One patch for 7,665 field names]]</h2>
@@ -66,9 +68,9 @@ median(base_ns − patch_ns) / 1 000 000 → ms</pre>
 <a href="https://github.com/Balanov/ghost-research/blob/main/studies/GHOST-04/protocol.json">protocol.json ↗</a> · <a href="https://github.com/Balanov/ghost-research/tree/main/studies/GHOST-04">[[Код проверки и результаты|Benchmark code and results]] ↗</a></div></details>
 </section>
 <section id="start" class="start block"><div class="shell startgrid"><article><div class="eyebrow">[[Python 3.12 или новее|Python 3.12 or newer]]</div><h2>[[Как запустить GHOST|Run GHOST locally]]</h2>
-<p>[[Распакуйте архив и откройте терминал в папке с <code>ghost.py</code>. Для анализа своего проекта достаточно Python. Чтобы сначала увидеть готовый пример, выберите вкладку «Inflection».|Unzip the download and open a terminal in the folder containing <code>ghost.py</code>. Python is all you need for a local scan. To try the example first, choose the Inflection tab.]]</p>
-<button class="btn primary" data-kit><svg class="ico"><use href="#save"/></svg> [[Скачать GHOST-04|Download GHOST-04]] · ZIP</button><p class="note" id="kitInfo"></p></article>
-<div class="commands"><div class="switch" id="cmds"><button data-cmd="scan">[[Мой проект|My project]]</button><button data-cmd="demo">Inflection</button><button data-cmd="verify">[[Проверка данных|Check data]]</button><button data-cmd="repeat">[[Новые замеры|New timings]]</button></div><div id="commandBody" aria-live="polite"></div><span role="status" id="feedback"></span></div></div></section>
+<p>[[Распакуйте архив и откройте терминал в папке с <code>ghost.py</code>. Для анализа своего проекта достаточно Python. По умолчанию сканируются все поддерживаемые языки; флаг <code>--lang</code> оставляет один. Чтобы сначала увидеть готовый пример, выберите вкладку «Inflection».|Unzip the download and open a terminal in the folder containing <code>ghost.py</code>. Python is all you need for a local scan. Every supported language is scanned by default; <code>--lang</code> keeps one. To try the example first, choose the Inflection tab.]]</p>
+<button class="btn primary" data-kit><svg class="ico"><use href="#save"/></svg> [[Скачать GHOST-04|Download GHOST-04]] · ZIP</button><p class="note" id="kitInfo"></p><p class="note">[[Не покрыты: Swift, R и Objective-C (не было портативного компилятора, чтобы проверить патчи), Zig и Solidity (для двух проверок GHOST там нет безопасного кандидата).|Not covered: Swift, R and Objective-C (no portable compiler was available to check the patches), Zig and Solidity (neither GHOST check has a safe candidate there).]]</p></article>
+<div class="commands"><div class="switch" id="cmds"><button data-cmd="scan">[[Мой проект|My project]]</button><button data-cmd="lang">[[Другой язык|Other language]]</button><button data-cmd="demo">Inflection</button><button data-cmd="verify">[[Проверка данных|Check data]]</button><button data-cmd="repeat">[[Новые замеры|New timings]]</button></div><div id="commandBody" aria-live="polite"></div><span role="status" id="feedback"></span></div></div></section>
 <section class="shell block" id="review"><div class="eyebrow">[[Работа с отчётом|Using the report]]</div>
 <h2>[[Как проверить предложенную правку|How to test a proposed change]]</h2>
 <p class="sub">[[Начните с функции, которую программа часто вызывает. Откройте предложенный патч, примените его к копии проекта и запустите тесты. Затем сравните обе версии на данных, с которыми работает ваше приложение.|Start with a function your program calls often. Read the proposed patch, apply it to a copy of the project and run your tests. Then compare both versions on the data your application handles.]]</p>

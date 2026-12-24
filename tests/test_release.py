@@ -62,11 +62,18 @@ class Release(unittest.TestCase):
             cwd=Path(tmp)/'GHOST-04'
             example=Path(tmp)/'example'; example.mkdir()
             (example/'app.py').write_bytes(b'import re\ndef tidy(x): return re.sub("a+", "a", x)\n')
-            for args in [('verify',), ('scan','../example','../report')]:
+            (example/'app.js').write_bytes(b'function isValid(code) {\n  return new RegExp("^[A-Z]{3}$", "i").test(code);\n}\n')
+            for args in [('verify',), ('scan','../example','../report'),('scan','../example','../report-js','--lang','javascript')]:
                 result=subprocess.run([sys.executable,'-I','-B','ghost.py',*args],cwd=cwd,
                                       capture_output=True,timeout=35)
                 self.assertEqual(result.returncode,0,result.stderr)
-            self.assertEqual(json.loads((Path(tmp)/'report/summary.json').read_bytes())['previews'],1)
+            both=json.loads((Path(tmp)/'report/summary.json').read_bytes())
+            self.assertEqual(both['previews'],2)
+            self.assertEqual(sorted(both['languages']),['javascript','python'])
+            only=json.loads((Path(tmp)/'report-js/summary.json').read_bytes())
+            self.assertEqual(only['previews'],1)
+            self.assertEqual(sorted(only['languages']),['javascript'])
+            self.assertEqual(json.loads((Path(tmp)/'report-js/sites.json').read_bytes())[0]['language'],'javascript')
 
     def test_prior_release_and_manifest(self):
         with zipfile.ZipFile(DOC/'GHOST-Research.zip') as z:

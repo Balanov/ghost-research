@@ -314,7 +314,7 @@ h1 {
   line-height: 1.1;
   letter-spacing: -0.062em;
   font-weight: 800;
-  margin: 25px 0 24px;
+  margin: 20px 0 18px;
 }
 h1 em {
   display: inline-block;
@@ -323,7 +323,7 @@ h1 em {
     Georgia,
     serif;
   letter-spacing: -0.056em;
-  color: var(--accent);
+  color: var(--lang);
 }
 .lede {
   font-size: clamp(17px, 1.45vw, 20px);
@@ -333,7 +333,7 @@ h1 em {
   letter-spacing: -0.012em;
 }
 .heroactions {
-  margin-top: 32px;
+  margin-top: 26px;
   gap: 17px 24px;
 }
 .btn {
@@ -387,7 +387,7 @@ h1 em {
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: 25px;
+  margin-top: 18px;
 }
 .byline span:not(.ru, .en) {
   margin: 0 4px;
@@ -435,7 +435,7 @@ h1 em {
   color: #d8d4ff;
 }
 .filemark {
-  color: #98e7cc;
+  color: var(--lang-dark);
   font-weight: 630;
 }
 .terminalhead {
@@ -504,7 +504,7 @@ h1 em {
   color: #98a8c0;
 }
 #sampleBtn #after {
-  color: #97efc9;
+  color: var(--lang-dark);
 }
 .cycle {
   font-size: 16px;
@@ -514,7 +514,7 @@ h1 em {
   color: white;
 }
 .howto {
-  margin-top: 15px;
+  margin-top: 12px;
   max-width: 500px;
   font-size: 15px;
   line-height: 1.65;
@@ -537,7 +537,8 @@ h1 em {
   color: #c7d5eb;
 }
 .example-line code {
-  color: #94efc7;
+  margin-left: auto;
+  color: var(--lang-dark);
   font: 550 14px/1.55 var(--mono);
   letter-spacing: -0.025em;
 }
@@ -660,7 +661,7 @@ h1 em {
   font-size: clamp(37px, 3.65vw, 51px);
   letter-spacing: -0.054em;
   font-weight: 730;
-  color: #94efc7;
+  color: var(--lang-dark);
   line-height: 1;
   white-space: nowrap;
 }
@@ -1859,3 +1860,216 @@ iframe {
     transition: none !important;
   }
 }
+
+/* ---- language switcher ------------------------------------------------- */
+.hero {
+  --lang: #4842c6;
+  --lang-night: #b8b4ff;
+  --lang-dark: #94efc7;
+  position: relative;
+  isolation: isolate;
+}
+.night .hero {
+  --lang: var(--lang-night);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 -5vw;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(62% 88% at 24% 0%, color-mix(in srgb, var(--lang) 9%, transparent), transparent 72%);
+}
+.langbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 14px;
+  max-width: 560px;
+}
+html:not(.js) .langbar,
+html:not(.js) .langprogress {
+  display: none;
+}
+.langbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 3px 8px 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--sub);
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.langbar button i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+  flex: none;
+}
+.langbar button:hover {
+  color: var(--ink);
+  border-color: var(--c);
+}
+.langbar button[aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 13%, var(--sheet));
+}
+.night .langbar button i {
+  background: var(--n);
+}
+.night .langbar button:hover {
+  border-color: var(--n);
+}
+.night .langbar button[aria-selected="true"] {
+  border-color: var(--n);
+  background: color-mix(in srgb, var(--n) 16%, var(--sheet));
+}
+.langprogress {
+  margin-top: 8px;
+  max-width: 560px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.langprogress i {
+  display: block;
+  height: 100%;
+  background: var(--lang);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.langprogress.run i {
+  animation: langtick var(--tick, 6.5s) linear forwards;
+}
+.hero.held .langprogress i {
+  animation-play-state: paused;
+}
+@keyframes langtick {
+  to {
+    transform: scaleX(1);
+  }
+}
+.h1line {
+  display: inline-grid;
+  vertical-align: top;
+}
+.h1line > em {
+  grid-area: 1 / 1;
+  color: var(--lang);
+  transition: color 0.45s;
+}
+.ledes {
+  display: grid;
+  max-width: 510px;
+}
+.ledes > .lede {
+  grid-area: 1 / 1;
+  max-width: none;
+}
+.panels {
+  display: grid;
+  min-width: 0;
+}
+.panels > .bench {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+}
+.bench .terminalfoot {
+  margin-top: auto;
+}
+.hero [data-for]:not(.on) {
+  visibility: hidden;
+}
+.langsig {
+  margin-top: 8px;
+  max-width: 82%;
+  font-size: clamp(14px, 1.35vw, 18px);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  color: #f9fbff;
+  overflow-wrap: anywhere;
+}
+.langsig code {
+  font-size: inherit;
+}
+.verified {
+  border-top: 1px solid #40516b;
+  padding-top: 10px;
+  margin-bottom: 14px;
+}
+.verified .meterhead {
+  margin: 6px 0 10px;
+  min-height: 0;
+}
+.verified .meterhead strong {
+  font-size: 32px;
+}
+.verified .meterhead span {
+  max-width: none;
+}
+.verified .meterhead b {
+  font: 600 13px/1.4 var(--mono);
+  color: var(--lang-dark);
+}
+.vlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #dce7f5;
+}
+.vlist li {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+}
+.vlist b {
+  font: 620 13px/1.4 var(--mono);
+  color: var(--lang-dark);
+}
+@media (max-width: 940px) {
+  .ledes {
+    max-width: 620px;
+  }
+}
+@media (max-width: 560px) {
+  .langbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: none;
+    margin-inline: -2px;
+    padding-inline: 2px;
+  }
+  .langbar::-webkit-scrollbar {
+    display: none;
+  }
+  .langbar button {
+    flex: none;
+  }
+  .langprogress {
+    max-width: none;
+  }
+  .verified .meterhead strong {
+    font-size: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .langprogress {
+    display: none;
+  }
+}
+

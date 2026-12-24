@@ -1,10 +1,12 @@
-# GHOST · Python performance suggestions
+# GHOST · local source scans that suggest doing less work
 
-GHOST is a local tool that reads Python source code and suggests changes to functions and loops. For example, if a loop normalizes the same string on every iteration, GHOST can suggest moving that operation before the loop.
+GHOST is a local tool that reads source code and suggests changes to functions and loops. For example, if a loop normalizes the same string on every iteration, GHOST can suggest moving that operation before the loop.
 
 Point it at a project folder. The report shows which lines to review and why. GHOST saves proposed changes as patch files. The scanner reads source files without running or changing them.
 
-[Interactive example](https://balanov.github.io/ghost-research/?lang=en) · [Run a scan](#try-it) · [Русский](#по-русски) · [Measurements](studies/GHOST-04/) · [Earlier studies](#research-archive)
+It reads Python and seventeen other languages. For Python, the Inflection study has timings. For every other language, each patch is checked with a real compiler or analyzer, and there are no timings.
+
+[Interactive example](https://balanov.github.io/ghost-research/?lang=en) · [Run a scan](#try-it) · [Languages](#languages) · [Русский](#по-русски) · [Measurements](studies/GHOST-04/) · [Earlier studies](#research-archive)
 
 ## Try it
 
@@ -16,16 +18,46 @@ cd ghost-research
 python -I -B ghost.py scan ../my-project ../ghost-report
 ~~~
 
-Replace `../my-project` with the folder you want to scan. Choose a report path outside that folder. GHOST creates the report directory, so it must not already exist.
+Replace `../my-project` with the folder you want to scan. Choose a report path outside that folder. GHOST creates the report directory, so it must not already exist. Every supported language is scanned by default; `--lang` keeps one.
+
+~~~sh
+python -I -B ghost.py langs
+python -I -B ghost.py scan ../my-project ../ghost-report --lang go
+~~~
 
 | File | What to look for |
 |---|---|
-| `sites.json` | All findings with the file, line, function, reason and alternatives. |
-| `*.unverified.diff` | One proposed patch for each of the first 12 findings. Set `--limit 100` for up to 100 previews. |
+| `sites.json` | All findings with the file, line, function, reason, language and alternatives. |
+| `*.unverified.diff` | One proposed patch for each of the first 12 findings per language. Set `--limit 100` for up to 100 previews. |
 | `errors.json` | Files the scanner could not parse. |
-| `summary.json` | Counts of files, findings, alternatives and patches. |
+| `summary.json` | Counts of files, findings, alternatives and patches, per language. |
 
-The scanner recognizes a few patterns: fixed regular expressions, selected nested `map` calls and operations that might be moved out of a loop. It does not measure how often a line runs. A scan with no findings only tells you that these rules found no candidates. Review reports before sharing them: patches include parts of your source code.
+## Languages
+
+| Language | `--lang` | What the scanner looks for | How every patch is checked |
+|---|---|---|---|
+| Python | default or `python` | fixed regular expressions, selected nested `map` calls, operations that might be moved out of a loop | Inflection 0.5.1: 455 library tests and two timing runs |
+| JavaScript | `javascript` | `new RegExp` and `new Intl.*` with literal arguments, pure calls in loops | `node --check` |
+| TypeScript | `javascript` or `typescript` | the same rules on `.ts` files | `tsc --strict` |
+| Go | `go` | `regexp.MustCompile` in functions, pure `strings`, `utf8` and `strconv` calls in loops | `go build` |
+| Java | `java` | `Pattern.compile`, `String.matches`, `replaceAll` and `split`, pure calls in loops | `javac` |
+| C# | `csharp` | `new Regex` and the static `Regex` methods, pure calls in loops | `dotnet build` |
+| C | `c` | by-value numeric calls in loops such as `abs`, `fabs` and `toupper`; functions that take pointers are never suggested, because aliasing cannot be checked without running the code | `gcc -std=c11` |
+| C++ | `cpp` | `std::regex` declarations, `size()`, `length()` and `std::` numeric calls in loops | `g++ -std=c++20` |
+| Rust | `rust` | `Regex::new(..).unwrap()` and `.expect(..)`, pure methods in loops | `cargo check` with the `regex` crate |
+| Kotlin | `kotlin` | `Regex(..)`, pure methods in loops | `kotlinc` |
+| PHP | `php` | `new DateTimeZone`, pure functions in loops; no regex rules, because PHP caches compiled patterns | `php -l` |
+| Dart | `dart` | `RegExp(..)`, pure methods in loops | `dart analyze` |
+| Lua | `lua` | pure `string.*` and `math.*` calls in loops; Lua patterns cannot be precompiled | `luac -p` |
+| Scala | `scala` | `new Regex(..)`, pure methods in loops | `scalac` |
+| Groovy | `groovy` | `Pattern.compile(..)`, pure methods and `Math.*` calls in loops | `groovyc` |
+| Ruby | `ruby` | `Regexp.new(..)` and `Regexp.compile(..)`, pure String methods in loops | `ruby -c` |
+| Perl | `perl` | `qr/../` without interpolation, pure functions in loops | `perl -c` |
+| PowerShell | `powershell` | `[regex]::new` and the static `[regex]` methods, pure methods in loops | the PowerShell parser |
+
+Not covered: Swift, R and Objective-C, because no portable compiler was available to check the patches; Zig and Solidity, because neither check has a safe candidate there; Perl and PowerShell.
+
+The scanner recognizes a few patterns and does not measure how often a line runs. A scan with no findings only tells you that these rules found no candidates. Every finding has the status `needs_workload`: it is a hypothesis for your workload, not a measured gain. Review reports before sharing them: patches include parts of your source code.
 
 ## Example: converting field names with Inflection
 
@@ -74,21 +106,25 @@ Start with a function your application calls often. Review its diff, apply it to
 
 **Count calls at the right level.** A decorator around `underscore()` recorded both calls before and after the Inflection patch. In the file example, a decorator on `strip()` caught the lost call. The scanner cannot infer which effects your application relies on.
 
-**Use your usual runtime.** GHOST suggests Python source edits. If you use a JIT, Numba or XLA, measure with the same settings you use in production. Our Inflection timings compare two library versions on CPython, not different compilers.
+**Use your usual runtime.** GHOST suggests source edits. If you use a JIT, Numba or XLA, measure with the same settings you use in production. Our Inflection timings compare two library versions on CPython, not different compilers. For the other languages, a patch that compiles has not been measured at all.
 
 ## Repository map
 
 ~~~text
-ghost.py                  start here: scan / demo / verify / repeat
-studies/GHOST-02/ghostlab/ scanner engine, unchanged for this test
+ghost.py                  start here: scan / demo / verify / repeat / langs
+ghostscan/                language packs for everything except Python
+  c_like.py, end_like.py  engines for brace languages and for languages closed by end
+  langs/                  one module per language
+studies/GHOST-02/ghostlab/ scanner engine for Python, unchanged for this test
 studies/GHOST-04/          protocol, benchmark runner and offline audit
   evidence/                run A: scan, patches, tests, inputs and timings
   repeat/                  run B: same design on the same host
 src/                       bilingual page templates, styles and interactions
+src/languages.py           the language table behind the home page switcher
 build.py                   audit and build docs/index.html offline
 docs/                      published site and pinned 01–03 snapshot
 data/                      original chart exports and checker for 01–03
-tests/                     CLI, evidence and release tests
+tests/                     CLI, evidence, language packs and release tests
 ~~~
 
 From a clean checkout (Python 3.12+):
@@ -99,6 +135,8 @@ python -I -B build.py
 python -I -B -m unittest discover -s tests
 python -I -B studies/GHOST-04/test_field.py
 ~~~
+
+The language tests skip the compiler checks when the toolchain is not installed.
 
 ## Research archive
 
@@ -114,17 +152,20 @@ GHOST · project by [@Balanov](https://github.com/Balanov). Manuscripts are unre
 
 ## По-русски
 
-GHOST анализирует исходники Python и подсказывает, где можно сократить число вычислений. Например, если программа на каждом шаге цикла обрабатывает одну и ту же строку, GHOST может предложить вынести эту операцию за пределы цикла.
+GHOST анализирует исходники и подсказывает, где можно сократить число вычислений. Например, если программа на каждом шаге цикла обрабатывает одну и ту же строку, GHOST может предложить вынести эту операцию за пределы цикла.
+
+Сканер читает Python и ещё семнадцать языков. Для Python есть измерения на библиотеке Inflection. Для остальных языков каждый патч проверен настоящим компилятором или анализатором, а замеров скорости нет.
 
 [Пример с Inflection](https://balanov.github.io/ghost-research/#flow) · [Запуск на своём проекте](https://balanov.github.io/ghost-research/#start) · [Проверка правки](https://balanov.github.io/ghost-research/#review)
 
-Для сканирования нужен Python 3.12 или новее. Запустите команду из папки с `ghost.py`. Замените `../my-project` на путь к проекту, а для отчёта выберите новую папку за его пределами.
+Для сканирования нужен Python 3.12 или новее. Запустите команду из папки с `ghost.py`. Замените `../my-project` на путь к проекту, а для отчёта выберите новую папку за его пределами. По умолчанию сканируются все поддерживаемые языки; флаг `--lang` оставляет один.
 
 ~~~sh
 python -I -B ghost.py scan ../my-project ../ghost-report
+python -I -B ghost.py langs
 ~~~
 
-Сканер работает локально и читает файлы без запуска и изменений. В `sites.json` вы увидите имена файлов, номера строк и объяснения. Для первых 12 находок GHOST сохранит предлагаемые правки в файлах `*.unverified.diff`. Статус `needs_workload` означает, что правку нужно проверить на вашей задаче.
+Сканер работает локально и читает файлы без запуска и изменений. В `sites.json` вы увидите имена файлов, номера строк и объяснения. Для первых 12 находок по каждому языку GHOST сохранит предлагаемые правки в файлах `*.unverified.diff`. Статус `needs_workload` означает, что правку нужно проверить на вашей задаче.
 
 В библиотеке Inflection сканер предложил подготовить два регулярных выражения при импорте модуля и использовать их при обработке каждого имени поля. Мы проверили правку отдельно на описании API EC2. Обработка JSON с 7 665 именами полей заняла на 12,92% меньше времени. При повторном запуске на том же компьютере экономия составила 12,93%. При импорте и одном вызове явного выигрыша не было.
 

@@ -91,6 +91,79 @@ def squash(x):
             self.assertEqual(second[3], ['strip'])
             self.assertIn(b'side effects', res.stdout)
 
+    def test_scan_reports_python_javascript_and_go_together(self):
+        with tempfile.TemporaryDirectory(dir=ROOT.parent) as base:
+            root = Path(base)
+            src = root / 'src'
+            src.mkdir()
+            py = src / 'm.py'
+            js = src / 'a.js'
+            go = src / 'b.go'
+            py.write_bytes(b'import re\ndef squash(x):\n    return re.sub("x+", "x", x)\n')
+            js.write_bytes(b'function f(p, xs) {\n  for (const x of xs) {\n    use(p.toLowerCase(), x);\n  }\n}\n')
+            go.write_bytes(b'package p\n\nimport "strings"\n\nfunc F(prefix string, xs []string) {\n\tfor _, x := range xs {\n\t\t_ = strings.ToLower(prefix) + x\n\t}\n}\n')
+            before = [p.read_bytes() for p in (py, js, go)]
+            out = root / 'out'
+            res = cli('scan', src, out)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual([p.read_bytes() for p in (py, js, go)], before)
+            info = json.loads((out / 'summary.json').read_text('utf8'))
+            self.assertEqual((info['files'], info['parsed'], info['sites'], info['previews']), (3, 3, 3, 3))
+            self.assertEqual({k: v['sites'] for k, v in info['languages'].items()},
+                             {'python': 1, 'javascript': 1, 'go': 1})
+            rows = json.loads((out / 'sites.json').read_text('utf8'))
+            self.assertEqual([r['language'] for r in rows], ['python', 'go', 'javascript'])
+            self.assertEqual([r['id'] for r in rows], ['site-00001', 'site-00002', 'site-00003'])
+            self.assertEqual([r['status'] for r in rows], ['needs_workload'] * 3)
+            self.assertEqual(len({r['unverified_preview'] for r in rows}), 3)
+            for r in rows:
+                self.assertTrue((out / r['unverified_preview']).is_file())
+                self.assertEqual(r['sha256'], __import__('hashlib').sha256((src / r['path']).read_bytes()).hexdigest())
+
+    def test_language_filter_and_unknown_language(self):
+        with tempfile.TemporaryDirectory(dir=ROOT.parent) as base:
+            root = Path(base)
+            src = root / 'src'
+            src.mkdir()
+            (src / 'a.js').write_bytes(b'function f(p, xs) {\n  for (const x of xs) {\n    use(p.toLowerCase(), x);\n  }\n}\n')
+            (src / 'm.py').write_bytes(b'import re\ndef squash(x):\n    return re.sub("x+", "x", x)\n')
+            res = cli('scan', src, root / 'go-only', '--lang', 'go')
+            self.assertEqual(res.returncode, 0, res.stderr)
+            info = json.loads((root / 'go-only/summary.json').read_text('utf8'))
+            self.assertEqual((info['sites'], info['previews'], list(info['languages'])), (0, 0, []))
+            res = cli('scan', src, root / 'js-only', '--lang', 'javascript')
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual(json.loads((root / 'js-only/summary.json').read_text('utf8'))['sites'], 1)
+            res = cli('scan', src, root / 'nope', '--lang', 'cobol')
+            self.assertNotEqual(res.returncode, 0)
+            self.assertFalse((root / 'nope').exists())
+
+    def test_python_report_matches_the_published_engine(self):
+        engine = ROOT / 'studies/GHOST-02/ghost.py'
+        with tempfile.TemporaryDirectory(dir=ROOT.parent) as base:
+            root = Path(base)
+            src = root / 'src'
+            src.mkdir()
+            (src / 'm.py').write_bytes(b'import re\ndef squash(x):\n    return re.sub("x+", "x", x)\n')
+            (src / 'broken.py').write_bytes(b'def f(\n')
+            direct = subprocess.run([sys.executable, '-I', '-B', str(engine), 'scan', str(src), str(root / 'direct')],
+                                    capture_output=True, timeout=35)
+            self.assertEqual(direct.returncode, 0, direct.stderr)
+            res = cli('scan', src, root / 'merged')
+            self.assertEqual(res.returncode, 0, res.stderr)
+            want = json.loads((root / 'direct/sites.json').read_text('utf8'))
+            got = json.loads((root / 'merged/sites.json').read_text('utf8'))
+            self.assertEqual([{k: v for k, v in r.items() if k != 'language'} for r in got], want)
+            self.assertEqual((root / 'merged/errors.json').read_bytes(), (root / 'direct/errors.json').read_bytes())
+            self.assertEqual((root / 'merged' / want[0]['unverified_preview']).read_bytes(),
+                             (root / 'direct' / want[0]['unverified_preview']).read_bytes())
+
+    def test_langs_lists_every_pack(self):
+        res = cli('langs')
+        self.assertEqual(res.returncode, 0, res.stderr)
+        for code in ('python', 'javascript', 'go'):
+            self.assertIn(code.encode(), res.stdout)
+
     def test_empty_scan_is_not_an_approval(self):
         with tempfile.TemporaryDirectory(dir=ROOT.parent) as base:
             src=Path(base)/'src';src.mkdir();(src/'f.py').write_bytes(b'a = 1')

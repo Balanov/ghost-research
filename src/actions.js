@@ -163,6 +163,17 @@ function commands() {
         "Open sites.json for all findings. GHOST writes *.unverified.diff patches for the first 12. The errors.json file lists files the scanner could not parse.",
       ),
     ],
+    lang: [
+      "scan ../my-project ../ghost-out --lang go",
+      t(
+        "По умолчанию GHOST сканирует все поддерживаемые языки. Флаг --lang оставляет один язык, а команда langs выводит полный список. Замените ../my-project на путь к своему проекту и ../ghost-out на новую папку за его пределами.",
+        "GHOST scans every supported language by default. The --lang flag keeps one language, and the langs command prints the full list. Replace ../my-project with your source directory and ../ghost-out with a new folder outside it.",
+      ),
+      t(
+        "Отчёт такой же, как для Python: sites.json и *.unverified.diff. Для других языков патчи проверены компилятором, но не измерены по скорости.",
+        "The report is the same as for Python: sites.json and *.unverified.diff. For other languages the patches are compiler-checked, not timed.",
+      ),
+    ],
     demo: [
       "demo ../inflection-report",
       t(
@@ -343,8 +354,8 @@ function outputCsv() {
 function paint() {
   document.documentElement.lang = tr("ru", "en");
   document.title = tr(
-    "GHOST · Анализ Python-кода и предложения по ускорению",
-    "GHOST · Local Python performance analyzer",
+    "GHOST · Анализ кода и предложения по ускорению",
+    "GHOST · Local code analyzer for loops and functions",
   );
   el("ru").setAttribute("aria-pressed", String(!view.en));
   el("en").setAttribute("aria-pressed", String(view.en));
