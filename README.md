@@ -148,7 +148,7 @@ The language tests skip the compiler checks when the toolchain is not installed.
 
 [Interactive archive](https://balanov.github.io/ghost-research/#library) · [Original 478-file snapshot, studies 01–03](https://balanov.github.io/ghost-research/GHOST-Research.zip) · [Checksums](docs/SHA256SUMS.txt) · [BibTeX, 01–03](CITATIONS.bib)
 
-GHOST · project by [@Balanov](https://github.com/Balanov). Manuscripts are unreviewed working documents. AI assisted with implementation, experiments, analysis and writing. Project credit is not a research byline. [Third-party notices](THIRD_PARTY_NOTICES.txt) · [Inflection MIT](studies/GHOST-04/evidence/Inflection-LICENSE.txt). No affiliation with upstream projects.
+GHOST · project by [@Balanov](https://github.com/Balanov). Manuscripts are unreviewed working documents. AI assisted with implementation, experiments, analysis and writing. Project credit is not a research byline. License: AGPL-3.0. [Third-party notices](THIRD_PARTY_NOTICES.txt) · [Inflection MIT](studies/GHOST-04/evidence/Inflection-LICENSE.txt). No affiliation with upstream projects.
 
 ## По-русски
 
